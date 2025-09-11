@@ -1,0 +1,1 @@
+export { CardNumberBadges } from './CardNumberBadges';

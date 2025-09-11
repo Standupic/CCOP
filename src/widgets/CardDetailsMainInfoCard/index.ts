@@ -1,0 +1,1 @@
+export { CardDetailsMainInfoCard } from './CardDetailsMainInfoCard';

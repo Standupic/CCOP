@@ -1,0 +1,36 @@
+{
+    "compilerOptions": {
+        "target": "es5",
+        "lib": ["dom", "dom.iterable", "esnext"],
+        "allowJs": true,
+        "skipLibCheck": true,
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true,
+        "strict": true,
+        "forceConsistentCasingInFileNames": true,
+        "noFallthroughCasesInSwitch": true,
+        "module": "esnext",
+        "moduleResolution": "node",
+        "resolveJsonModule": true,
+        "isolatedModules": true,
+        "noEmit": true,
+        "jsx": "react",
+        "downlevelIteration": true,
+        "baseUrl": ".",
+        "paths": {
+            "~/shared/api/*": ["./src/shared/api/*"],
+            "~/shared/lib/*": ["./src/shared/lib/*"],
+            "~/shared/ui/*": ["./src/shared/ui/*"],
+            "~/entities/*": ["./src/entities/*"],
+            "~/features/*": ["./src/features/*"],
+            "~/widgets/*": ["./src/widgets/*"],
+            "~/pages/*": ["./src/pages/*"],
+            "~/processes/*": ["./src/processes/*"],
+            "~/app/*": ["./src/app/*"],
+            "~/app": ["./src/app"]
+        },
+        "types": ["vitest/globals"]
+    },
+    "include": ["src", "eslint.config.mjs"],
+    "exclude": ["./node_modules", "/.*/"]
+}

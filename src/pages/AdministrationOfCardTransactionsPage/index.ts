@@ -1,0 +1,1 @@
+export { AdministrationOfCardTransactionsPage } from './AdministrationOfCardTransactionsPage';
