@@ -9,8 +9,8 @@ export const CardNumberBadges = (): JSX.Element => {
         <div>
             <div>Карта **** **** **** 7890</div>
             <Style.Badges>
-                <WrPill text='Новая' color='Blue' />
-                <WrPill text='Пластик' color='Purple' icon='check' />
+                <WrPill text='Новая' />
+                <WrPill text='Пластик' />
                 <WrPill text='На изготовлении' />
             </Style.Badges>
         </div>

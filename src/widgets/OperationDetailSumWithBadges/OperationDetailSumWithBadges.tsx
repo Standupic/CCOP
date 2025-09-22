@@ -10,10 +10,10 @@ export const OperationDetailSumWithBadges = (): JSX.Element => {
             <Styles.Sum>1 000 000 RUB</Styles.Sum>
             <Styles.DateAndTime>12.12.2025 12:30:40</Styles.DateAndTime>
             <Styles.Badges>
-                <WrPill text='Reversal' color='Grey' />
-                <WrPill text='Auth' color='Blue' />
-                <WrPill text='GoodsWithCashback' color='Grey' />
-                <WrPill text='ATM' color='Grey' />
+                <WrPill text='Reversal' />
+                <WrPill text='Auth' />
+                <WrPill text='GoodsWithCashback' />
+                <WrPill text='ATM' />
             </Styles.Badges>
         </Styles.Container>
     );

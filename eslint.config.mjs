@@ -22,7 +22,7 @@ export default tseslint.config(
         },
         languageOptions: {
             parserOptions: {
-                projectService: true,
+                // projectService: true,
                 tsconfigRootDir: import.meta.dirname,
                 ecmaFeatures: { jsx: true },
             },
@@ -77,7 +77,8 @@ export default tseslint.config(
                     format: ['UPPER_CASE'],
                 },
             ],
-            '@typescript-eslint/switch-exhaustiveness-check': 'error',
+            // Disabled due performance reasons
+            // '@typescript-eslint/switch-exhaustiveness-check': 'error',
             'no-restricted-syntax': [
                 'error',
                 {
