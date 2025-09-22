@@ -1,5 +1,3 @@
-// import { Process } from '@vtb-ermo/authorization';
-
 interface Process {
     id: number;
     code: string;

@@ -3,6 +3,7 @@ import React from 'react';
 import { CardDetailsHolderInfoCard } from '~/widgets/CardDetailsHolderInfo';
 import { CardDetailsMainInfoCard } from '~/widgets/CardDetailsMainInfoCard';
 
+import { CardDetailsLimits } from '../CardDetailsLimits';
 import * as Styles from './CardDetailsSelectedTab.styles';
 
 interface CardDetailsSelectedTabProps {
@@ -23,10 +24,10 @@ export const CardDetailsSelectedTab = ({ selectedTabId }: CardDetailsSelectedTab
                 </Styles.Box>
             );
         case '1':
-            return <div>Лимиты</div>;
+            return <CardDetailsLimits />;
         case '2':
             return <div>Операции</div>;
     }
 
-    return <div>Error</div>;
+    return <div>Некорректный id для выбора табов - ({selectedTabId})</div>;
 };
