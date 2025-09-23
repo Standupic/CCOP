@@ -1,0 +1,1 @@
+export { LimitDetailsPills } from './LimitDetailsPills';

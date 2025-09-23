@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
-import { ROUTES } from 'src/shared/constants/routes';
 
 import { CardDetailsSelectedTab } from '~/features/CardDetailsSelectedTab';
 import { WrHorizontalTabs } from '~/shared/ui/AdmiralWrappers';
 import type { WrHorizontalTabProps } from '~/shared/ui/AdmiralWrappers/WrHorizontalTab';
-import { CardNumberBadges } from '~/widgets/CardNumberBadges';
+import { CardNumberPills } from '~/widgets/CardNumberPills';
 import { LinkBack } from '~/widgets/LinkBack';
 
 import * as Style from './CardDetailsPage.styles';
@@ -20,10 +19,10 @@ export const CardDetailsPage = (): JSX.Element => {
     return (
         <Style.Box>
             <Style.BackLink>
-                <LinkBack text='Результаты поиска' url={ROUTES.ADMINISTRATION_OF_CARD_TRANSACTIONS} />
+                <LinkBack text='Результаты поиска' />
             </Style.BackLink>
             <Style.CardNumberWithBadges>
-                <CardNumberBadges />
+                <CardNumberPills />
             </Style.CardNumberWithBadges>
             <Style.Tabs>
                 <WrHorizontalTabs tabs={tabs} onSelectTab={setSelectedTab} />

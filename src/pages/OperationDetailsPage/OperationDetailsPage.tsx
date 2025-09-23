@@ -1,5 +1,4 @@
 import React from 'react';
-import { ROUTES } from 'src/shared/constants/routes';
 
 import { LinkBack } from '~/widgets/LinkBack';
 import { OperationDetailsMainInfo } from '~/widgets/OperationDetailsMainInfo';
@@ -12,7 +11,7 @@ export const OperationDetailsPage = (): JSX.Element => {
     return (
         <Style.Box>
             <Style.BackLink>
-                <LinkBack text='Результаты поиска' url={ROUTES.ADMINISTRATION_OF_CARD_TRANSACTIONS} />
+                <LinkBack text='Результаты поиска' />
             </Style.BackLink>
             <Style.SumWithBadges>
                 <OperationDetailSumWithBadges />
