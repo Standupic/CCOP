@@ -1,4 +1,6 @@
 import React from 'react';
+import { useParams } from 'react-router-dom';
+import { routeUtils } from 'src/shared/utils/routesUtils';
 import type { AddTypeToFields } from 'src/shared/utils/typeUtils';
 
 import type { WrColumnType, WrTableRowType } from '~/shared/ui/AdmiralWrappers';
@@ -25,7 +27,7 @@ type RowData = WrTableRowType & TableCardItems;
 const rowList: RowData[] = [
     {
         id: '0001',
-        limitId: <WrLink href='/AdministrationOfCardTransactions/limits/123456789123/'>123456789123...</WrLink>,
+        limitId: <WrLink href={routeUtils.createLimitDetailsUrl('123456789123')}>123456789123...</WrLink>,
         limitType: 'Снятие средств с карты',
         calcPeriod: 'Месяц',
         duration: '12',
@@ -37,7 +39,7 @@ const rowList: RowData[] = [
     },
     {
         id: '0002',
-        limitId: <WrLink href='/AdministrationOfCardTransactions/limits/123456789123/'>123456789123...</WrLink>,
+        limitId: <WrLink href={routeUtils.createLimitDetailsUrl('123456789123')}>123456789123...</WrLink>,
         limitType: 'Снятие средств с карты',
         calcPeriod: 'Месяц',
         duration: '12',
@@ -153,6 +155,10 @@ const FiltersDrawerContent = () => {
 
 export const CardDetailsLimitsTable: React.FC = () => {
     const [opened, setOpened] = React.useState(false);
+
+    const { cardId } = useParams();
+
+    console.log(cardId);
 
     return (
         <Styles.Box>

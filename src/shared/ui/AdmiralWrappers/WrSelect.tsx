@@ -23,7 +23,11 @@ export const WrSelect = ({ selectOptions, ...props }: WrSelectProps): JSX.Elemen
             </WrT>
             <Select {...props}>
                 {selectOptions.map((option) => {
-                    return <Option value={option}>{option}</Option>;
+                    return (
+                        <Option key={option} value={option}>
+                            {option}
+                        </Option>
+                    );
                 })}
             </Select>
         </StyledContainer>
