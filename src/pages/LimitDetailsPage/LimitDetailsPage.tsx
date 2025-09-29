@@ -6,7 +6,7 @@ import { LinkBack } from '~/widgets/LinkBack';
 
 import * as Styles from './LimitDetailsPage.styles';
 
-export const LimitDetailsPage = (): JSX.Element => {
+export const LimitDetailsPage: React.FC = () => {
     return (
         <Styles.Container>
             <Styles.LinkBack>

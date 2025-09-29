@@ -1,67 +1,73 @@
 import { SystemSearchOutline } from '@admiral-ds/icons';
-import { Button, FieldSet, Flex, RadioButton } from '@admiral-ds/react-ui';
-import React, { useState } from 'react';
-import type { SubmitHandler } from 'react-hook-form';
-import { useForm } from 'react-hook-form';
+import type { InputFieldProps } from '@admiral-ds/react-ui';
+import { Button } from '@admiral-ds/react-ui';
+import type { UseMutateFunction } from '@tanstack/react-query';
+import React from 'react';
+import type { SubmitHandler, UseControllerProps } from 'react-hook-form';
+import { useController, useForm } from 'react-hook-form';
+import type { CardsSearchRes } from 'src/shared/types/CardsApi.types';
 
 import { WrInputField } from '~/shared/ui/AdmiralWrappers';
 
-interface Inputs {
+import * as Styles from './CardsForm.styles';
+
+interface CardSearchInputs {
     cardNum: string;
 }
 
-const values = [0, 1];
-
-export function CardsForm(): JSX.Element {
-    const [selected, setSelected] = useState(values[0]);
-    const { register, handleSubmit } = useForm<Inputs>();
-
-    // eslint-disable-next-line no-console
-    const onSubmit: SubmitHandler<Inputs> = (data) => console.log(data);
+const CardInputField = (props: InputFieldProps & UseControllerProps<CardSearchInputs>) => {
+    const { field, fieldState } = useController(props);
 
     return (
-        <Flex.Container rowGap={28}>
-            <Flex.Row>
-                <FieldSet flexDirection='row'>
-                    <RadioButton
-                        value={values[0]}
-                        name='test6'
-                        checked={selected === values[0]}
-                        onChange={() => setSelected(values[0])}
-                    >
-                        Номер Карты
-                    </RadioButton>
-                    <RadioButton
-                        value={values[1]}
-                        name='test6'
-                        checked={selected === values[1]}
-                        onChange={() => setSelected(values[1])}
-                    >
-                        DPAN
-                    </RadioButton>
-                </FieldSet>
-            </Flex.Row>
-            <Flex.Row>
-                <form onSubmit={handleSubmit(onSubmit)}>
-                    <Flex.Container rowGap={6}>
-                        <Flex.Row rowGap={6} columnGap={6}>
-                            <WrInputField
-                                data-container-id='id1'
-                                label='Номер карты'
-                                required
-                                {...register('cardNum')}
-                            />
-                            <Button
-                                style={{ marginTop: 'auto' }}
-                                dimension='m'
-                                type='submit'
-                                iconStart={<SystemSearchOutline />}
-                                displayAsSquare
-                            />
-                        </Flex.Row>
-                    </Flex.Container>
-                </form>
-            </Flex.Row>
-        </Flex.Container>
+        <WrInputField
+            width='320px'
+            {...field}
+            {...props}
+            status={fieldState.isTouched && fieldState.error ? 'error' : undefined}
+            extraText={fieldState.isTouched && fieldState.error ? fieldState.error.message : undefined}
+        />
+    );
+};
+
+interface CardsFormProps {
+    CardsSearchMutateFn: UseMutateFunction<CardsSearchRes, Error, string, unknown>;
+    loading: boolean;
+}
+
+export function CardsForm({ CardsSearchMutateFn, loading }: CardsFormProps): JSX.Element {
+    const { handleSubmit, control } = useForm<CardSearchInputs>({ defaultValues: { cardNum: '' }, mode: 'onChange' });
+
+    const onSubmit: SubmitHandler<CardSearchInputs> = (data) => {
+        CardsSearchMutateFn(data.cardNum);
+    };
+
+    return (
+        <Styles.Container>
+            <form onSubmit={handleSubmit(onSubmit)}>
+                <Styles.FormContent>
+                    <CardInputField
+                        isLoading={loading}
+                        style={{ width: 320 }}
+                        dimension='s'
+                        label='Номер карты / Dpan'
+                        required
+                        name='cardNum'
+                        control={control}
+                        maxLength={16}
+                        rules={{
+                            minLength: { value: 16, message: 'Номер карты состоит 16 символов' },
+                        }}
+                    />
+                    <Button
+                        style={{ marginTop: '24px' }}
+                        dimension='s'
+                        type='submit'
+                        iconStart={<SystemSearchOutline />}
+                        displayAsSquare
+                        loading={loading}
+                    />
+                </Styles.FormContent>
+            </form>
+        </Styles.Container>
     );
 }

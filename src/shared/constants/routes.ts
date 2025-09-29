@@ -1,7 +1,6 @@
 export enum ROUTES {
     HOME = '/',
-    ADMINISTRATION_OF_CARD_TRANSACTIONS = '/AdministrationOfCardTransactions',
-    CARD_DETAILS = '/AdministrationOfCardTransactions/:cardId/details/',
-    LIMIT_DETAILS = '/AdministrationOfCardTransactions/:cardId/details/limits/:limitId/',
-    OPERATION_DETAILS = '/AdministrationOfCardTransactions/operations/:index/details/',
+    CARD_DETAILS = '/:cardId/cardDetails/',
+    LIMIT_DETAILS = '/:cardId/cardDetails/limits/:limitId/',
+    OPERATION_DETAILS = '/operations/:index/details/',
 }

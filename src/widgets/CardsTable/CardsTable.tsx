@@ -1,36 +1,14 @@
 import React from 'react';
-import type { CardItems } from 'src/shared/types/CardsApi.types';
+import type { CardItems, CardsSearchRes } from 'src/shared/types/CardsApi.types';
 import type { AddTypeToFields } from 'src/shared/utils/typeUtils';
 
-import type { WrColumnType, WrTableRowType } from '~/shared/ui/AdmiralWrappers';
-import { WrLink } from '~/shared/ui/AdmiralWrappers';
+import { type WrColumnType, WrNotificationItem, type WrTableRowType } from '~/shared/ui/AdmiralWrappers';
 
-import { ItemsNumberText, StyledTable } from './CardsTable.styles';
+import { ItemsNumberText, StyledSpinner, StyledTable } from './CardsTable.styles';
 
 type TableCardItems = AddTypeToFields<CardItems, React.ReactNode>;
 
 type RowData = WrTableRowType & TableCardItems;
-
-const rowList: RowData[] = [
-    {
-        id: '0001',
-        dpan: <WrLink href='/AdministrationOfCardTransactions/123456ABCDEF7890/details/'>1234 56AB CDEF 7890</WrLink>,
-        status: 'ACTIVE',
-        gbl: 'Виртуальная универсальная бизнес карта / СМБ',
-        accountNumber: '[номер счёта]',
-        productCode: 'ООО "Компания"',
-        clientId: '[client id]',
-    },
-    {
-        id: '0002',
-        dpan: <WrLink href='/AdministrationOfCardTransactions/123456ABCDEF7890/details/'>1234 56AB CDEF 7890</WrLink>,
-        status: 'ACTIVE',
-        gbl: 'Виртуальная универсальная бизнес карта / СМБ',
-        accountNumber: '[номер счёта]',
-        productCode: 'ООО "Компания"',
-        clientId: '[client id]',
-    },
-];
 
 const columnList: WrColumnType[] = [
     {
@@ -63,17 +41,46 @@ const columnList: WrColumnType[] = [
     },
 ];
 
-export const CardsTable = (): JSX.Element => {
+const rowList = (data?: CardsSearchRes) => {
+    const res: RowData[] = [];
+    if (!data) {
+        return [];
+    }
+
+    data.items.map((item, index) => {
+        res.push({ ...item, id: index });
+    });
+
+    return res;
+};
+
+interface CardsTableProps {
+    data?: CardsSearchRes;
+    loading: boolean;
+}
+
+export const CardsTable = ({ data, loading }: CardsTableProps): JSX.Element => {
+    if (loading) {
+        return <StyledSpinner dimension='xl' />;
+    }
+    if (!data) {
+        return (
+            <WrNotificationItem style={{ width: 620 }}>
+                Введите данные и нажмите кнопку "Поиск" для отображения результатов
+            </WrNotificationItem>
+        );
+    }
+
     return (
         <>
-            {rowList.length > 0 ? (
+            {data.items.length > 0 ? (
                 <ItemsNumberText font='Body/Body 1 Short' forwardedAs='p'>
-                    Найдено {rowList.length} результат
+                    Найдено {data.items.length} результат
                 </ItemsNumberText>
             ) : (
                 ''
             )}
-            <StyledTable columnList={columnList} rowList={rowList} />
+            <StyledTable columnList={columnList} rowList={rowList(data)} />
         </>
     );
 };

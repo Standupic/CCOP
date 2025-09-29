@@ -6,19 +6,20 @@ import { pluginTypeCheck } from '@rsbuild/plugin-type-check';
 
 import remoteAppConfig from './federation.config.json';
 
-const { getRemote } = require('./remotes.config');
+import { getRemote } from './remotes.config';
 
 export default defineConfig((env): RsbuildConfig => {
     const isDevMode = process.env.NODE_ENV === 'development';
     const isStandAloneMode = process.env.NODE_ENV === 'standalone';
+    const isDevOrStandalone = isDevMode || isStandAloneMode;
 
     const pkg = require('./package.json');
     const deps = pkg.dependencies;
 
-    const standNumber = process.env.STAND;
+    const standNumber = process.env.STAND as 1 | 2 | 3 | 4 | undefined;
 
     console.log('Using stand', standNumber);
-    const remotes = getRemote(process.env.NODE_ENV, standNumber);
+    const remotes = getRemote(isDevOrStandalone ? 'development' : 'production', standNumber);
 
     const defines = {
         TEST_ENVIRONMENT: `'${remotes['testEnvironmentName']}'`,
