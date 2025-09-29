@@ -13,7 +13,7 @@ const remotes = {
         testEnvironmentName: '${PROJECT__ENVIRONMENT_NAME}',
     },
     development: {
-        testEnvironmentName: 'http://testHostName/testApiName',
+        testEnvironmentName: 'https://ms-ccop-m131-lan-hms-bff.ccop-akul-dev.innodev.local/api/front/v1',
     },
     ST2: {
         testEnvironmentName: 'http://testHostName/testApiName',

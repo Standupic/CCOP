@@ -7,7 +7,7 @@ import { OperationDetailSumWithBadges } from '~/widgets/OperationDetailSumWithBa
 
 import * as Style from './OperationDetailsPage.styles';
 
-export const OperationDetailsPage = (): JSX.Element => {
+export const OperationDetailsPage: React.FC = () => {
     return (
         <Style.Box>
             <Style.BackLink>

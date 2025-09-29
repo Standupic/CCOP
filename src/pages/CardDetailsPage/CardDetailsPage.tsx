@@ -14,7 +14,7 @@ const tabs: WrHorizontalTabProps[] = [
     { text: 'Операции', tabId: '2' },
 ] as const;
 
-export const CardDetailsPage = (): JSX.Element => {
+export const CardDetailsPage: React.FC = () => {
     const [selectedTab, setSelectedTab] = useState('0');
     return (
         <Style.Box>

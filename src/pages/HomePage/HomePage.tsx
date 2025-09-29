@@ -1,22 +1,24 @@
 import type { FC } from 'react';
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ROUTES } from 'src/shared/constants/routes';
+import React, { useState } from 'react';
 
-import { WrButton } from '~/shared/ui/AdmiralWrappers';
+import { CardsSearchUI } from '~/features/CardsSearchUI';
+import { OperationsSearchUI } from '~/features/OperationsSearchUI';
+import type { WrHorizontalTabProps } from '~/shared/ui/AdmiralWrappers/WrHorizontalTab';
+import { WrHorizontalTabs } from '~/shared/ui/AdmiralWrappers/WrHorizontalTabs';
 
 import * as Style from './HomePage.styles';
 
+const tabs: WrHorizontalTabProps[] = [
+    { text: 'Карты', tabId: '0' },
+    { text: 'Операции', tabId: '1' },
+] as const;
+
 export const HomePage: FC = () => {
-    const navigate = useNavigate();
+    const [selectedTab, setSelectedTab] = useState('0');
     return (
         <Style.Box>
-            <div>Выбор приложения</div>
-            <Style.ButtonsContainer>
-                <WrButton onClick={() => navigate(ROUTES.ADMINISTRATION_OF_CARD_TRANSACTIONS)} appearance='secondary'>
-                    Администрирование карточных операций ЮЛ
-                </WrButton>
-            </Style.ButtonsContainer>
+            <WrHorizontalTabs tabs={tabs} onSelectTab={setSelectedTab} />
+            {selectedTab === '0' ? <CardsSearchUI /> : <OperationsSearchUI />}
         </Style.Box>
     );
 };
