@@ -5,7 +5,7 @@ import type { UseMutateFunction } from '@tanstack/react-query';
 import React from 'react';
 import type { SubmitHandler, UseControllerProps } from 'react-hook-form';
 import { useController, useForm } from 'react-hook-form';
-import type { CardsSearchRes } from 'src/shared/types/CardsApi.types';
+import type { CardSearchResultDto } from 'src/shared/types/CardsApi.types';
 
 import { WrInputField } from '~/shared/ui/AdmiralWrappers';
 
@@ -30,7 +30,7 @@ const CardInputField = (props: InputFieldProps & UseControllerProps<CardSearchIn
 };
 
 interface CardsFormProps {
-    CardsSearchMutateFn: UseMutateFunction<CardsSearchRes, Error, string, unknown>;
+    CardsSearchMutateFn: UseMutateFunction<CardSearchResultDto, Error, string, unknown>;
     loading: boolean;
 }
 

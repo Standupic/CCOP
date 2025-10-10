@@ -1,47 +1,88 @@
 import React from 'react';
+import type { CardDetailDto } from 'src/shared/types/CardsApi.types';
 
 import { WrT } from '~/shared/ui/AdmiralWrappers';
 import { DetailsField } from '~/shared/ui/DetailsField';
 
 import * as Styles from './CardDetailsMainInfoCard.styles';
 
-export const CardDetailsMainInfoCard = (): JSX.Element => {
+interface CardDetailsMainInfoCardProps {
+    data: CardDetailDto;
+}
+
+export const CardDetailsMainInfoCard = ({ data }: CardDetailsMainInfoCardProps): JSX.Element => {
     return (
         <Styles.Container>
             <Styles.Row>
-                <DetailsField label='Наименование продукта' value='Именная универсальная бизнес карта / СМБ' />
-                <DetailsField label='Платежная система' value='МИР' />
+                <DetailsField label='Наименование продукта' value={data.productCode} />
+                <DetailsField label='Платежная система' value={data.paymentSystem} />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField label='Срок действия' value='01.01.2032' />
-                <DetailsField label='Дата открытия' value='01.01.2025' />
-                <DetailsField label='Дата закрытия' value='01.01.2032' />
-            </Styles.Row>
-            <Styles.Row>
-                <DetailsField label='Номер счета' value='[accNumber]' />
-                <DetailsField label='Валюта карты' value='Российский рубль' />
-                <DetailsField label='Идентификатор клиента' value='[client id]' />
-            </Styles.Row>
-            <Styles.Row>
-                <DetailsField label='Точка обслуживания' value='Точка доставки пластика' />
-                <DetailsField label='Подключение 3DS' value='+79999999999' />
-                <DetailsField label='Точка доставки пластика' value='Филиал ВТБ на Москвоской ул.' />
-            </Styles.Row>
-            <Styles.Row>
-                <DetailsField label='Глобальная бизнес-линия' value='СМБ' />
-                <DetailsField label='Код карточного продукта' value='[код]' />
-                <DetailsField label='Карточный контракт' value='[контракт]' />
+                <DetailsField label='Срок действия' value={data.openingDate} />
+                <DetailsField label='Дата открытия' value={data.openingDate} />
+                <DetailsField label='Дата закрытия' value={data.closingDate} />
             </Styles.Row>
             <Styles.Row>
                 <DetailsField
-                    label='Способ активации карты'
-                    value='Активация про совершении операции с пин-кодом в банкомате или по запросу'
+                    label='Номер счета'
+                    value={
+                        data.productInstance?.accounts && data.productInstance?.accounts.length > 0
+                            ? data.productInstance?.accounts?.[0].accountNumber
+                            : undefined
+                    }
                 />
+                <DetailsField
+                    label='Статус счета'
+                    value={
+                        data.productInstance?.accounts && data.productInstance?.accounts.length > 0
+                            ? data.productInstance?.accounts?.[0].accountStatus
+                            : undefined
+                    }
+                />
+                <DetailsField
+                    label='Валюта карты'
+                    value={
+                        data.productInstance?.accounts && data.productInstance?.accounts.length > 0
+                            ? data.productInstance?.accounts?.[0].isoCurrencyCode
+                            : undefined
+                    }
+                />
+            </Styles.Row>
+            <Styles.Row>
+                <DetailsField label='Идентификатор клиента' value={data.client?.clientId} />
+                <DetailsField label='Точка обслуживания' value={data.officeService?.fullName} />
+                <DetailsField label='Подключение 3DS' value={data.phone3DS} />
+            </Styles.Row>
+            <Styles.Row>
+                <DetailsField
+                    label='Точка доставки пластика'
+                    value={
+                        data.plastics && data.plastics.length > 0
+                            ? data.plastics?.[0].officeDelivery?.fullName
+                            : undefined
+                    }
+                />
+                <DetailsField
+                    label='Номер договора'
+                    value={
+                        data.productInstance?.accounts && data.productInstance?.accounts.length > 0
+                            ? data.productInstance?.accounts?.[0].contractNumber
+                            : undefined
+                    }
+                />
+            </Styles.Row>
+            <Styles.Row>
+                <DetailsField label='Глобальная бизнес-линия' value={data.gbl} />
+                <DetailsField label='Код карточного продукта' value={data.productCode} />
+                <DetailsField label='Карточный контракт' value={data.groupCode} />
+            </Styles.Row>
+            <Styles.Row>
+                <DetailsField label='Способ активации карты' value={data.activationType} />
             </Styles.Row>
             <WrT font='Header/H6'>Данные юридического лица</WrT>
             <Styles.Row>
-                <DetailsField label='Наименование ЮЛ' value='ООО "Компания"' />
-                <DetailsField label='ИНН' value='[код]' />
+                <DetailsField label='Наименование ЮЛ' value={data.client?.fullName} />
+                <DetailsField label='ИНН' value={data.client?.tin} />
             </Styles.Row>
         </Styles.Container>
     );

@@ -23,6 +23,7 @@ export const Tabs = styled.div`
 
 export const MainInfo = styled.div`
     width: 100%;
+    height: 100%;
     display: flex;
     justify-content: space-between;
 `;

@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-import { WrSpinner, WrT, WrTable } from '~/shared/ui/AdmiralWrappers';
+import { WrT, WrTable } from '~/shared/ui/AdmiralWrappers';
 
 export const ItemsNumberText = styled(WrT)`
     color: var(--admiral-color-Neutral_Neutral50, ${(p) => p.theme.color['Neutral/Neutral 50']});
@@ -12,6 +12,10 @@ export const StyledTable = styled(WrTable)`
     margin-right: auto;
 `;
 
-export const StyledSpinner = styled(WrSpinner)`
-    align-self: center;
+export const Loader = styled.div`
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 `;
