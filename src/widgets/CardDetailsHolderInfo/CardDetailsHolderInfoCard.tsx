@@ -1,40 +1,78 @@
 import React from 'react';
+import type { CardDetailDto } from 'src/shared/types/CardsApi.types';
 
 import { WrT } from '~/shared/ui/AdmiralWrappers';
 import { DetailsField } from '~/shared/ui/DetailsField';
 
 import * as Styles from './CardDetailsHolderInfoCard.styles';
 
-export const CardDetailsHolderInfoCard = (): JSX.Element => {
+interface CardDetailsHolderInfoCardProps {
+    data: CardDetailDto;
+}
+
+export const CardDetailsHolderInfoCard = ({ data }: CardDetailsHolderInfoCardProps): JSX.Element => {
+    const pasports = data.holder?.documents
+        ?.filter((doc) => {
+            if (doc.typeCode === '21' || doc.typeCode === '411') {
+                return doc;
+            }
+        })
+        .sort((a, b) => {
+            // Если expirationDate отсутствует, считаем его как минимальную дату
+            const dateA = a.expirationDate ? new Date(a.expirationDate).getTime() : -Infinity;
+            const dateB = b.expirationDate ? new Date(b.expirationDate).getTime() : -Infinity;
+
+            // Сортируем по убыванию
+            return dateB - dateA;
+        });
+
     return (
         <Styles.Container>
             <WrT font='Header/H6'>Данные держателя</WrT>
             <Styles.Row>
-                <DetailsField label='ФИО' value='Константинопольский Константин Константинович' />
+                <DetailsField
+                    label='ФИО'
+                    value={`${data.holder?.lastName} ${data.holder?.firstName} ${data.holder?.middleName || ''}`}
+                />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField label='Card holder' value='KONSTANTINOPOLSKIY KONSTANTIN' />
+                <DetailsField
+                    label='Card holder'
+                    value={data.plastics && data.plastics.length > 0 ? data.plastics?.[0].embossingLane1 : undefined}
+                />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField label='Department' value='CIB' />
-                <DetailsField label='Company name' value='VTB' />
+                <DetailsField
+                    label='Department'
+                    value={data.plastics && data.plastics.length > 0 ? data.plastics?.[0].embossingLane3 : undefined}
+                />
+                <DetailsField
+                    label='Company name'
+                    value={data.plastics && data.plastics.length > 0 ? data.plastics?.[0].embossingLane2 : undefined}
+                />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField label='Дата рождения' value='25.08.1995' />
+                <DetailsField label='Дата рождения' value={data.holder?.birthDateTime} />
                 <DetailsField label='Документ' value='Паспорт РФ' />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField label='Серия паспорта' value='[Серия]' />
-                <DetailsField label='Номер паспорта' value='[Номер]' />
+                <DetailsField
+                    label='Серия паспорта'
+                    value={pasports && pasports.length > 0 ? pasports?.[0].series : undefined}
+                />
+                <DetailsField
+                    label='Номер паспорта'
+                    value={pasports && pasports.length > 0 ? pasports?.[0].number : undefined}
+                />
             </Styles.Row>
             <Styles.Row>
                 <DetailsField
                     label='Кем выдан'
-                    value='Отделом УФМС по г. Москве и даже если длиинное название то на 2-3 строку'
+                    value={pasports && pasports.length > 0 ? pasports?.[0].issueName : undefined}
                 />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField label='Идентификатор держателя карты' value='[holderid]' />
+                <DetailsField label='Идентификатор держателя карты' value={data.holder?.holderId} />
             </Styles.Row>
         </Styles.Container>
     );

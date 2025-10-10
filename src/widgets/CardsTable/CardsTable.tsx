@@ -1,12 +1,19 @@
 import React from 'react';
-import type { CardItems, CardsSearchRes } from 'src/shared/types/CardsApi.types';
+import type { CardItemDto, CardSearchResultDto } from 'src/shared/types/CardsApi.types';
+import { routeUtils } from 'src/shared/utils/routesUtils';
 import type { AddTypeToFields } from 'src/shared/utils/typeUtils';
 
-import { type WrColumnType, WrNotificationItem, type WrTableRowType } from '~/shared/ui/AdmiralWrappers';
+import {
+    type WrColumnType,
+    WrLink,
+    WrNotificationItem,
+    WrSpinner,
+    type WrTableRowType,
+} from '~/shared/ui/AdmiralWrappers';
 
-import { ItemsNumberText, StyledSpinner, StyledTable } from './CardsTable.styles';
+import * as Styles from './CardsTable.styles';
 
-type TableCardItems = AddTypeToFields<CardItems, React.ReactNode>;
+type TableCardItems = AddTypeToFields<CardItemDto, React.ReactNode>;
 
 type RowData = WrTableRowType & TableCardItems;
 
@@ -41,27 +48,35 @@ const columnList: WrColumnType[] = [
     },
 ];
 
-const rowList = (data?: CardsSearchRes) => {
+const rowList = (data?: CardSearchResultDto) => {
     const res: RowData[] = [];
     if (!data) {
         return [];
     }
 
     data.items.map((item, index) => {
-        res.push({ ...item, id: index });
+        res.push({
+            ...item,
+            id: index,
+            dpan: <WrLink href={routeUtils.createCardDetailsUrl(item.cardId)}>{item.dpan}</WrLink>,
+        });
     });
 
     return res;
 };
 
 interface CardsTableProps {
-    data?: CardsSearchRes;
+    data?: CardSearchResultDto;
     loading: boolean;
 }
 
 export const CardsTable = ({ data, loading }: CardsTableProps): JSX.Element => {
     if (loading) {
-        return <StyledSpinner dimension='xl' />;
+        return (
+            <Styles.Loader>
+                <WrSpinner dimension='xl' />
+            </Styles.Loader>
+        );
     }
     if (!data) {
         return (
@@ -74,13 +89,13 @@ export const CardsTable = ({ data, loading }: CardsTableProps): JSX.Element => {
     return (
         <>
             {data.items.length > 0 ? (
-                <ItemsNumberText font='Body/Body 1 Short' forwardedAs='p'>
+                <Styles.ItemsNumberText font='Body/Body 1 Short' forwardedAs='p'>
                     Найдено {data.items.length} результат
-                </ItemsNumberText>
+                </Styles.ItemsNumberText>
             ) : (
                 ''
             )}
-            <StyledTable columnList={columnList} rowList={rowList(data)} />
+            <Styles.StyledTable columnList={columnList} rowList={rowList(data)} />
         </>
     );
 };

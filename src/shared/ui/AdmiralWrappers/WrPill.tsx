@@ -5,25 +5,52 @@ import styled from 'styled-components';
 
 import { withTheme } from '~/app/providers/withTheme';
 
-type Icons = 'check';
+interface StatusPillProps {
+    fontColor: ColorName;
+    backgroundColor: ColorName;
+    flattenRightBorder?: boolean;
+    flattenLeftBorder?: boolean;
+}
 
-const StatusPill = styled(withTheme(Pill))<{ $fontColor: ColorName; $backgroundColor: ColorName }>`
-    color: ${(p) => p.theme.color[p.$fontColor]};
-    background-color: ${(p) => p.theme.color[p.$backgroundColor]};
+const StatusPill = styled(withTheme(Pill))<StatusPillProps>`
+    color: ${(p) => p.theme.color[p.fontColor]};
+    background-color: ${(p) => p.theme.color[p.backgroundColor]};
+    ${(props) =>
+        props.flattenRightBorder
+            ? `
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+                `
+            : ``};
+    ${(props) =>
+        props.flattenLeftBorder
+            ? `
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+                        `
+            : ``};
 `;
 
-interface WrPillProps {
+interface WrPillProps extends Partial<StatusPillProps> {
     text: string;
-    fontColor?: ColorName;
-    backgroundColor?: ColorName;
-    icon?: Icons;
 }
 
 export const WrPill = (props: WrPillProps): JSX.Element => {
-    const { text, fontColor = 'Neutral/Neutral 90', backgroundColor = 'Neutral/Neutral 10' } = props;
+    const {
+        text,
+        fontColor = 'Neutral/Neutral 90',
+        backgroundColor = 'Neutral/Neutral 10',
+        flattenLeftBorder,
+        flattenRightBorder,
+    } = props;
 
     return (
-        <StatusPill $fontColor={fontColor} $backgroundColor={backgroundColor}>
+        <StatusPill
+            fontColor={fontColor}
+            backgroundColor={backgroundColor}
+            flattenLeftBorder={flattenLeftBorder}
+            flattenRightBorder={flattenRightBorder}
+        >
             {text}
         </StatusPill>
     );

@@ -21,14 +21,14 @@ const Value = styled.div`
 `;
 
 interface DetailsFieldProps {
-    value: string;
     label: string;
+    value?: string;
 }
 
 export const DetailsField = ({ value, label }: DetailsFieldProps): JSX.Element => {
     return (
         <Container>
-            <Label>{label}</Label> <Value>{value}</Value>
+            <Label>{label}</Label> <Value>{value || '-'}</Value>
         </Container>
     );
 };

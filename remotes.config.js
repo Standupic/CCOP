@@ -4,7 +4,7 @@
 
 /**
  *
- * @type {Object.<'production' | 'development' | 'ST1' | 'ST2' | 'ST3' | 'ST4', RemotesConfig>}
+ * @type {Object.<'production' | 'st' | 'ift', RemotesConfig>}
  */
 
 // Обратите внимание на наличие двух! нижних подчёркиваний в имени переменной окружения для продакшион
@@ -12,35 +12,32 @@ const remotes = {
     production: {
         testEnvironmentName: '${PROJECT__ENVIRONMENT_NAME}',
     },
-    development: {
+    st: {
         testEnvironmentName: 'https://ms-ccop-m131-lan-hms-bff.ccop-akul-dev.innodev.local/api/front/v1',
     },
-    ST2: {
-        testEnvironmentName: 'http://testHostName/testApiName',
+    ift: {
+        testEnvironmentName: 'https://ms-ccop-m131-lan-hms-bff.ccop-akul-ift.test.vtb.ru/api/front/v1',
     },
 };
 
 /**
  *
- * @param mode {('development'|'production')}
- * @param standNumber {undefined|1|2|3|4}
+ * @param stand {('st'|'production'|'ift')}
  * @return {{ testEnvironmentName: string}}
  */
-function getRemote(mode, standNumber) {
-    if (standNumber) {
-        console.log(`Use ST${standNumber} remotes`);
-        return remotes['ST' + standNumber];
-    } else {
-        switch (mode) {
-            case 'production':
-                console.log('Use production remotes');
-                return remotes['production'];
-            case 'development':
-                console.log('Use development remotes');
-                return remotes['development'];
-            default:
-                throw new Error('Unknown mode ' + mode);
-        }
+function getRemote(stand) {
+    switch (stand) {
+        case 'production':
+            console.log('Use production remotes');
+            return remotes['production'];
+        case 'st':
+            console.log('Use development remotes');
+            return remotes['st'];
+        case 'ift':
+            console.log('Use ift remotes');
+            return remotes['ift'];
+        default:
+            throw new Error('Unknown mode ' + stand);
     }
 }
 
