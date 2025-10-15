@@ -1,8 +1,8 @@
-declare const TEST_ENVIRONMENT: string;
+declare const API_URL: string;
 
 declare const BUILD_VERSION: string;
 export const ENV = {
-    testEnvironment: TEST_ENVIRONMENT,
+    apiUrl: API_URL,
     buildVersion: BUILD_VERSION,
 };
 
