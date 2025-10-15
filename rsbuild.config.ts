@@ -20,6 +20,7 @@ export default defineConfig((env): RsbuildConfig => {
         BUILD_VERSION: `'${pkg.name}@${pkg.version}-build.${process.env['BUILD_NUMBER']}'`,
     };
 
+    console.log(process.env);
     console.log(defines);
 
     return {
