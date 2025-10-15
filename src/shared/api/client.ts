@@ -5,7 +5,7 @@ import type { CardDetailDto, CardSearchQueryDto, CardSearchResultDto } from '../
 import { API_URLS, ENV } from './config';
 
 const apiAxiosClient = axios.create({
-    baseURL: ENV.testEnvironment, // Замените на ваш базовый URL
+    baseURL: ENV.apiUrl,
     // timeout: 10000,
     headers: {
         'Content-Type': 'application/json',
