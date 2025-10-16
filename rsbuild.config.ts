@@ -16,11 +16,9 @@ export default defineConfig((env): RsbuildConfig => {
     console.log('dev mode = ', isDevMode);
 
     const defines = {
-        API_URL: `'${process.env['API_URL']}'`,
         BUILD_VERSION: `'${pkg.name}@${pkg.version}-build.${process.env['BUILD_NUMBER']}'`,
     };
 
-    console.log(process.env);
     console.log(defines);
 
     return {

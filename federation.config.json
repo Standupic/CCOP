@@ -1,7 +1,7 @@
 {
-    "name": "ERMO_STARTER_KIT",
+    "name": "AKUL_UI",
     "filename": "remoteEntry.js",
     "exposes": {
-        "./ErmoStarterKitApp": "./src/app/exposes/ErmoStarterKitApp.tsx"
+        "./AkulApp": "./src/app/exposes/AkulApp.tsx"
     }
 }

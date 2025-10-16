@@ -1,8 +1,5 @@
-declare const API_URL: string;
-
 declare const BUILD_VERSION: string;
 export const ENV = {
-    apiUrl: API_URL,
     buildVersion: BUILD_VERSION,
 };
 

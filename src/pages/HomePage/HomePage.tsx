@@ -15,7 +15,6 @@ const tabs: WrHorizontalTabProps[] = [
 
 export const HomePage: FC = () => {
     const [selectedTab, setSelectedTab] = useState('0');
-    console.log(process.env);
     return (
         <Style.Box>
             <WrHorizontalTabs tabs={tabs} onSelectTab={setSelectedTab} />
