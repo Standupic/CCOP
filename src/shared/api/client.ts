@@ -2,10 +2,11 @@ import type { AxiosResponse } from 'axios';
 import axios from 'axios';
 
 import type { CardDetailDto, CardSearchQueryDto, CardSearchResultDto } from '../types/CardsApi.types';
-import { API_URLS, ENV } from './config';
+import { API_URLS } from './config';
+import { API_URL } from './urls';
 
 const apiAxiosClient = axios.create({
-    baseURL: ENV.apiUrl,
+    baseURL: API_URL,
     // timeout: 10000,
     headers: {
         'Content-Type': 'application/json',
