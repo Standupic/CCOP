@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useParams } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { useParams, useSearchParams } from 'react-router-dom';
 import type { CardDetailDto } from 'src/shared/types/CardsApi.types';
 
 import { CardDetailsLimits } from '~/features/CardDetailsLimits';
@@ -12,11 +12,12 @@ import { CardNumberPills } from '~/widgets/CardNumberPills';
 import { LinkBack } from '~/widgets/LinkBack';
 
 import * as Style from './CardDetailsPage.styles';
+import { useActiveParams } from 'src/shared/hooks/useActiveParams';
 
 const tabs: WrHorizontalTabProps[] = [
-    { text: 'Основная информация', tabId: '0' },
-    { text: 'Лимиты', tabId: '1' },
-    { text: 'Операции', tabId: '2' },
+    { text: 'Основная информация', tabId: 'details' },
+    { text: 'Лимиты', tabId: 'limits' },
+    { text: 'Операции', tabId: 'operations' },
 ] as const;
 
 interface CardDetailsSelectedTabProps {
@@ -31,15 +32,15 @@ const CardDetailsSelectedTab = ({
     isFetching,
 }: CardDetailsSelectedTabProps): JSX.Element => {
     switch (selectedTabId) {
-        case '0':
+        case 'details':
             return (
                 <ErrorBoundary>
                     <CardDetailsMainInfoUI data={cardDetailsData} isFetching={isFetching} />
                 </ErrorBoundary>
             );
-        case '1':
+        case 'limits':
             return <CardDetailsLimits />;
-        case '2':
+        case 'operations':
             return <div>Операции</div>;
     }
 
@@ -47,7 +48,8 @@ const CardDetailsSelectedTab = ({
 };
 
 export const CardDetailsPage: React.FC = () => {
-    const [selectedTab, setSelectedTab] = useState('0');
+    const { activeTab, setActiveTab } = useActiveParams();
+
     const { cardId } = useParams();
     const { data, isFetching } = useGetCardDetails({ cardId });
 
@@ -64,10 +66,14 @@ export const CardDetailsPage: React.FC = () => {
                 />
             </Style.CardNumberWithBadges>
             <Style.Tabs>
-                <WrHorizontalTabs tabs={tabs} onSelectTab={setSelectedTab} />
+                <WrHorizontalTabs tabs={tabs} onSelectTab={setActiveTab} defaultSelectedTabId='details' />
             </Style.Tabs>
             <Style.MainInfo>
-                <CardDetailsSelectedTab selectedTabId={selectedTab} cardDetailsData={data} isFetching={isFetching} />
+                <CardDetailsSelectedTab
+                    selectedTabId={activeTab ?? 'details'}
+                    cardDetailsData={data}
+                    isFetching={isFetching}
+                />
             </Style.MainInfo>
         </Style.Box>
     );
