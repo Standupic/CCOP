@@ -1,29 +1,28 @@
-import { Dispatch, SetStateAction, useReducer, useState } from 'react';
+import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
-type ActiveTab = {
-    activeTab: string | null;
+interface ActiveTab {
+    activeTab: string;
     setActiveTab: (tabName: string) => undefined;
-};
+}
 
-type ActiveModal = {
-    activeModal: string | null;
+interface ActiveModal {
+    activeModal: string;
     setActiveModal: (modalName: string) => undefined;
-};
+}
 
-export function useActiveParams(): ActiveTab & ActiveModal {
+export function useActiveParams(defaultTab = '', defaultModal = ''): ActiveTab & ActiveModal {
     const [searchParams, setSearchParams] = useSearchParams();
-    let [activeTab, setActiveTab] = useState(searchParams.get('activeTab'));
+    const [activeTab, setActiveTab] = useState(searchParams.get('activeTab') ?? defaultTab);
 
-    let [activeModal, setActiveModal] = useState(searchParams.get('activeModal'));
+    const [activeModal, setActiveModal] = useState(searchParams.get('activeModal') ?? defaultModal);
 
     return {
         activeTab,
         setActiveTab: (tabName: string) => {
             setActiveTab(tabName);
-            searchParams.set("activeTab", tabName)
-            console.log(activeTab)
-            setSearchParams(searchParams.toString())
+            searchParams.set('activeTab', tabName);
+            setSearchParams(searchParams.toString());
         },
         activeModal,
         setActiveModal: (modalName: string) => {
