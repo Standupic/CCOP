@@ -5,7 +5,7 @@ import type { CardDetailDto } from 'src/shared/types/CardsApi.types';
 
 import { CardDetailsLimits } from '~/features/CardDetailsLimits';
 import { CardDetailsMainInfoUI } from '~/features/CardDetailsMainInfoUI';
-import { CardDetailsOperations } from '~/features/CardDetailsOperations/CardDetailsOperations';
+import { CardDetailsOperations } from '~/features/CardDetailsOperations';
 import { useGetCardDetails } from '~/shared/api/useGetCardDetails';
 import { WrHorizontalTabs } from '~/shared/ui/AdmiralWrappers';
 import type { WrHorizontalTabProps } from '~/shared/ui/AdmiralWrappers/WrHorizontalTab';
