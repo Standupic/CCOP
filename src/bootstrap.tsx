@@ -6,6 +6,7 @@ import ReactDOM from 'react-dom';
 import App from '~/app';
 
 const orchestrationApiMock: ModuleOrchestrationApi = {
+    invokeBySystemCode: (...args) => Promise.resolve({ result: OperationResult.SUCCESS, ...args }),
     invoke: (...args) => {
         // eslint-disable-next-line no-console
         console.log('invoke', ...args);
