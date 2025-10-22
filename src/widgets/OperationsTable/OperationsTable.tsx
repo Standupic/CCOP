@@ -1,88 +1,110 @@
+import type { FC, ReactNode } from 'react';
 import React from 'react';
-import type { AddTypeToFields } from 'src/shared/utils/typeUtils';
 
 import type { WrColumnType, WrTableRowType } from '~/shared/ui/AdmiralWrappers';
 import { WrLink, WrTable } from '~/shared/ui/AdmiralWrappers';
 
+import { ReadableCurrency } from '../../shared/constants/readableCurrency';
+import type { IOperation } from '../../shared/types/OperationsApi.types';
+import { TransactionalCurrency } from '../../shared/types/OperationsApi.types';
 import * as Styles from './OperationsTable.styles';
 
-interface OperationTableItem {
-    dpan: string;
-    arn: string;
-    rrn: string;
-    operationDateTime: string;
-    transactionSum: string;
-    transactionCur: string;
-    authCode: string;
-    phase: string;
-    action: string;
+interface CardOperationsTableProps {
+    operations: IOperation[];
 }
 
-type TableCardItems = AddTypeToFields<OperationTableItem, React.ReactNode>;
-
-type RowData = WrTableRowType & TableCardItems;
+type RowData = WrTableRowType & IOperation;
 
 const rowList: RowData[] = [
     {
-        id: '0001',
-        dpan: <WrLink href='/AdministrationOfCardTransactions/123456ABCDEF7890/details/'>1234 56AB CDEF 7890</WrLink>,
-        arn: <WrLink href='/AdministrationOfCardTransactions/operations/1/details/'>12345678912345678912345</WrLink>,
-        rrn: '124455',
-        operationDateTime: '12.12.2025 12:30:40',
-        transactionSum: '1 000 000',
-        transactionCur: 'Российский рубль',
-        authCode: '12345',
-        phase: 'Auth',
-        action: 'Reversal',
+        id: '22ad7fa9-9a60-4f45-8df3-aa8b88527880',
+        dpan: '1111-1111-1111-1111-1111',
+        maskedPan: '2442490482734665',
+        transactionLifePhase: 'AUTH',
+        transactionLocalDateTime: '2025-04-25T11:38:19.000+03:00',
+        rrn: '513413504695',
+        authorizationCode: 'D4HJ91',
+        arn: '79999995217716170000069',
+        paymentSystem: 'MIR',
+        transactionAmountValue: '500000.00',
+        transactionAmountCurrency: TransactionalCurrency.RUB,
     },
     {
-        id: '0002',
-        dpan: <WrLink href='/AdministrationOfCardTransactions/123456ABCDEF7890/details/'>1234 56AB CDEF 7890</WrLink>,
-        arn: <WrLink href='/AdministrationOfCardTransactions/operations/2/details/'>12345678912345678912345</WrLink>,
-        rrn: '124455',
-        operationDateTime: '12.12.2025 12:30:40',
-        transactionSum: '1 000 000',
-        transactionCur: 'Российский рубль',
-        authCode: '12345',
-        phase: 'Auth',
-        action: 'Reversal',
+        id: '22ad7fa9-9a60-4145-8df3-aa8b885f7880',
+        dpan: '2222-2222-2222-2222-2222',
+        maskedPan: '2442490482734665',
+        transactionLifePhase: 'AUTH',
+        transactionLocalDateTime: '2025-04-25T11:38:19.000+03:00',
+        rrn: '513413504695',
+        authorizationCode: 'D4HJ91',
+        arn: '79999995217716170000069',
+        paymentSystem: 'MIR',
+        transactionAmountValue: '500000.00',
+        transactionAmountCurrency: TransactionalCurrency.RUB,
+    },
+    {
+        id: '22ad3fa9-9a60-4f45-8df3-aa8b885f7880',
+        dpan: '3333-3333-3333-3333-3333',
+        maskedPan: '2442490482734665',
+        transactionLifePhase: 'AUTH',
+        transactionLocalDateTime: '2025-04-25T11:38:19.000+03:00',
+        rrn: '513413504695',
+        authorizationCode: 'D4HJ91',
+        arn: '79999995217716170000069',
+        paymentSystem: 'MIR',
+        transactionAmountValue: '500000.00',
+        transactionAmountCurrency: TransactionalCurrency.RUB,
     },
 ];
 
 const columnList: WrColumnType[] = [
     {
         name: 'dpan',
-        title: 'DPAN',
-        width: 200,
+        title: 'Карта',
+        width: 160,
+        renderCell(dpan: string): React.ReactNode {
+            return <WrLink href={`/AdministrationOfCardTransactions/${dpan}/details/`}>{dpan}</WrLink>;
+        },
     },
     {
         name: 'arn',
         title: 'ARN',
+        renderCell(arn: string): React.ReactNode {
+            return <WrLink href={`/AdministrationOfCardTransactions/operations/${arn}/details/`}>{arn}</WrLink>;
+        },
     },
     {
         name: 'rrn',
         title: 'RRN',
     },
     {
-        name: 'operationDateTime',
+        name: 'transactionLocalDateTime',
         title: 'Дата и время операции',
         width: 160,
     },
     {
-        name: 'transactionSum',
+        name: 'transactionAmountValue',
         title: 'Сумма транзакции',
+        width: 160,
+        renderCell(transactionAmountValue: string): ReactNode {
+            return <>{transactionAmountValue}</>;
+        },
     },
     {
-        name: 'transactionCur',
+        name: 'transactionAmountCurrency',
         title: 'Валюта транзакции',
         width: 160,
+        renderCell(transactionAmountCurrency: TransactionalCurrency): ReactNode {
+            return <>{ReadableCurrency[transactionAmountCurrency]}</>;
+        },
     },
     {
-        name: 'authCode',
+        name: 'authorizationCode',
         title: 'Код авторизации',
+        width: 140,
     },
     {
-        name: 'phase',
+        name: 'transactionLifePhase',
         title: 'Фаза ЖЦ транзакции',
     },
     {
@@ -91,7 +113,7 @@ const columnList: WrColumnType[] = [
     },
 ];
 
-export const OperationsTable = (): JSX.Element => {
+export const OperationsTable: FC<CardOperationsTableProps> = ({ operations }) => {
     return (
         <Styles.Container>
             <Styles.ItemsCount>{rowList.length > 0 ? `Найдено ${rowList.length} результат` : ''}</Styles.ItemsCount>

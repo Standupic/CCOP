@@ -1,8 +1,13 @@
 import type { AxiosResponse } from 'axios';
 import axios from 'axios';
 
+import { Operation } from '../mapper/Operation';
 import type { CardDetailDto, CardSearchQueryDto, CardSearchResultDto } from '../types/CardsApi.types';
-import type { CardOperationsSearchDto, CardOperationsSearchResultDto } from '../types/OperationsApi.types';
+import type {
+    OperationsSearchDto,
+    OperationsSearchResult,
+    OperationsSearchResultDto,
+} from '../types/OperationsApi.types';
 import { API_URLS } from './config';
 import { API_URL } from './urls';
 
@@ -45,14 +50,16 @@ const fetchCardDetailsById = async (cardId?: string): Promise<CardDetailDto> => 
     }
 };
 
-const fetchCardOperationsByCardId = async (body: CardOperationsSearchDto): Promise<CardOperationsSearchResultDto> => {
+const fetchCardOperationsByCardId = async (body: OperationsSearchDto): Promise<OperationsSearchResult> => {
     try {
-        const response: AxiosResponse<CardOperationsSearchResultDto> = await apiAxiosClient.post(
+        const response: AxiosResponse<OperationsSearchResultDto> = await apiAxiosClient.post(
             `/operations/search`,
             body
         );
 
-        return response.data;
+        const items = response.data.items.map((item) => new Operation(item));
+
+        return { ...response.data, items };
     } catch (error) {
         throw new Error(`Ошибка во время запроса операций по карте: ${error}`);
     }

@@ -1,7 +1,7 @@
 // Операция по карте
 import type { PaginationDto, SortingDto } from './Common.types';
 
-export interface CardOperationsFilterDto {
+export interface OperationsFilterDto {
     cardId: string;
     pan?: string;
     accountNumber?: string;
@@ -13,18 +13,23 @@ export interface CardOperationsFilterDto {
 }
 
 // Поиск операций по карте
-export interface CardOperationsSearchDto {
-    filter: CardOperationsFilterDto;
+export interface OperationsSearchDto {
+    filter: OperationsFilterDto;
     sort?: SortingDto[];
     pagination?: PaginationDto;
 }
 
-export interface TransactionAmount {
-    value: '500000.00';
-    currency: 'RUB';
+export enum TransactionalCurrency {
+    USD = 'USD',
+    RUB = 'RUB',
 }
 
-export interface CardOperationDto {
+export interface TransactionAmount {
+    value: string;
+    currency: TransactionalCurrency;
+}
+
+export interface OperationDto {
     operationId: string;
     dpan: string;
     maskedPan: string;
@@ -37,9 +42,30 @@ export interface CardOperationDto {
     transactionAmount: TransactionAmount;
 }
 
-// Тип для CardOperationsSearchResultDto
-export interface CardOperationsSearchResultDto {
-    items: CardOperationDto[];
+export interface IOperation {
+    id: string;
+    dpan: string;
+    maskedPan: string;
+    transactionLifePhase: 'AUTH';
+    transactionLocalDateTime: string;
+    rrn: string;
+    authorizationCode: string;
+    arn: string;
+    paymentSystem: string;
+    transactionAmountValue: string;
+    transactionAmountCurrency: TransactionalCurrency;
+}
+
+// Тип для OperationsSearchResultDto
+export interface OperationsSearchResultDto {
+    items: OperationDto[];
+    sort?: SortingDto[];
+    pagination?: PaginationDto;
+}
+
+// Тип для OperationsSearchResult
+export interface OperationsSearchResult {
+    items: IOperation[];
     sort?: SortingDto[];
     pagination?: PaginationDto;
 }

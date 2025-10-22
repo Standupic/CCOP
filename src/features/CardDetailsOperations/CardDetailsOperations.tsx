@@ -4,10 +4,10 @@ import { useParams } from 'react-router-dom';
 import styled from 'styled-components';
 
 import { useGetCardOperations } from '~/shared/api/useGetCardOperations';
-import { CardOperationsTable } from '~/widgets/CardOperationsTable';
 import { Loader } from '~/widgets/CardsTable/CardsTable.styles';
+import { OperationsTable } from '~/widgets/OperationsTable';
 
-import type { CardOperationsSearchDto } from '../../shared/types/OperationsApi.types';
+import type { OperationsSearchDto } from '../../shared/types/OperationsApi.types';
 
 const Wrapper = styled.div`
     display: flex;
@@ -16,7 +16,7 @@ const Wrapper = styled.div`
 
 export const CardDetailsOperations: FC = () => {
     const { cardId } = useParams();
-    const [operationsFilter] = useState<CardOperationsSearchDto>({
+    const [operationsFilter] = useState<OperationsSearchDto>({
         filter: {
             cardId: cardId ?? '',
             from: '',
@@ -32,7 +32,7 @@ export const CardDetailsOperations: FC = () => {
                 <Loader />
             ) : (
                 <>
-                    <CardOperationsTable operations={operations?.items ?? []} />
+                    <OperationsTable operations={operations?.items ?? []} />
                 </>
             )}
         </Wrapper>
