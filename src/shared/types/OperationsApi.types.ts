@@ -46,7 +46,7 @@ export interface IOperation {
     id: string;
     dpan: string;
     maskedPan: string;
-    transactionLifePhase: 'AUTH';
+    transactionLifePhase: string;
     transactionLocalDateTime: string;
     rrn: string;
     authorizationCode: string;
