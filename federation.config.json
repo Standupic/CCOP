@@ -1,5 +1,5 @@
 {
-    "name": "AKUL_UI",
+    "name": "erm_akul",
     "filename": "remoteEntry.js",
     "exposes": {
         "./AkulApp": "./src/app/exposes/AkulApp.tsx"
