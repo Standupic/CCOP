@@ -2,6 +2,6 @@
     "name": "erm_akul",
     "filename": "remoteEntry.js",
     "exposes": {
-        "./AkulApp": "./src/app/exposes/AkulApp.tsx"
+        "./erm_akul_UIOpsnext": "./src/app/exposes/erm_akul_UIOpsnext.tsx"
     }
 }
