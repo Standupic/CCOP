@@ -1,8 +1,7 @@
-import type { ButtonProps } from '@admiral-ds/react-ui';
-import { Button } from '@admiral-ds/react-ui';
-import type { Ref } from 'react';
+import type { ModalProps } from '@admiral-ds/react-ui';
+import { Modal } from '@admiral-ds/react-ui';
 import React from 'react';
 
-export const WrModal = React.forwardRef((props: Readonly<ButtonProps>, ref: Ref<HTMLButtonElement> | undefined) => {
-    return <Button ref={ref} {...props} />;
+export const WrModal = React.forwardRef((props: Readonly<ModalProps>) => {
+    return <Modal {...props} />;
 });
