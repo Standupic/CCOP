@@ -4,9 +4,9 @@ import { useQuery } from '@tanstack/react-query';
 import type { OperationsSearchDto, OperationsSearchResult } from '../types/OperationsApi.types';
 import { apiClient } from './client';
 
-export const useGetCardOperations = (body: OperationsSearchDto): UseQueryResult<OperationsSearchResult, unknown> => {
+export const useGetOperations = (body: OperationsSearchDto): UseQueryResult<OperationsSearchResult, unknown> => {
     return useQuery({
         queryKey: ['cardDetailsOperations', body],
-        queryFn: async () => await apiClient.fetchCardOperationsByCardId(body),
+        queryFn: async () => await apiClient.fetchOperationsByFilter(body),
     });
 };

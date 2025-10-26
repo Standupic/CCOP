@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { useGetCardOperations } from '~/shared/api/useGetCardOperations';
+import { useGetOperations } from '~/shared/api/useGetOperations';
 import { OperationsForm } from '~/widgets/OperationsForm';
 import { OperationsTable } from '~/widgets/OperationsTable';
 
@@ -15,7 +15,7 @@ export const OperationsSearchUI = (): JSX.Element => {
             to: '',
         },
     });
-    const { data: operations, isFetching } = useGetCardOperations(operationsFilter);
+    const { data: operations, isFetching } = useGetOperations(operationsFilter);
 
     return (
         <Styles.Box>

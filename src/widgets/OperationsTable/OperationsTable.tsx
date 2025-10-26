@@ -1,10 +1,10 @@
-import { SystemUndoOutline } from '@admiral-ds/icons';
-import { TextButton } from '@admiral-ds/react-ui';
 import type { FC, ReactNode } from 'react';
 import React from 'react';
 
 import type { WrColumnType, WrTableRowType } from '~/shared/ui/AdmiralWrappers';
 import { WrLink, WrPill, WrTable } from '~/shared/ui/AdmiralWrappers';
+import { ReversalButton } from '~/widgets/OperationsTable/ReversalButton';
+import { ReversalModal } from '~/widgets/ReversalModal';
 
 import { ReadableCurrency } from '../../shared/constants/readableCurrency';
 import type { IOperation } from '../../shared/types/OperationsApi.types';
@@ -123,15 +123,7 @@ const columnList: WrColumnType[] = [
         name: 'action',
         title: 'Действия',
         renderCell(_, row: IOperation): ReactNode {
-            return (
-                <TextButton
-                    disabled={row.transactionLifePhase === 'PRESENTMENT'}
-                    text='Reversal'
-                    iconStart={<SystemUndoOutline />}
-                >
-                    Reversal
-                </TextButton>
-            );
+            return <ReversalButton transactionLifePhase={row.transactionLifePhase} id={row.id} />;
         },
         width: 123,
     },
@@ -142,6 +134,8 @@ export const OperationsTable: FC<CardOperationsTableProps> = ({ operations }) =>
         <Styles.Container>
             <Styles.ItemsCount>{rowList.length > 0 ? `Найдено ${rowList.length} результат` : ''}</Styles.ItemsCount>
             <WrTable columnList={columnList} rowList={rowList} />
+
+            <ReversalModal />
         </Styles.Container>
     );
 };
