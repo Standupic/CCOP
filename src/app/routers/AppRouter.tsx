@@ -4,6 +4,8 @@ import React from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ROUTES } from 'src/shared/constants/routes';
 
+import { CardsSearchUI } from '~/features/CardsSearchUI';
+import { OperationsSearchUI } from '~/features/OperationsSearchUI';
 import { CardDetailsPage } from '~/pages/CardDetailsPage';
 import { HomePage } from '~/pages/HomePage';
 import { LimitDetailsPage } from '~/pages/LimitDetailsPage';
@@ -13,14 +15,19 @@ import { OperationDetailsPage } from '~/pages/OperationDetailsPage';
 
 export const AppRouter: FC<ErmoFederatedMenuHandlerProps> = ({ baseURL, ...props }) => {
     return (
-        <BrowserRouter basename={baseURL}>
-            <Routes>
-                <Route path={ROUTES.HOME} element={<HomePage {...props} />}></Route>
-                <Route path={ROUTES.CARD_DETAILS} element={<CardDetailsPage {...props} />}></Route>
-                <Route path={ROUTES.LIMIT_DETAILS} element={<LimitDetailsPage {...props} />}></Route>
-                <Route path={ROUTES.OPERATION_DETAILS} element={<OperationDetailsPage {...props} />} />
-                <Route path='*' element={<div>404</div>}></Route>
-            </Routes>
-        </BrowserRouter>
+        <>
+            <BrowserRouter basename={baseURL}>
+                <Routes>
+                    <Route path={ROUTES.HOME} element={<HomePage {...props} />}>
+                        <Route path={ROUTES.HOME} element={<CardsSearchUI />} />
+                        <Route path={ROUTES.OPERATIONS} element={<OperationsSearchUI />} />s
+                    </Route>
+                    <Route path={ROUTES.CARD_DETAILS} element={<CardDetailsPage {...props} />}></Route>
+                    <Route path={ROUTES.LIMIT_DETAILS} element={<LimitDetailsPage {...props} />}></Route>
+                    <Route path={ROUTES.OPERATION_DETAILS} element={<OperationDetailsPage {...props} />} />
+                    <Route path='*' element={<div>404</div>}></Route>
+                </Routes>
+            </BrowserRouter>
+        </>
     );
 };
