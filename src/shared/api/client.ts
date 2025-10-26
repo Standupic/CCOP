@@ -27,9 +27,9 @@ const searchCards = async (cardNum: string): Promise<CardSearchResultDto> => {
 
     let req: CardSearchQueryDto;
     if (numericRegex.test(cardNum)) {
-        req = { filter: { pan: cardNum }, pagination: { pageNumber: 1, pageSize: 25 } };
+        req = { filter: { pan: cardNum }, pagination: { pageNumber: 1, pageSize: 25, totalPages: 1 } };
     } else {
-        req = { filter: { dpan: cardNum }, pagination: { pageNumber: 1, pageSize: 25 } };
+        req = { filter: { dpan: cardNum }, pagination: { pageNumber: 1, pageSize: 25, totalPages: 1 } };
     }
 
     try {
