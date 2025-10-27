@@ -1,24 +1,27 @@
 import type { FC } from 'react';
-import React, { useState } from 'react';
+import React from 'react';
+import { Outlet } from 'react-router';
+import { useLocation, useNavigate } from 'react-router-dom';
 
-import { CardsSearchUI } from '~/features/CardsSearchUI';
-import { OperationsSearchUI } from '~/features/OperationsSearchUI';
 import type { WrHorizontalTabProps } from '~/shared/ui/AdmiralWrappers/WrHorizontalTab';
 import { WrHorizontalTabs } from '~/shared/ui/AdmiralWrappers/WrHorizontalTabs';
 
 import * as Style from './HomePage.styles';
 
 const tabs: WrHorizontalTabProps[] = [
-    { text: 'Карты', tabId: '0' },
-    { text: 'Операции', tabId: '1' },
+    { text: 'Карты', tabId: '/' },
+    { text: 'Операции', tabId: '/operations' },
 ] as const;
 
 export const HomePage: FC = () => {
-    const [selectedTab, setSelectedTab] = useState('0');
+    const location = useLocation();
+    const navigate = useNavigate();
+
     return (
         <Style.Box>
-            <WrHorizontalTabs tabs={tabs} onSelectTab={setSelectedTab} />
-            {selectedTab === '0' ? <CardsSearchUI /> : <OperationsSearchUI />}
+            <WrHorizontalTabs tabs={tabs} onSelectTab={navigate} defaultSelectedTabId={location.pathname ?? '/'} />
+
+            <Outlet />
         </Style.Box>
     );
 };

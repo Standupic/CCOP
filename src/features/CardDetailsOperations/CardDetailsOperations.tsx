@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import styled from 'styled-components';
 
-import { useGetCardOperations } from '~/shared/api/useGetCardOperations';
+import { useGetOperations } from '~/shared/api/useGetOperations';
 import { Loader } from '~/widgets/CardsTable/CardsTable.styles';
 import { OperationsTable } from '~/widgets/OperationsTable';
 
@@ -23,7 +23,7 @@ export const CardDetailsOperations: FC = () => {
             to: '',
         },
     });
-    const { data: operations, isFetching } = useGetCardOperations(operationsFilter);
+    const { data: operations, isFetching } = useGetOperations(operationsFilter);
 
     return (
         <Wrapper>

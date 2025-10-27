@@ -4,6 +4,9 @@ import axios from 'axios';
 import { Operation } from '../mapper/Operation';
 import type { CardDetailDto, CardSearchQueryDto, CardSearchResultDto } from '../types/CardsApi.types';
 import type {
+    OperationDetailsDto,
+    OperationReversalDto,
+    OperationReversalResultDto,
     OperationsSearchDto,
     OperationsSearchResult,
     OperationsSearchResultDto,
@@ -24,9 +27,9 @@ const searchCards = async (cardNum: string): Promise<CardSearchResultDto> => {
 
     let req: CardSearchQueryDto;
     if (numericRegex.test(cardNum)) {
-        req = { filter: { pan: cardNum }, pagination: { pageNumber: 1, pageSize: 25 } };
+        req = { filter: { pan: cardNum }, pagination: { pageNumber: 1, pageSize: 25, totalPages: 1 } };
     } else {
-        req = { filter: { dpan: cardNum }, pagination: { pageNumber: 1, pageSize: 25 } };
+        req = { filter: { dpan: cardNum }, pagination: { pageNumber: 1, pageSize: 25, totalPages: 1 } };
     }
 
     try {
@@ -50,7 +53,7 @@ const fetchCardDetailsById = async (cardId?: string): Promise<CardDetailDto> => 
     }
 };
 
-const fetchCardOperationsByCardId = async (body: OperationsSearchDto): Promise<OperationsSearchResult> => {
+const fetchOperationsByFilter = async (body: OperationsSearchDto): Promise<OperationsSearchResult> => {
     try {
         const response: AxiosResponse<OperationsSearchResultDto> = await apiAxiosClient.post(
             `/operations/search`,
@@ -65,8 +68,36 @@ const fetchCardOperationsByCardId = async (body: OperationsSearchDto): Promise<O
     }
 };
 
+const fetchOperationById = async (operationId: string): Promise<OperationDetailsDto> => {
+    try {
+        const response: AxiosResponse<OperationDetailsDto> = await apiAxiosClient.get(`/operations/${operationId}`);
+
+        return response.data;
+    } catch (error) {
+        throw new Error(`Ошибка во время запроса операций: ${error}`);
+    }
+};
+
+const reversalOperation = async ({
+    operationId,
+    ...body
+}: OperationReversalDto): Promise<OperationReversalResultDto> => {
+    try {
+        const response: AxiosResponse<OperationReversalResultDto> = await apiAxiosClient.post(
+            `/operations/${operationId}/reversal`,
+            body
+        );
+
+        return response.data;
+    } catch (error) {
+        throw new Error(`Ошибка во время запроса операций по карте: ${error}`);
+    }
+};
+
 export const apiClient = {
     searchCards,
     fetchCardDetailsById,
-    fetchCardOperationsByCardId,
+    fetchOperationsByFilter,
+    fetchOperationById,
+    reversalOperation,
 };

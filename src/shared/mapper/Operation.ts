@@ -10,7 +10,7 @@ export class Operation implements IOperation {
     rrn: string;
     transactionAmountCurrency: TransactionalCurrency;
     transactionAmountValue: string;
-    transactionLifePhase: 'AUTH';
+    transactionLifePhase: string;
     transactionLocalDateTime: string;
 
     public constructor(private operationDto: OperationDto) {
