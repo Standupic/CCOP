@@ -2,6 +2,7 @@ import React from 'react';
 import { useParams } from 'react-router-dom';
 import { useActiveParams } from 'src/shared/hooks/useActiveParams';
 import type { CardDetailDto } from 'src/shared/types/CardsApi.types';
+import { routeUtils } from 'src/shared/utils/routesUtils';
 
 import { CardDetailsLimits } from '~/features/CardDetailsLimits';
 import { CardDetailsMainInfoUI } from '~/features/CardDetailsMainInfoUI';
@@ -57,7 +58,7 @@ export const CardDetailsPage: React.FC = () => {
     return (
         <Style.Box>
             <Style.BackLink>
-                <LinkBack text='Результаты поиска' />
+                <LinkBack href={routeUtils.createRootUrl()} text='Результаты поиска' />
             </Style.BackLink>
             <Style.CardNumberWithBadges>
                 <CardNumberPills

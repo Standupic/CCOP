@@ -3,6 +3,7 @@ import type { CardItemDto, CardSearchResultDto } from 'src/shared/types/CardsApi
 import { routeUtils } from 'src/shared/utils/routesUtils';
 import type { AddTypeToFields } from 'src/shared/utils/typeUtils';
 
+import { useCardsSearch } from '~/shared/api/useCardsSearch';
 import {
     type WrColumnType,
     WrLink,
@@ -65,13 +66,9 @@ const rowList = (data?: CardSearchResultDto) => {
     return res;
 };
 
-interface CardsTableProps {
-    data?: CardSearchResultDto;
-    loading: boolean;
-}
-
-export const CardsTable = ({ data, loading }: CardsTableProps): JSX.Element => {
-    if (loading) {
+export const CardsTable = (): JSX.Element => {
+    const { data, isFetching } = useCardsSearch();
+    if (isFetching) {
         return (
             <Styles.Loader>
                 <WrSpinner dimension='xl' />

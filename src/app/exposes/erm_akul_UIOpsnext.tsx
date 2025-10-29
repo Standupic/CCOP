@@ -6,10 +6,11 @@ import React from 'react';
 import { withMicrofrontendTheme } from '~/app/providers/withTheme';
 import { withVirtualizedStyles } from '~/app/providers/withVirtualizedStyles';
 
+import { withContext } from '../providers/withContext';
 import { withQuery } from '../providers/withQuery';
 import { AppRouter } from '../routers';
 
-const withProviders = compose(withMicrofrontendTheme, withVirtualizedStyles, withQuery);
+const withProviders = compose(withMicrofrontendTheme, withVirtualizedStyles, withQuery, withContext);
 
 export const MicrofrontendErmo: FC<ErmoFederatedMenuHandlerProps> = (props) => {
     return <AppRouter {...props} />;
