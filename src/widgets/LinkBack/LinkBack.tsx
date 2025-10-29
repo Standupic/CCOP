@@ -6,6 +6,7 @@ import { WrLink } from '~/shared/ui/AdmiralWrappers';
 
 interface LinkBackProps {
     text: string;
+    href?: string;
 }
 
 const Divider = styled.div`
@@ -13,15 +14,17 @@ const Divider = styled.div`
     height: 12px;
 `;
 
-export const LinkBack = ({ text }: LinkBackProps): JSX.Element => {
+export const LinkBack = ({ text, href }: LinkBackProps): JSX.Element => {
+    const conditionalProps = href
+        ? { href: href }
+        : {
+              onClick: (e: React.MouseEvent<HTMLAnchorElement>) => {
+                  e.preventDefault();
+                  window.history.back();
+              },
+          };
     return (
-        <WrLink
-            appearance='primary'
-            onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
-                e.preventDefault();
-                window.history.back();
-            }}
-        >
+        <WrLink appearance='primary' {...conditionalProps}>
             <SystemArrowLeftOutline width={24} />
             <Divider />
             {text}

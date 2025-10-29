@@ -1,12 +1,13 @@
 import { SystemSearchOutline } from '@admiral-ds/icons';
 import type { InputFieldProps } from '@admiral-ds/react-ui';
 import { Button } from '@admiral-ds/react-ui';
-import type { UseMutateFunction } from '@tanstack/react-query';
-import React from 'react';
+import React, { useEffect } from 'react';
 import type { SubmitHandler, UseControllerProps } from 'react-hook-form';
 import { useController, useForm } from 'react-hook-form';
-import type { CardSearchResultDto } from 'src/shared/types/CardsApi.types';
+import { useAppContext } from 'src/shared/hooks/useAppContext';
+import { luhnCheck } from 'src/shared/utils/validationUtils';
 
+import { useCardsSearch } from '~/shared/api/useCardsSearch';
 import { WrInputField } from '~/shared/ui/AdmiralWrappers';
 
 import * as Styles from './CardsForm.styles';
@@ -29,24 +30,42 @@ const CardInputField = (props: InputFieldProps & UseControllerProps<CardSearchIn
     );
 };
 
-interface CardsFormProps {
-    CardsSearchMutateFn: UseMutateFunction<CardSearchResultDto, Error, string, unknown>;
-    loading: boolean;
-}
+export function CardsForm(): JSX.Element {
+    const { handleSubmit, control, setValue, getValues } = useForm<CardSearchInputs>({
+        defaultValues: { cardNum: '' },
+        mode: 'onChange',
+    });
 
-export function CardsForm({ CardsSearchMutateFn, loading }: CardsFormProps): JSX.Element {
-    const { handleSubmit, control } = useForm<CardSearchInputs>({ defaultValues: { cardNum: '' }, mode: 'onChange' });
+    const { cardsSearchActions: actions } = useAppContext();
+
+    const { data, isFetching } = useCardsSearch();
 
     const onSubmit: SubmitHandler<CardSearchInputs> = (data) => {
-        CardsSearchMutateFn(data.cardNum);
+        actions.updateCardNum(data.cardNum);
     };
+
+    /**
+     * Эффект необходим для скрытия не шифрованного номера карты
+     * путем установки значения поля 'cardNum' на основе данных из пропса 'data'.
+     * Если значение 'cardNum' не является числом и пропс 'data' содержит элементы,
+     * то устанавливает значение 'cardNum' равным dpan первого элемента массива items.
+     *
+     * @param {Object} data - Объект с данными, содержащий массив items.
+     * @param {Function} getValues - Функция для получения значений полей формы.
+     * @param {Function} setValue - Функция для установки значения поля формы.
+     */
+    useEffect(() => {
+        if (!/^\d+$/.test(getValues('cardNum')) && data && data.items.length > 0) {
+            setValue('cardNum', data.items[0].dpan);
+        }
+    }, [data, getValues, setValue]);
 
     return (
         <Styles.Container>
             <form onSubmit={handleSubmit(onSubmit)}>
                 <Styles.FormContent>
                     <CardInputField
-                        isLoading={loading}
+                        disabled={isFetching}
                         style={{ width: 320 }}
                         dimension='s'
                         label='Номер карты / Dpan'
@@ -55,7 +74,16 @@ export function CardsForm({ CardsSearchMutateFn, loading }: CardsFormProps): JSX
                         control={control}
                         maxLength={16}
                         rules={{
+                            required: { value: true, message: 'Поле обязательное' },
                             minLength: { value: 16, message: 'Номер карты состоит 16 символов' },
+                            validate: {
+                                luhnAlgo: (val) => {
+                                    if (/^\d+$/.test(val)) {
+                                        return luhnCheck(val) || 'Не корректный номер карты';
+                                    }
+                                    return true;
+                                },
+                            },
                         }}
                     />
                     <Button
@@ -64,7 +92,7 @@ export function CardsForm({ CardsSearchMutateFn, loading }: CardsFormProps): JSX
                         type='submit'
                         iconStart={<SystemSearchOutline />}
                         displayAsSquare
-                        loading={loading}
+                        disabled={isFetching}
                     />
                 </Styles.FormContent>
             </form>
