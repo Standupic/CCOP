@@ -13,7 +13,8 @@ const HOST_IFT_ERMO = 'epa-ig-if-lb.test.vtb.ru';
 // const HOST_HOTFIX_ERMO = 'epa-ig-hf-lb.test.vtb.ru';
 
 const BASE_TYK_DEV = `https://ms-ccop-m131-lan-hms-bff.ccop-akul-dev.innodev.local/api/front/v1`;
-const BASE_TYK_IFT = 'https://ms-ccop-m131-lan-hms-bff.ccop-akul-ift.test.vtb.ru/api/front/v1';
+// const BASE_TYK_IFT = 'https://ms-ccop-m131-lan-hms-bff.ccop-akul-ift.test.vtb.ru/api/front/v1';
+const BASE_TYK_IFT = 'https://iftykc-gw-fapi-main-lb.test.vtb.ru/inside/public/main/frontapi/kib/ccop/akulBff/v1';
 const BASE_TYK_PROD = '';
 
 export const getStand = (): Stand => {
