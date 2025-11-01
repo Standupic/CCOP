@@ -19,7 +19,7 @@ const apiAxiosClient = axios.create({
     baseURL: API_URL,
     headers: {
         'Content-Type': 'application/json',
-        'X-Client-Id': 'ERMO',
+        'X-Client-Id': 'ERMO_K3@app.b2c.vtb.ru',
     },
     withCredentials: getStand() != 'dev',
 });
