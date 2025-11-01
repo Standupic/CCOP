@@ -1,88 +1,54 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
+import type { LimitFilterDto, LimitItemDto } from 'src/shared/types/LimitsApi.types';
 import { routeUtils } from 'src/shared/utils/routesUtils';
 import type { AddTypeToFields } from 'src/shared/utils/typeUtils';
 
+import { useGetLimits } from '~/shared/api/useGetLimits';
 import type { WrColumnType, WrTableRowType } from '~/shared/ui/AdmiralWrappers';
 import { WrButton, WrDrawer, WrLink, WrSelect, WrTable } from '~/shared/ui/AdmiralWrappers';
 
 import * as Styles from './CardDetailsLimitsTable.styles';
 
-interface OperationTableItem {
-    limitId: string;
-    limitType: string;
-    calcPeriod: string;
-    duration: string;
-    limitSum: string;
-    amountSpent: string;
-    dataSource: string;
-    status: string;
-    action: string;
+interface LimitsTableColumnType extends WrColumnType {
+    name: keyof LimitItemDto | 'action';
 }
 
-type TableCardItems = AddTypeToFields<OperationTableItem, React.ReactNode>;
+type TableLimitItems = AddTypeToFields<LimitItemDto, React.ReactNode> & WrTableRowType;
 
-type RowData = WrTableRowType & TableCardItems;
-
-const rowList: RowData[] = [
-    {
-        id: '0001',
-        limitId: <WrLink href={routeUtils.createLimitDetailsUrl('123456789123')}>123456789123...</WrLink>,
-        limitType: 'Снятие средств с карты',
-        calcPeriod: 'Месяц',
-        duration: '12',
-        limitSum: '10 000 000 руб.',
-        amountSpent: '5 000 000 руб.',
-        dataSource: 'Общебанковский',
-        status: 'Активный',
-        action: '...',
-    },
-    {
-        id: '0002',
-        limitId: <WrLink href={routeUtils.createLimitDetailsUrl('123456789123')}>123456789123...</WrLink>,
-        limitType: 'Снятие средств с карты',
-        calcPeriod: 'Месяц',
-        duration: '12',
-        limitSum: '10 000 000 руб.',
-        amountSpent: '5 000 000 руб.',
-        dataSource: 'Общебанковский',
-        status: 'Активный',
-        action: '...',
-    },
-];
-
-const columnList: WrColumnType[] = [
+const columnList: LimitsTableColumnType[] = [
     {
         name: 'limitId',
         title: 'ID лимита',
         width: 160,
+        renderCell: (id) => <WrLink href={routeUtils.createLimitDetailsUrl(id)}>{id}</WrLink>,
     },
     {
-        name: 'limitType',
+        name: 'limitUtilization',
         title: 'Тип лимита ',
         width: 160,
     },
     {
-        name: 'calcPeriod',
+        name: 'periodType',
         title: 'Период расчета',
     },
     {
-        name: 'duration',
+        name: 'periodLen',
         title: 'Продолжительность',
         width: 160,
     },
     {
-        name: 'limitSum',
+        name: 'sum',
         title: 'Сумма лимита',
         width: 160,
     },
     {
-        name: 'amountSpent',
+        name: 'count',
         title: 'Израсходованная сумма',
         width: 160,
     },
     {
-        name: 'dataSource',
+        name: 'sourceInfo',
         title: 'Источник данных',
         width: 140,
     },
@@ -96,69 +62,80 @@ const columnList: WrColumnType[] = [
     },
 ];
 
-const FiltersDrawerContent = () => {
-    return (
-        <Styles.FiltersContainer>
-            <Styles.FiltersFields>
-                <WrSelect
-                    dimension='s'
-                    style={{ width: '100%' }}
-                    title='Статус'
-                    placeholder='Выберите значение'
-                    selectOptions={['123123', '123121rerere']}
-                />
-                <WrSelect
-                    dimension='s'
-                    style={{ width: '100%' }}
-                    title='Источник данных'
-                    placeholder='Выберите значение'
-                    selectOptions={[]}
-                />
-                <WrSelect
-                    dimension='s'
-                    style={{ width: '100%' }}
-                    title='Тип лимита'
-                    placeholder='Выберите значение'
-                    selectOptions={[]}
-                />
-                <WrSelect
-                    dimension='s'
-                    style={{ width: '100%' }}
-                    title='Период расчета лимита'
-                    placeholder='Выберите значение'
-                    selectOptions={[]}
-                />
-                <WrSelect
-                    dimension='s'
-                    style={{ width: '100%' }}
-                    title='Уровень применения лимита'
-                    placeholder='Выберите значение'
-                    selectOptions={[]}
-                />
-            </Styles.FiltersFields>
-            <Styles.FiltersButtons>
-                <WrButton dimension='s' appearance='secondary' onClick={() => null}>
-                    Сбросить фильтры
-                </WrButton>
-                <Styles.CancelAndShowButtons>
-                    <WrButton dimension='s' appearance='secondary' onClick={() => null}>
-                        Отмена
-                    </WrButton>
-                    <WrButton dimension='s' appearance='primary' onClick={() => null}>
-                        Показать
-                    </WrButton>
-                </Styles.CancelAndShowButtons>
-            </Styles.FiltersButtons>
-        </Styles.FiltersContainer>
-    );
-};
-
 export const CardDetailsLimitsTable: React.FC = () => {
     const [opened, setOpened] = React.useState(false);
 
     const { cardId } = useParams();
 
-    console.log(cardId);
+    const [limitFilter, setLimitFilter] = useState<LimitFilterDto>({
+        cardId: cardId ?? '',
+        clientId: '',
+        groupCode: '',
+        holderId: '',
+        productInstanceId: '',
+        representativeId: '',
+    });
+
+    const { data } = useGetLimits({ filter: limitFilter });
+
+    const FiltersDrawerContent = () => {
+        return (
+            <Styles.FiltersContainer>
+                <Styles.FiltersFields>
+                    <WrSelect
+                        dimension='s'
+                        style={{ width: '100%' }}
+                        title='Статус'
+                        placeholder='Выберите значение'
+                        selectOptions={['1', '2']}
+                        value={limitFilter.clientId}
+                        onChange={(e) => setLimitFilter((prev) => ({ ...prev, clientId: e.target.value }))}
+                    />
+                    <WrSelect
+                        dimension='s'
+                        style={{ width: '100%' }}
+                        title='Источник данных'
+                        placeholder='Выберите значение'
+                        selectOptions={[]}
+                    />
+                    <WrSelect
+                        dimension='s'
+                        style={{ width: '100%' }}
+                        title='Тип лимита'
+                        placeholder='Выберите значение'
+                        selectOptions={[]}
+                    />
+                    <WrSelect
+                        dimension='s'
+                        style={{ width: '100%' }}
+                        title='Период расчета лимита'
+                        placeholder='Выберите значение'
+                        selectOptions={[]}
+                    />
+                    <WrSelect
+                        dimension='s'
+                        style={{ width: '100%' }}
+                        title='Уровень применения лимита'
+                        placeholder='Выберите значение'
+                        selectOptions={[]}
+                    />
+                </Styles.FiltersFields>
+                <Styles.FiltersButtons>
+                    <WrButton dimension='s' appearance='secondary' onClick={() => null}>
+                        Сбросить фильтры
+                    </WrButton>
+                    <Styles.CancelAndShowButtons>
+                        <WrButton dimension='s' appearance='secondary' onClick={() => null}>
+                            Отмена
+                        </WrButton>
+                        <WrButton dimension='s' appearance='primary' onClick={() => null}>
+                            Показать
+                        </WrButton>
+                    </Styles.CancelAndShowButtons>
+                </Styles.FiltersButtons>
+            </Styles.FiltersContainer>
+        );
+    };
 
     return (
         <Styles.Box>
@@ -174,7 +151,7 @@ export const CardDetailsLimitsTable: React.FC = () => {
                 </WrButton>
             </Styles.Buttons>
             <Styles.Table>
-                <WrTable columnList={columnList} rowList={rowList} />
+                {data?.items ? <WrTable columnList={columnList} rowList={data?.items as TableLimitItems[]} /> : ''}
             </Styles.Table>
         </Styles.Box>
     );
