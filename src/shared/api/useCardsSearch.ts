@@ -13,12 +13,6 @@ export const useCardsSearch = (): UseQueryResult<CardSearchResultDto, unknown> =
             const response = await apiClient.searchCards(cardNum);
             return response;
         },
-        // onSuccess: (data) => {
-        //     const numericRegex = /^\d+$/;
-        //     if (!numericRegex.test(cardNum)) {
-        //         setFieldValue(data.items[0].dpan);
-        //     }
-        // },
         retry: false,
         enabled: !!cardNum,
         refetchOnWindowFocus: false,

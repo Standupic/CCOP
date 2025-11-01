@@ -3,6 +3,7 @@ import axios from 'axios';
 
 import { Operation } from '../mapper/Operation';
 import type { CardDetailDto, CardSearchQueryDto, CardSearchResultDto } from '../types/CardsApi.types';
+import type { LimitFilterDto, LimitSearchQueryDto, LimitSearchResultDto } from '../types/LimitsApi.types';
 import type {
     OperationDetailsDto,
     OperationReversalDto,
@@ -12,14 +13,15 @@ import type {
     OperationsSearchResultDto,
 } from '../types/OperationsApi.types';
 import { API_URLS } from './config';
-import { API_URL } from './urls';
+import { API_URL, getStand } from './urls';
 
 const apiAxiosClient = axios.create({
     baseURL: API_URL,
-    // timeout: 10000,
     headers: {
         'Content-Type': 'application/json',
+        'X-Client-Id': 'ERMO',
     },
+    withCredentials: getStand() != 'dev',
 });
 
 const searchCards = async (cardNum: string): Promise<CardSearchResultDto> => {
@@ -94,10 +96,30 @@ const reversalOperation = async ({
     }
 };
 
+const fetchLimits = async (filter: LimitFilterDto): Promise<LimitSearchResultDto> => {
+    try {
+        const response = await apiAxiosClient.post<LimitSearchQueryDto, AxiosResponse<LimitSearchResultDto>>(
+            API_URLS.LIMITS_SEARCH,
+            {
+                filter: filter,
+                pagination: {
+                    pageNumber: 1,
+                    pageSize: 25,
+                },
+            }
+        );
+
+        return response.data;
+    } catch (error) {
+        throw new Error(`Ошибка во время запроса лимитов: ${error}`);
+    }
+};
+
 export const apiClient = {
     searchCards,
     fetchCardDetailsById,
     fetchOperationsByFilter,
     fetchOperationById,
     reversalOperation,
+    fetchLimits,
 };

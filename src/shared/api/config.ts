@@ -6,4 +6,7 @@ export const ENV = {
 export enum API_URLS {
     CARDS_SEARCH = '/cards/search',
     CARD_DETAILS = '/cards/{cardId}',
+    LIMITS_SEARCH = '/limits/search',
+    LIMIT_DETAILS = '/limits/{limitId}',
+    ADD_LIMIT = '/limits',
 }
