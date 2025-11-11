@@ -31,7 +31,7 @@ const columnList: WrColumnType[] = [
     {
         name: 'gbl',
         title: 'Наименование ЮЛ',
-        width: 370,
+        width: 300,
     },
     {
         name: 'accountNumber',
@@ -41,11 +41,12 @@ const columnList: WrColumnType[] = [
     {
         name: 'productCode',
         title: 'Наименование продукта',
-        width: 240,
+        width: 300,
     },
     {
         name: 'clientId',
         title: 'Идентификатор клиента',
+        width: 200,
     },
 ];
 
