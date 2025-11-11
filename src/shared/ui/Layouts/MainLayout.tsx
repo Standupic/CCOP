@@ -11,7 +11,7 @@ export const MainLayout: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
     console.log(props);
     return (
         <Styles.Container>
-            {getStand() === 'dev' ? (
+            {getStand() !== 'dev' ? (
                 <Styles.UpperHeader>
                     <WrT font='Header/H6'>Администрирование карточных операций ЮЛ</WrT>
                     <WrButton

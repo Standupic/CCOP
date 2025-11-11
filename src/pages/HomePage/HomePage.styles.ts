@@ -7,7 +7,4 @@ export const Box = styled.div`
     flex-direction: column;
     ${typography['Body/Body 1 Long']};
     gap: 14px;
-    margin-top: 16px;
-    margin-left: 24px;
-    margin-right: 24px;
 `;

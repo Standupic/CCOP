@@ -18,4 +18,8 @@ export const Content = styled.div`
     width: 100%;
     height: 100%;
     background: ${(p) => p.theme.color['Special/Static White']};
+    padding-top: 16px;
+    padding-left: 24px;
+    padding-right: 24px;
+    border-radius: 8px;
 `;
