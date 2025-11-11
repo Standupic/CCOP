@@ -14,5 +14,6 @@ export const useOperationReversal = (): UseMutationResult<
         mutationFn: async (body: OperationReversalDto) => {
             return await apiClient.reversalOperation(body);
         },
+        retry: false,
     });
 };

@@ -15,8 +15,8 @@ export const useGetLimits = ({ filter }: UseGetLimitsProps): UseQueryResult<Limi
             const response = apiClient.fetchLimits(filter);
             return response;
         },
-        retry: false,
         enabled: !!filter.cardId,
+        retry: false,
         refetchOnWindowFocus: false,
     });
 

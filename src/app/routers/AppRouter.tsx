@@ -10,15 +10,23 @@ import { CardDetailsPage } from '~/pages/CardDetailsPage';
 import { HomePage } from '~/pages/HomePage';
 import { LimitDetailsPage } from '~/pages/LimitDetailsPage';
 import { OperationDetailsPage } from '~/pages/OperationDetailsPage';
+import { MainLayout } from '~/shared/ui/Layouts/MainLayout';
 
 // В данном случае показан пример использования baseURL СУБО, в которое будут встраиваться через библиотеку @vtb-ermo/contracts
 
-export const AppRouter: FC<ErmoFederatedMenuHandlerProps> = ({ baseURL, ...props }) => {
+export const AppRouter: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
     return (
         <>
-            <BrowserRouter basename={baseURL}>
+            <BrowserRouter basename={props.baseURL}>
                 <Routes>
-                    <Route path={ROUTES.HOME} element={<HomePage {...props} />}>
+                    <Route
+                        path={ROUTES.HOME}
+                        element={
+                            <MainLayout {...props}>
+                                <HomePage />
+                            </MainLayout>
+                        }
+                    >
                         <Route path={ROUTES.HOME} element={<CardsSearchUI />} />
                         <Route path={ROUTES.OPERATIONS} element={<OperationsSearchUI />} />s
                     </Route>
