@@ -1,5 +1,14 @@
 import type { PaginationDto, SortingDto } from './Common.types';
 
+export enum LimitLevelEnum {
+    CARD = 'CARD',
+    GROUP = 'GROUP',
+    PRODUCT_INSTANCE = 'PRODUCT_INSTANCE',
+    HOLDER = 'HOLDER',
+    CLIENT = 'CLIENT',
+    REPRESENTATIVE = 'REPRESENTATIVE',
+}
+
 // Тип для LimitSearchQueryDto
 export interface LimitSearchQueryDto {
     filter: LimitFilterDto;
@@ -15,6 +24,11 @@ export interface LimitFilterDto {
     holderId?: string;
     representativeId?: string;
     cardId: string;
+    statuses?: LimitStatusEnum[];
+    periodTypes?: LimitPeriodTypeEnum[];
+    levels?: LimitLevelEnum[];
+    sourcesInfo?: string[];
+    operationSelectionCodes?: string[];
 }
 
 // Тип для LimitSearchResultDto

@@ -9,5 +9,7 @@ export const useGetOperationById = (operationId: string | null): UseQueryResult<
         queryKey: ['cardDetailsOperations', operationId],
         queryFn: async () => await apiClient.fetchOperationById(operationId as string),
         enabled: !!operationId,
+        retry: false,
+        refetchOnWindowFocus: false,
     });
 };

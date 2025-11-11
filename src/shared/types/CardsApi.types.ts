@@ -32,6 +32,7 @@ export interface CardItemDto {
     clientId: string;
     productInstanceId?: string;
     cardId: string;
+    client: CardClientDto;
 }
 
 // Тип для CardDetailDto

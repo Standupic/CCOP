@@ -8,5 +8,7 @@ export const useGetOperations = (body: OperationsSearchDto): UseQueryResult<Oper
     return useQuery({
         queryKey: ['cardDetailsOperations', body],
         queryFn: async () => await apiClient.fetchOperationsByFilter(body),
+        retry: false,
+        refetchOnWindowFocus: false,
     });
 };
