@@ -4,16 +4,16 @@ import React from 'react';
 
 import { getStand } from '~/shared/api/urls';
 
-import { WrButton } from '../AdmiralWrappers';
+import { WrButton, WrT } from '../AdmiralWrappers';
 import * as Styles from './MainLayout.styles';
 
 export const MainLayout: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
     console.log(props);
     return (
         <Styles.Container>
-            {getStand() !== 'dev' ? (
+            {getStand() === 'dev' ? (
                 <Styles.UpperHeader>
-                    <div>Администрирование карточных операций ЮЛ</div>
+                    <WrT font='Header/H6'>Администрирование карточных операций ЮЛ</WrT>
                     <WrButton
                         dimension='s'
                         appearance='secondary'
@@ -26,7 +26,7 @@ export const MainLayout: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
                 ''
             )}
 
-            {props.children}
+            <Styles.Content>{props.children}</Styles.Content>
         </Styles.Container>
     );
 };
