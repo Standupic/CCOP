@@ -10,6 +10,7 @@ export const ItemsNumberText = styled(WrT)`
 export const StyledTable = styled(WrTable)`
     margin-left: 0;
     margin-right: auto;
+    width: 100%;
 `;
 
 export const Loader = styled.div`

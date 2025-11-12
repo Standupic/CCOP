@@ -38,10 +38,38 @@ export const AppRouter: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
                         <Route path={ROUTES.HOME} element={<CardsSearchUI />} />
                         <Route path={ROUTES.OPERATIONS} element={<OperationsSearchUI />} />s
                     </Route>
-                    <Route path={ROUTES.CARD_DETAILS} element={<CardDetailsPage {...props} />}></Route>
-                    <Route path={ROUTES.LIMIT_DETAILS} element={<LimitDetailsPage {...props} />}></Route>
-                    <Route path={ROUTES.OPERATION_DETAILS} element={<OperationDetailsPage {...props} />} />
-                    <Route path='*' element={<div>404</div>}></Route>
+                    <Route
+                        path={ROUTES.CARD_DETAILS}
+                        element={
+                            <MainLayout {...props}>
+                                <CardDetailsPage />
+                            </MainLayout>
+                        }
+                    ></Route>
+                    <Route
+                        path={ROUTES.LIMIT_DETAILS}
+                        element={
+                            <MainLayout {...props}>
+                                <LimitDetailsPage />
+                            </MainLayout>
+                        }
+                    ></Route>
+                    <Route
+                        path={ROUTES.OPERATION_DETAILS}
+                        element={
+                            <MainLayout {...props}>
+                                <OperationDetailsPage />
+                            </MainLayout>
+                        }
+                    />
+                    <Route
+                        path='*'
+                        element={
+                            <MainLayout {...props}>
+                                <div>404</div>
+                            </MainLayout>
+                        }
+                    ></Route>
                 </Routes>
             </BrowserRouter>
         </>

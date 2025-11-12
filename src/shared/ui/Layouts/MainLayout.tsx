@@ -8,7 +8,6 @@ import { WrButton, WrT } from '../AdmiralWrappers';
 import * as Styles from './MainLayout.styles';
 
 export const MainLayout: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
-    console.log(props);
     return (
         <Styles.Container>
             {getStand() !== 'dev' ? (
