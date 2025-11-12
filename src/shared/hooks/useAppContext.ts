@@ -1,3 +1,4 @@
+import type { ErmoFederatedMenuHandlerProps } from '@vtb-ermo/contracts';
 import { createContext, useContext } from 'react';
 
 export interface CardsSearchState {
@@ -8,9 +9,19 @@ export interface CardsSearchActions {
     updateCardNum: (newCardNum: string) => void;
 }
 
+export interface ErmoState {
+    ermoProps?: ErmoFederatedMenuHandlerProps;
+}
+
+export interface ErmoActions {
+    setProps: (ermoProps: ErmoFederatedMenuHandlerProps) => void;
+}
+
 export interface AppContextType {
     cardsSearchState: CardsSearchState;
     cardsSearchActions: CardsSearchActions;
+    ermoState?: ErmoState;
+    ermoActions?: ErmoActions;
 }
 
 export const AppContext = createContext<AppContextType>({
