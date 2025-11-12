@@ -1,3 +1,4 @@
+import type { ErmoFederatedMenuHandlerProps } from '@vtb-ermo/contracts';
 import type { ComponentType } from 'react';
 import React, { useState } from 'react';
 import type { AppContextType, CardsSearchState } from 'src/shared/hooks/useAppContext';
@@ -8,6 +9,8 @@ export const withContext = <P,>(WrappedComponent: ComponentType<P>): ComponentTy
         const [cardsSeachState, setCardsSeachState] = useState<CardsSearchState>({
             cardNum: '',
         });
+
+        const [ermoProps, setErmoProps] = useState<ErmoFederatedMenuHandlerProps | undefined>(undefined);
 
         const updateCardNum = (newCardNum: string) => {
             setCardsSeachState((prevState) => ({
@@ -21,6 +24,8 @@ export const withContext = <P,>(WrappedComponent: ComponentType<P>): ComponentTy
             cardsSearchActions: {
                 updateCardNum,
             },
+            ermoState: { ermoProps },
+            ermoActions: { setProps: setErmoProps },
         };
 
         return (
