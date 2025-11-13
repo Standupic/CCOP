@@ -1,4 +1,5 @@
 import React from 'react';
+import { routeUtils } from 'src/shared/utils/routesUtils';
 
 import { LinkBack } from '~/widgets/LinkBack';
 import { OperationDetailsMainInfo } from '~/widgets/OperationDetailsMainInfo';
@@ -11,7 +12,7 @@ export const OperationDetailsPage: React.FC = () => {
     return (
         <Style.Box>
             <Style.BackLink>
-                <LinkBack text='Результаты поиска' />
+                <LinkBack href={routeUtils.createRootUrl()} text='Результаты поиска' />
             </Style.BackLink>
             <Style.SumWithBadges>
                 <OperationDetailSumWithBadges />

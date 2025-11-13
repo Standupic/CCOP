@@ -1,33 +1,30 @@
 import { SystemArrowLeftOutline } from '@admiral-ds/icons';
 import React from 'react';
+import { Link } from 'react-router-dom';
 import styled from 'styled-components';
-
-import { WrLink } from '~/shared/ui/AdmiralWrappers';
 
 interface LinkBackProps {
     text: string;
-    href?: string;
+    href: string;
 }
 
-const Divider = styled.div`
-    width: 10px;
-    height: 12px;
+const Content = styled.div`
+    display: flex;
+    flex-direction: row;
+    color: ${(p) => p.theme.color['Primary/Primary 60 Main']};
+    gap: 10px;
+    *[fill^='#'] {
+        fill: ${(p) => p.theme.color['Primary/Primary 60 Main']};
+    }
 `;
 
 export const LinkBack = ({ text, href }: LinkBackProps): JSX.Element => {
-    const conditionalProps = href
-        ? { href: href }
-        : {
-              onClick: (e: React.MouseEvent<HTMLAnchorElement>) => {
-                  e.preventDefault();
-                  window.history.back();
-              },
-          };
     return (
-        <WrLink appearance='primary' {...conditionalProps}>
-            <SystemArrowLeftOutline width={24} />
-            <Divider />
-            {text}
-        </WrLink>
+        <Link style={{ textDecoration: 'none' }} to={href}>
+            <Content>
+                <SystemArrowLeftOutline width={24} />
+                {text}
+            </Content>
+        </Link>
     );
 };
