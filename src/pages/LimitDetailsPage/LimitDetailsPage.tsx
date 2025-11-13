@@ -1,4 +1,5 @@
 import React from 'react';
+import { routeUtils } from 'src/shared/utils/routesUtils';
 
 import { LimitDetailsInfo } from '~/widgets/LimitDetailsInfo';
 import { LimitDetailsPills } from '~/widgets/LimitDetailsPills';
@@ -10,7 +11,7 @@ export const LimitDetailsPage: React.FC = () => {
     return (
         <Styles.Container>
             <Styles.LinkBack>
-                <LinkBack text='Список лимитов' />
+                <LinkBack href={routeUtils.createRootUrl()} text='Список лимитов' />
             </Styles.LinkBack>
             <Styles.LimitPills>
                 <LimitDetailsPills />
