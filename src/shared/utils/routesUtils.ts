@@ -12,16 +12,10 @@ export const routeUtils = {
         return baseUrl;
     },
     createRootUrl: function (): string {
-        const baseUrl = this.getBaseUrl();
-
-        return baseUrl + window.location.search;
+        return ROUTES.HOME + window.location.search;
     },
     createCardDetailsUrl: function (cardId: string): string {
-        const baseUrl = this.getBaseUrl();
-        if (baseUrl === '/') {
-            return `${ROUTES.CARD_DETAILS.replace(':cardId', cardId)}${window.location.search}`;
-        }
-        return `${baseUrl}${ROUTES.CARD_DETAILS.replace(':cardId', cardId)}${window.location.search}`;
+        return `${ROUTES.CARD_DETAILS.replace(':cardId', cardId)}${window.location.search}`;
     },
     createLimitDetailsUrl: (limitId: string): string => {
         return `${window.location.href}limits/${limitId}/`;

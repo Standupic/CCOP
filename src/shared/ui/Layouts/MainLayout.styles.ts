@@ -21,5 +21,6 @@ export const Content = styled.div`
     padding-top: 16px;
     padding-left: 24px;
     padding-right: 24px;
+    padding-bottom: 24px;
     border-radius: 8px;
 `;
