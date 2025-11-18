@@ -11,17 +11,30 @@ import { CardDetailsPage } from '~/pages/CardDetailsPage';
 import { HomePage } from '~/pages/HomePage';
 import { LimitDetailsPage } from '~/pages/LimitDetailsPage';
 import { OperationDetailsPage } from '~/pages/OperationDetailsPage';
+import { useRoles } from '~/shared/api/useRoles';
+import { ErrorScreen } from '~/shared/ui/ErrorScreen';
 import { MainLayout } from '~/shared/ui/Layouts/MainLayout';
+import { LoadingScreen } from '~/shared/ui/LoadingScreen/LoadingScreen';
 
 // В данном случае показан пример использования baseURL СУБО, в которое будут встраиваться через библиотеку @vtb-ermo/contracts
 
 export const AppRouter: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
     const { ermoActions } = useAppContext();
 
+    const { isError, isLoading } = useRoles();
+
     useEffect(() => {
         ermoActions?.setProps(props);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
+
+    if (isLoading) {
+        return <LoadingScreen />;
+    }
+
+    if (isError) {
+        return <ErrorScreen errorMessage='Ошибка во время загрузки ролей пользователя, попробуйте обновить сраницу' />;
+    }
 
     return (
         <>

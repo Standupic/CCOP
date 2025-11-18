@@ -1,4 +1,7 @@
-export const limitsMockData = [
+import type { TaskDto } from '../types/TasksApi.types';
+import { TaskStatus } from '../types/TasksApi.types';
+
+export const mockLimitsData = [
     {
         id: '0001',
         limitId: '123456789123',
@@ -24,3 +27,8 @@ export const limitsMockData = [
         action: '...',
     },
 ];
+
+export const mockStartTaskData: TaskDto = {
+    id: '100',
+    status: TaskStatus.PROCESS,
+};
