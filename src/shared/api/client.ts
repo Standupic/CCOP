@@ -131,7 +131,9 @@ const startTask = async (): Promise<TaskDto> => {
         if (ENV.useMocks) {
             return mockStartTaskData;
         }
-        const response: AxiosResponse<TaskDto> = await apiAxiosClient.get(API_URLS.TASKS);
+        const response: AxiosResponse<TaskDto> = await apiAxiosClient.post(API_URLS.TASKS, {
+            status: 'PROCESS',
+        });
         return response.data;
     } catch (error) {
         throw new Error(`Ошибка во время получения номера задачи: ${error}`);
