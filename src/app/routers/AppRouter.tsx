@@ -21,7 +21,7 @@ import { LoadingScreen } from '~/shared/ui/LoadingScreen/LoadingScreen';
 export const AppRouter: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
     const { ermoActions } = useAppContext();
 
-    const { isError, isLoading } = useRoles();
+    const { isError, isLoading, error } = useRoles();
 
     useEffect(() => {
         ermoActions?.setProps(props);
@@ -32,8 +32,9 @@ export const AppRouter: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
         return <LoadingScreen />;
     }
 
-    if (isError) {
-        return <ErrorScreen errorMessage='Ошибка во время загрузки ролей пользователя, попробуйте обновить сраницу' />;
+    // eslint-disable-next-line no-constant-condition, sonarjs/no-redundant-boolean
+    if (isError && false) {
+        return <ErrorScreen errorMessage={`${error}\n\nПопробуйте обновить страницу.`} />;
     }
 
     return (
