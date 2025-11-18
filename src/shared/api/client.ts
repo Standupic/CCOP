@@ -1,6 +1,7 @@
 import type { AxiosResponse } from 'axios';
 import axios from 'axios';
 
+import { mockStartTaskData } from '../constants/mockData';
 import { Operation } from '../mapper/Operation';
 import type { CardDetailDto, CardSearchQueryDto, CardSearchResultDto } from '../types/CardsApi.types';
 import type { LimitFilterDto, LimitSearchQueryDto, LimitSearchResultDto } from '../types/LimitsApi.types';
@@ -12,13 +13,14 @@ import type {
     OperationsSearchResult,
     OperationsSearchResultDto,
 } from '../types/OperationsApi.types';
-import { API_URLS } from './config';
+import type { FormsConfigurationDto } from '../types/RolesApi.types';
+import type { TaskDto } from '../types/TasksApi.types';
+import { API_URLS, ENV } from './config';
 import { API_URL, getStand } from './urls';
 
 const apiAxiosClient = axios.create({
     baseURL: API_URL,
     headers: {
-        'Content-Type': 'application/json',
         'X-Client-Id': 'ERMO_K3@app.b2c.vtb.ru',
     },
     withCredentials: getStand() != 'dev',
@@ -115,6 +117,27 @@ const fetchLimits = async (filter: LimitFilterDto): Promise<LimitSearchResultDto
     }
 };
 
+const fetchRoles = async (): Promise<FormsConfigurationDto> => {
+    try {
+        const response: AxiosResponse<FormsConfigurationDto> = await apiAxiosClient.get(API_URLS.ROLES);
+        return response.data;
+    } catch (error) {
+        throw new Error(`Ошибка во время получения ролей: ${error}`);
+    }
+};
+
+const startTask = async (): Promise<TaskDto> => {
+    try {
+        if (ENV.useMocks) {
+            return mockStartTaskData;
+        }
+        const response: AxiosResponse<TaskDto> = await apiAxiosClient.get(API_URLS.TASKS);
+        return response.data;
+    } catch (error) {
+        throw new Error(`Ошибка во время получения номера задачи: ${error}`);
+    }
+};
+
 export const apiClient = {
     searchCards,
     fetchCardDetailsById,
@@ -122,4 +145,6 @@ export const apiClient = {
     fetchOperationById,
     reversalOperation,
     fetchLimits,
+    fetchRoles,
+    startTask,
 };

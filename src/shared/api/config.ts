@@ -1,6 +1,7 @@
 declare const BUILD_VERSION: string;
 export const ENV = {
     buildVersion: BUILD_VERSION,
+    useMocks: false,
 };
 
 export enum API_URLS {
@@ -9,4 +10,6 @@ export enum API_URLS {
     LIMITS_SEARCH = '/limits/search',
     LIMIT_DETAILS = '/limits/{limitId}',
     ADD_LIMIT = '/limits',
+    ROLES = '/forms/init',
+    TASKS = '/tasks',
 }
