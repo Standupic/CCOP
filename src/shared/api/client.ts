@@ -14,7 +14,7 @@ import type {
     OperationsSearchResultDto,
 } from '../types/OperationsApi.types';
 import type { FormsConfigurationDto } from '../types/RolesApi.types';
-import type { TaskDto } from '../types/TasksApi.types';
+import { type TaskDto, TaskStatus } from '../types/TasksApi.types';
 import { API_URLS, ENV } from './config';
 import { API_URL, getStand } from './urls';
 
@@ -132,7 +132,7 @@ const startTask = async (): Promise<TaskDto> => {
             return mockStartTaskData;
         }
         const response: AxiosResponse<TaskDto> = await apiAxiosClient.post(API_URLS.TASKS, {
-            status: 'PROCESS',
+            status: TaskStatus.PROCESS,
         });
         return response.data;
     } catch (error) {
@@ -147,7 +147,7 @@ const completeTask = async (id: string): Promise<TaskDto> => {
         }
         const response: AxiosResponse<TaskDto> = await apiAxiosClient.post(API_URLS.TASKS, {
             id,
-            status: 'PROCESS',
+            status: TaskStatus.COMPLETED,
         });
         return response.data;
     } catch (error) {

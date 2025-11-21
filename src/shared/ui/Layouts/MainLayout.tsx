@@ -6,21 +6,39 @@ import React from 'react';
 import { getStand } from '~/shared/api/urls';
 import useCompleteTask from '~/shared/api/useCompleteTask';
 import { useGetTask } from '~/shared/api/useGetTask';
+import { useRoles } from '~/shared/api/useRoles';
 
 import { WrButton, WrT } from '../AdmiralWrappers';
+import { ErrorScreen } from '../ErrorScreen';
+import { LoadingScreen } from '../LoadingScreen/LoadingScreen';
 import * as Styles from './MainLayout.styles';
 
 export const MainLayout: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
-    const { data } = useGetTask();
     const { mutate } = useCompleteTask();
     const { publish } = useNotifications();
 
+    const { isError: isGetRolesError, isLoading: isGetRolesLoading, error: getRolesError } = useRoles();
+    const { data: taskData, isError: isGetTaskError, isLoading: isGetTaskLoading, error: getTaskError } = useGetTask();
+
+    if (isGetRolesLoading || isGetTaskLoading) {
+        return <LoadingScreen />;
+    }
+
+    // eslint-disable-next-line sonarjs/no-redundant-boolean
+    if (isGetRolesError || (isGetTaskError && false)) {
+        return <ErrorScreen errorMessage={`${getRolesError || getTaskError}\n\nПопробуйте обновить страницу.`} />;
+    }
+
     const completeTaskHandler = () => {
-        if (data && data.id) {
-            mutate(data?.id);
+        if (taskData && taskData.id) {
+            mutate(taskData?.id);
             props.navigateToScreen('UPZP::UPZP::TaskQueue::taskQueue');
         } else {
-            publish({ id: 'taskCompletionError', message: `Не корректный айди задачи:  ${data?.id}`, type: 'DANGER' });
+            publish({
+                id: 'taskCompletionError',
+                message: `Не корректный айди задачи:  ${taskData?.id}`,
+                type: 'DANGER',
+            });
         }
     };
     return (
