@@ -1,7 +1,7 @@
 import type { AxiosResponse } from 'axios';
 import axios from 'axios';
 
-import { mockStartTaskData } from '../constants/mockData';
+import { mockTaskDto } from '../constants/mockData';
 import { Operation } from '../mapper/Operation';
 import type { CardDetailDto, CardSearchQueryDto, CardSearchResultDto } from '../types/CardsApi.types';
 import type { LimitFilterDto, LimitSearchQueryDto, LimitSearchResultDto } from '../types/LimitsApi.types';
@@ -129,7 +129,7 @@ const fetchRoles = async (): Promise<FormsConfigurationDto> => {
 const startTask = async (): Promise<TaskDto> => {
     try {
         if (ENV.useMocks) {
-            return mockStartTaskData;
+            return mockTaskDto;
         }
         const response: AxiosResponse<TaskDto> = await apiAxiosClient.post(API_URLS.TASKS, {
             status: 'PROCESS',

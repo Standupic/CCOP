@@ -80,7 +80,7 @@ export const CardsTable = (): JSX.Element => {
     }
     if (!data) {
         return (
-            <WrNotificationItem style={{ width: 620 }}>
+            <WrNotificationItem style={{ width: '45%' }}>
                 Введите данные и нажмите кнопку "Поиск" для отображения результатов
             </WrNotificationItem>
         );
