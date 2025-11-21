@@ -8,7 +8,9 @@ const useCompleteTask = (): UseMutationResult<TaskDto, unknown, string, unknown>
     const queryClient = useQueryClient();
     const query = useMutation({
         mutationFn: (taskId: string) => apiClient.completeTask(taskId),
-        onSuccess: () => queryClient.invalidateQueries({ queryKey: ['task'] }),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['task'] });
+        },
         cacheTime: Infinity,
         retry: false,
     });
