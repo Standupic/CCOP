@@ -140,6 +140,21 @@ const startTask = async (): Promise<TaskDto> => {
     }
 };
 
+const completeTask = async (id: string): Promise<TaskDto> => {
+    try {
+        if (ENV.useMocks) {
+            return mockStartTaskData;
+        }
+        const response: AxiosResponse<TaskDto> = await apiAxiosClient.post(API_URLS.TASKS, {
+            id,
+            status: 'PROCESS',
+        });
+        return response.data;
+    } catch (error) {
+        throw new Error(`Ошибка во время завершения задачи: ${error}`);
+    }
+};
+
 export const apiClient = {
     searchCards,
     fetchCardDetailsById,
@@ -149,4 +164,5 @@ export const apiClient = {
     fetchLimits,
     fetchRoles,
     startTask,
+    completeTask,
 };

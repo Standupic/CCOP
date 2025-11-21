@@ -11,6 +11,7 @@ import { CardDetailsPage } from '~/pages/CardDetailsPage';
 import { HomePage } from '~/pages/HomePage';
 import { LimitDetailsPage } from '~/pages/LimitDetailsPage';
 import { OperationDetailsPage } from '~/pages/OperationDetailsPage';
+import { useGetTask } from '~/shared/api/useGetTask';
 import { useRoles } from '~/shared/api/useRoles';
 import { ErrorScreen } from '~/shared/ui/ErrorScreen';
 import { MainLayout } from '~/shared/ui/Layouts/MainLayout';
@@ -21,20 +22,21 @@ import { LoadingScreen } from '~/shared/ui/LoadingScreen/LoadingScreen';
 export const AppRouter: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
     const { ermoActions } = useAppContext();
 
-    const { isError, isLoading, error } = useRoles();
+    const { isError: isGetRolesError, isLoading: isGetRolesLoading, error: getRolesError } = useRoles();
+    const { isError: isGetTaskError, isLoading: isGetTaskLoading, error: getTaskError } = useGetTask();
 
     useEffect(() => {
         ermoActions?.setProps(props);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    if (isLoading) {
+    if (isGetRolesLoading || isGetTaskLoading) {
         return <LoadingScreen />;
     }
 
-    // eslint-disable-next-line no-constant-condition, sonarjs/no-redundant-boolean
-    if (isError && false) {
-        return <ErrorScreen errorMessage={`${error}\n\nПопробуйте обновить страницу.`} />;
+    // eslint-disable-next-line sonarjs/no-redundant-boolean
+    if (isGetRolesError || (isGetTaskError && false)) {
+        return <ErrorScreen errorMessage={`${getRolesError || getTaskError}\n\nПопробуйте обновить страницу.`} />;
     }
 
     return (
