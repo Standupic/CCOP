@@ -1,0 +1,90 @@
+const jsonServer = require('json-server');
+const server = jsonServer.create();
+const router = jsonServer.router('./mock-server/db.json');
+const middlewares = jsonServer.defaults();
+
+// Set default middlewares (logger, static, cors and no-cache)
+server.use(middlewares);
+
+// To handle POST, PUT and PATCH you need to use a body-parser
+// You can use the one used by JSON Server
+server.use(jsonServer.bodyParser);
+
+// Custom routes
+server.get('/forms/init', (req, res) => {
+    res.json(router.db.get('forms').get('configuration').value());
+});
+
+server.post('/cards/search', (req, res) => {
+    const cards = router.db.get('cardsSearch').value();
+    // Simple filtering by cardId for demonstration purposes
+    // const filteredCards = cards.filter((card) => card.cardId === req.body.filter.cardId);
+    res.json({ items: cards });
+});
+
+server.get('/cards/:cardId', (req, res) => {
+    const card = router.db.get('cards').find({ cardId: req.params.cardId }).value();
+    if (!card) {
+        return res.status(404).json({ code: 'NOT_FOUND', message: 'Card not found' });
+    }
+    res.json(card);
+});
+
+server.post('/limits/search', (req, res) => {
+    const limits = router.db.get('limits').value();
+    // Simple filtering by cardId for demonstration purposes
+    const filteredLimits = limits.filter((limit) => limit.cardId === req.body.filter.cardId);
+    res.json({ items: filteredLimits });
+});
+
+server.get('/limits/:limitId', (req, res) => {
+    const limit = router.db.get('limits').find({ limitId: req.params.limitId }).value();
+    if (!limit) {
+        return res.status(404).json({ code: 'NOT_FOUND', message: 'Limit not found' });
+    }
+    res.json(limit);
+});
+
+server.delete('/limits/:limitId', (req, res) => {
+    const limitIndex = router.db.get('limits').findIndex({ limitId: req.params.limitId }).value();
+    if (limitIndex === -1) {
+        return res.status(404).json({ code: 'NOT_FOUND', message: 'Limit not found' });
+    }
+    router.db.get('limits').splice(limitIndex, 1).write();
+    res.status(200).send('Limit deleted');
+});
+
+server.post('/limits', (req, res) => {
+    const newLimit = req.body;
+    newLimit.limitId = Math.random().toString(36).substr(2, 9); // Generate a random ID
+    router.db.get('limits').push(newLimit).write();
+    res.status(200).json(newLimit);
+});
+
+server.post('/operations/search', (req, res) => {
+    const operations = router.db.get('operations').value();
+    // Simple filtering by cardId for demonstration purposes
+    const filteredOperations = operations.filter((operation) => operation.cardId === req.body.filter.cardId);
+    res.json({ items: filteredOperations });
+});
+
+server.get('/operations/:operationId', (req, res) => {
+    const operation = router.db.get('operations').find({ operationId: req.params.operationId }).value();
+    if (!operation) {
+        return res.status(404).json({ code: 'NOT_FOUND', message: 'Operation not found' });
+    }
+    res.json(operation);
+});
+
+server.post('/tasks', (req, res) => {
+    const newTask = req.body;
+    newTask.id = Math.random().toString(36).substr(2, 9); // Generate a random ID
+    router.db.get('tasks').push(newTask).write();
+    res.status(200).json(newTask);
+});
+
+// Use default router
+server.use(router);
+server.listen(3000, () => {
+    console.log('JSON Server is running on port 3000');
+});

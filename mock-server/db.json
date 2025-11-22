@@ -1,0 +1,188 @@
+{
+    "forms": {
+        "configuration": {
+            "user": {
+                "roles": ["ADMIN", "USER"]
+            }
+        }
+    },
+    "cardsSearch": [
+        {
+            "maskedPan": "123456****1234",
+            "dpan": "123456DPAN345678",
+            "status": "ACTIVE",
+            "gbl": "SMB",
+            "accountNumber": "1234567890123456",
+            "productCode": "SMB_UBC_MR_22002461_001",
+            "productInstanceId": "c712f9f9-9842-4f4e-8cb0-e885f2d61935",
+            "cardId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
+            "client": {
+                "clientId": "1238193",
+                "name": "Company Ltd.",
+                "fullName": "Limited Liability Company Company Ltd.",
+                "tin": "1234567890"
+            }
+        }
+    ],
+    "cards": [
+        {
+            "maskedPan": "123456****1234",
+            "dpan": "123456DPAN345678",
+            "status": "ACTIVE",
+            "gbl": "SMB",
+            "accountNumber": "1234567890123456",
+            "productCode": "SMB_UBC_MR_22002461_001",
+            "client": {
+                "clientId": "1238193",
+                "name": "Company Ltd.",
+                "fullName": "Limited Liability Company Company Ltd.",
+                "tin": "1234567890"
+            },
+            "productInstanceId": "c712f9f9-9842-4f4e-8cb0-e885f2d61935",
+            "cardId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
+            "paymentSystem": "MIR",
+            "expiryDate": "01/39",
+            "openingDate": "2023-01-01",
+            "closingDate": null,
+            "plastics": [
+                {
+                    "plasticType": "CARD",
+                    "officeDelivery": {
+                        "name": "ДО № 1 в г. Твери",
+                        "fullName": "Дополнительный офис № 1 в г. Твери Филиала №6911 Банка ВТБ 24 (закрытое акционерное общество)"
+                    },
+                    "statusLogistic": "DELIVERED",
+                    "embossingLane1": "CARD HOLDER",
+                    "embossingLane2": "COMPANY NAME",
+                    "embossingLane3": "DEPARTMENT"
+                }
+            ],
+            "phone3DS": "+79854351234",
+            "officeService": {
+                "name": "ДО № 1 в г. Твери",
+                "fullName": "Дополнительный офис № 1 в г. Твери Филиала №6911 Банка ВТБ 24 (закрытое акционерное общество)"
+            },
+            "holder": {
+                "holderId": "4986438",
+                "firstName": "Иван",
+                "middleName": "Иванович",
+                "lastName": "Иванов",
+                "birthDateTime": "1990-01-01",
+                "documents": [
+                    {
+                        "number": "123456",
+                        "series": "1234",
+                        "issueName": "МВД России",
+                        "issueDate": "2010-01-01",
+                        "expirationDate": "2030-01-01",
+                        "issueCode": "1234",
+                        "typeCode": "PASSPORT",
+                        "trustFlag": true
+                    }
+                ]
+            },
+            "groupCode": "GROUP_CODE_1",
+            "activationType": "IMMEDIATELY",
+            "productInstance": {
+                "productInstanceId": "c712f9f9-9842-4f4e-8cb0-e885f2d61935",
+                "accounts": [
+                    {
+                        "accountNumber": "1234567890123456",
+                        "accountStatus": "ACTIVE",
+                        "isoCurrencyCode": "RUB",
+                        "contractNumber": "0191-C-567238"
+                    }
+                ]
+            },
+            "representativeId": "rep_id_1"
+        }
+    ],
+    "limits": [
+        {
+            "limitId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
+            "clientId": "1238193",
+            "productInstanceId": "c712f9f9-9842-4f4e-8cb0-e885f2d61935",
+            "groupCode": "GROUP_CODE_1",
+            "holderId": "4986438",
+            "representativeId": "rep_id_1",
+            "cardId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
+            "operationSelectionCode": "CODE_1",
+            "operationSelection": {
+                "operationKind": ["KIND_1", "KIND_2"],
+                "terminalType": ["TYPE_1"],
+                "cardEntryMode": ["MODE_1"],
+                "authenticationMode": ["AUTH_MODE_1"],
+                "acquier": ["ACQUIER_1"],
+                "mcc": ["MCC_1"],
+                "area": ["AREA_1"],
+                "currency": ["RUB"]
+            },
+            "periodType": "FOREVER",
+            "periodLen": 0,
+            "status": "ACTIVE",
+            "sum": 1000000,
+            "count": 100,
+            "sourceInfo": "SOURCE_INFO_1",
+            "limitUtilization": {
+                "utilizationSum": 500000,
+                "utilizationCount": 50,
+                "dateModify": "2023-01-01T00:00:00Z"
+            },
+            "currency": "RUB",
+            "dateModify": "2023-01-01T00:00:00Z",
+            "reverseType": "NO_RESTORE",
+            "limitTypeCode": "LIMIT_TYPE_1",
+            "limitPriorityInType": 1,
+            "comment": "COMMENT_1"
+        }
+    ],
+    "operations": [
+        {
+            "operationId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
+            "dpan": "123456DPAN345678",
+            "maskedPan": "123456****1234",
+            "transactionLifePhase": "AUTH",
+            "transactionLocalDateTime": "2023-01-01T00:00:00Z",
+            "rrn": "513413504695",
+            "authorizationCode": "D4HJ91",
+            "arn": "79999995217716170000069",
+            "paymentSystem": "MIR",
+            "transactionAmount": {
+                "value": "500000.00",
+                "currency": "RUB"
+            },
+            "transactionClearingAmount": {
+                "value": "500000.00",
+                "currency": "RUB"
+            },
+            "transactionKind": "Cash",
+            "isAdviceTransaction": false,
+            "isReversalTransaction": false,
+            "reversalReason": null,
+            "result": {
+                "resultMessage": "Approved",
+                "authorizationCode": "D4HJ91",
+                "declineReason": null
+            },
+            "reversalReasonDescription": null,
+            "cardId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
+            "purpose": {
+                "description": "Оплата ЖКХ"
+            },
+            "source": {
+                "accountNumber": "1234567890123456"
+            },
+            "target": {
+                "accountNumber": "1234567890123457"
+            },
+            "tokenKind": "CARD",
+            "transactionUndoState": "NORMAL"
+        }
+    ],
+    "tasks": [
+        {
+            "id": "task_id_1",
+            "status": "COMPLETED"
+        }
+    ]
+}

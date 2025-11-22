@@ -1,3 +1,5 @@
+import { ENV } from './config';
+
 /* eslint-disable sonarjs/no-commented-code */
 export enum Stand {
     DEV = 'dev',
@@ -17,6 +19,8 @@ const BASE_TYK_DEV = `https://ms-ccop-m131-lan-hms-bff.ccop-akul-dev.innodev.loc
 const BASE_TYK_IFT = 'https://iftykc-gw-fapi-main-lb.test.vtb.ru/inside/public/main/frontapi/kib/ccop/akulBff/v1';
 const BASE_TYK_PROD = '';
 
+const BASE_MOCK_URL = 'http://localhost:3000';
+
 export const getStand = (): Stand => {
     const { host } = window.location;
     const stand = Stand.PROD;
@@ -33,7 +37,7 @@ export const getStand = (): Stand => {
 };
 
 export const API_URL = {
-    [Stand.DEV]: BASE_TYK_DEV,
+    [Stand.DEV]: ENV.useMocks ? BASE_MOCK_URL : BASE_TYK_DEV,
     [Stand.IFT]: BASE_TYK_IFT,
     [Stand.PROD]: BASE_TYK_PROD,
 }[getStand()];
