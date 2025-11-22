@@ -1,6 +1,9 @@
+import { ServiceCheckSolid } from '@admiral-ds/icons';
 import { typography } from '@admiral-ds/react-ui';
 import React from 'react';
 import styled from 'styled-components';
+
+type IconType = 'check';
 
 const Container = styled.div`
     display: flex;
@@ -9,6 +12,12 @@ const Container = styled.div`
     align-items: flex-start;
     gap: 4;
     padding: 0px;
+`;
+
+const ValueContainer = styled.div`
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
 `;
 
 const Label = styled.div`
@@ -20,15 +29,34 @@ const Value = styled.div`
     ${typography['Body/Body 2 Long']};
 `;
 
+const CheckIconContainer = styled.div`
+    *[fill^='#'] {
+        fill: ${(p) => p.theme.color['Success/Success 50 Main']};
+    }
+`;
+
 interface DetailsFieldProps {
     label: string;
     value?: string;
+    icon?: IconType;
 }
 
-export const DetailsField = ({ value, label }: DetailsFieldProps): JSX.Element => {
+const iconsObj: Record<IconType, React.ReactNode> = {
+    check: (
+        <CheckIconContainer>
+            <ServiceCheckSolid width={18} />
+        </CheckIconContainer>
+    ),
+};
+
+export const DetailsField = ({ value, label, icon }: DetailsFieldProps): JSX.Element => {
     return (
         <Container>
-            <Label>{label}</Label> <Value>{value || '-'}</Value>
+            <Label>{label}</Label>
+            <ValueContainer>
+                {icon && iconsObj[icon]}
+                <Value>{value || '-'}</Value>
+            </ValueContainer>
         </Container>
     );
 };

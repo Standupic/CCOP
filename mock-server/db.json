@@ -51,7 +51,7 @@
                         "name": "ДО № 1 в г. Твери",
                         "fullName": "Дополнительный офис № 1 в г. Твери Филиала №6911 Банка ВТБ 24 (закрытое акционерное общество)"
                     },
-                    "statusLogistic": "DELIVERED",
+                    "statusLogistic": "1",
                     "embossingLane1": "CARD HOLDER",
                     "embossingLane2": "COMPANY NAME",
                     "embossingLane3": "DEPARTMENT"

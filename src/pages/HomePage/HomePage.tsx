@@ -10,7 +10,7 @@ import * as Style from './HomePage.styles';
 
 const tabs: WrHorizontalTabProps[] = [
     { text: 'Карты', tabId: '/' },
-    { text: 'Операции', tabId: '/operations' },
+    { text: 'Операции', tabId: '/operations', disabled: true },
 ] as const;
 
 export const HomePage: FC = () => {
