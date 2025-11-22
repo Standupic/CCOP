@@ -6,6 +6,24 @@
             }
         }
     },
+    "cardsSearch": [
+        {
+            "maskedPan": "123456****1234",
+            "dpan": "123456DPAN345678",
+            "status": "ACTIVE",
+            "gbl": "SMB",
+            "accountNumber": "1234567890123456",
+            "productCode": "SMB_UBC_MR_22002461_001",
+            "productInstanceId": "c712f9f9-9842-4f4e-8cb0-e885f2d61935",
+            "cardId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
+            "client": {
+                "clientId": "1238193",
+                "name": "Company Ltd.",
+                "fullName": "Limited Liability Company Company Ltd.",
+                "tin": "1234567890"
+            }
+        }
+    ],
     "cards": [
         {
             "maskedPan": "123456****1234",

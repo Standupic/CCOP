@@ -56,7 +56,6 @@ const mockCardItemDto: CardItemDto = {
     gbl: 'GBL123456789',
     accountNumber: 'ACC123456789',
     productCode: 'PROD123',
-    clientId: 'CLI123456789',
     productInstanceId: 'INST123456789',
     cardId: 'CARD123456789',
     client: {
@@ -75,7 +74,6 @@ const mockCardItemsDto: CardItemDto[] = [
         gbl: 'GBL123456789',
         accountNumber: 'ACC123456789',
         productCode: 'PROD123',
-        clientId: 'CLI123456789',
         productInstanceId: 'INST123456789',
         cardId: 'CARD123456789',
         client: {
@@ -92,7 +90,6 @@ const mockCardItemsDto: CardItemDto[] = [
         gbl: 'GBL987654321',
         accountNumber: 'ACC987654321',
         productCode: 'PROD456',
-        clientId: 'CLI987654321',
         productInstanceId: 'INST987654321',
         cardId: 'CARD987654321',
         client: {
@@ -109,7 +106,6 @@ const mockCardItemsDto: CardItemDto[] = [
         gbl: 'GBL135792468',
         accountNumber: 'ACC135792468',
         productCode: 'PROD789',
-        clientId: 'CLI135792468',
         productInstanceId: 'INST135792468',
         cardId: 'CARD135792468',
         client: {
@@ -126,7 +122,6 @@ const mockCardItemsDto: CardItemDto[] = [
         gbl: 'GBL24681357',
         accountNumber: 'ACC24681357',
         productCode: 'PROD012',
-        clientId: 'CLI24681357',
         productInstanceId: 'INST24681357',
         cardId: 'CARD24681357',
         client: {
