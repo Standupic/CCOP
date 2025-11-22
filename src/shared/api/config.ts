@@ -1,7 +1,8 @@
 declare const BUILD_VERSION: string;
+declare const MOCK: boolean;
 export const ENV = {
     buildVersion: BUILD_VERSION,
-    useMocks: false,
+    useMocks: MOCK,
 };
 
 export enum API_URLS {

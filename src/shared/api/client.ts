@@ -1,7 +1,6 @@
 import type { AxiosResponse } from 'axios';
 import axios from 'axios';
 
-import { mockStartTaskData } from '../constants/mockData';
 import { Operation } from '../mapper/Operation';
 import type { CardDetailDto, CardSearchQueryDto, CardSearchResultDto } from '../types/CardsApi.types';
 import type { LimitFilterDto, LimitSearchQueryDto, LimitSearchResultDto } from '../types/LimitsApi.types';
@@ -15,7 +14,7 @@ import type {
 } from '../types/OperationsApi.types';
 import type { FormsConfigurationDto } from '../types/RolesApi.types';
 import { type TaskDto, TaskStatus } from '../types/TasksApi.types';
-import { API_URLS, ENV } from './config';
+import { API_URLS } from './config';
 import { API_URL, getStand } from './urls';
 
 const apiAxiosClient = axios.create({
@@ -128,9 +127,6 @@ const fetchRoles = async (): Promise<FormsConfigurationDto> => {
 
 const startTask = async (): Promise<TaskDto> => {
     try {
-        if (ENV.useMocks) {
-            return mockStartTaskData;
-        }
         const response: AxiosResponse<TaskDto> = await apiAxiosClient.post(API_URLS.TASKS, {
             status: TaskStatus.PROCESS,
         });
@@ -142,9 +138,6 @@ const startTask = async (): Promise<TaskDto> => {
 
 const completeTask = async (id: string): Promise<TaskDto> => {
     try {
-        if (ENV.useMocks) {
-            return mockStartTaskData;
-        }
         const response: AxiosResponse<TaskDto> = await apiAxiosClient.post(API_URLS.TASKS, {
             id,
             status: TaskStatus.COMPLETED,

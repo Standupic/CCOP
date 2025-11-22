@@ -29,7 +29,6 @@ export interface CardItemDto {
     gbl: string;
     accountNumber?: string;
     productCode: string;
-    clientId: string;
     productInstanceId?: string;
     cardId: string;
     client: CardClientDto;
