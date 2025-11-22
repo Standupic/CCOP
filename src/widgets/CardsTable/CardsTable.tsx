@@ -90,7 +90,7 @@ export const CardsTable = (): JSX.Element => {
         <>
             {data.items.length > 0 ? (
                 <Styles.ItemsNumberText font='Body/Body 1 Short' forwardedAs='p'>
-                    Найдено {data.items.length} результат
+                    Найдено: {data.items.length} результат
                 </Styles.ItemsNumberText>
             ) : (
                 ''
