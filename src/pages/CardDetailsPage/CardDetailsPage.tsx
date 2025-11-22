@@ -18,8 +18,8 @@ import * as Style from './CardDetailsPage.styles';
 
 const tabs: WrHorizontalTabProps[] = [
     { text: 'Основная информация', tabId: 'details' },
-    { text: 'Лимиты', tabId: 'limits' },
-    { text: 'Операции', tabId: 'operations' },
+    { text: 'Лимиты', tabId: 'limits', disabled: true },
+    { text: 'Операции', tabId: 'operations', disabled: true },
 ] as const;
 
 interface CardDetailsSelectedTabProps {
@@ -61,11 +61,7 @@ export const CardDetailsPage: React.FC = () => {
                 <LinkBack href={routeUtils.createRootUrl()} text='Результаты поиска' />
             </Style.BackLink>
             <Style.CardNumberWithBadges>
-                <CardNumberPills
-                    maskedCardNumber={data?.maskedPan}
-                    cardStatus={data?.status}
-                    plastics={data?.plastics}
-                />
+                <CardNumberPills />
             </Style.CardNumberWithBadges>
             <Style.Tabs>
                 <WrHorizontalTabs tabs={tabs} onSelectTab={setActiveTab} defaultSelectedTabId={activeTab} />

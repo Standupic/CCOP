@@ -51,7 +51,11 @@ export const CardDetailsMainInfoCard = ({ data }: CardDetailsMainInfoCardProps):
             <Styles.Row>
                 <DetailsField label='Идентификатор клиента' value={data.client?.clientId} />
                 <DetailsField label='Точка обслуживания' value={data.officeService?.fullName} />
-                <DetailsField label='Подключение 3DS' value={data.phone3DS} />
+                <DetailsField
+                    icon={data.phone3DS ? 'check' : undefined}
+                    label='Подключение 3DS'
+                    value={data.phone3DS}
+                />
             </Styles.Row>
             <Styles.Row>
                 <DetailsField

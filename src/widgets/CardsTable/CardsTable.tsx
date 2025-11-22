@@ -8,6 +8,7 @@ import {
     type WrColumnType,
     WrLink,
     WrNotificationItem,
+    WrPill,
     WrSpinner,
     type WrTableRowType,
 } from '~/shared/ui/AdmiralWrappers';
@@ -30,11 +31,17 @@ const columnList: WrColumnType[] = [
     {
         name: 'status',
         title: 'Статус',
+        renderCell(status: string) {
+            return <WrPill backgroundColor='Cyan/Cyan 70' fontColor='Special/Static White' text={status} />;
+        },
     },
     {
-        name: 'gbl',
+        name: 'client',
         title: 'Наименование ЮЛ',
         width: 300,
+        renderCell(_client: string, row: WrTableRowType & CardItemDto) {
+            return row.client.fullName;
+        },
     },
     {
         name: 'accountNumber',
@@ -50,6 +57,9 @@ const columnList: WrColumnType[] = [
         name: 'clientId',
         title: 'Идентификатор клиента',
         width: 200,
+        renderCell(_client: string, row: WrTableRowType & CardItemDto) {
+            return row.client.clientId ?? '-';
+        },
     },
 ];
 
@@ -90,7 +100,7 @@ export const CardsTable = (): JSX.Element => {
         <>
             {data.items.length > 0 ? (
                 <Styles.ItemsNumberText font='Body/Body 1 Short' forwardedAs='p'>
-                    Найдено {data.items.length} результат
+                    Найдено: {data.items.length} результат
                 </Styles.ItemsNumberText>
             ) : (
                 ''

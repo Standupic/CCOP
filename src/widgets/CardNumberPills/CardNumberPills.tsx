@@ -1,16 +1,12 @@
 import React from 'react';
-import type { CardPlasticDto, CardStatusEnum } from 'src/shared/types/CardsApi.types';
+import { useParams } from 'react-router-dom';
+import type { CardStatusEnum } from 'src/shared/types/CardsApi.types';
 
+import { useGetCardDetails } from '~/shared/api/useGetCardDetails';
 import { WrPill, WrT } from '~/shared/ui/AdmiralWrappers';
 
 import { CardPill } from '../CardPill';
 import * as Styles from './CardNumberPills.styles';
-
-interface CardNumberPillsProps {
-    maskedCardNumber?: string;
-    plastics?: CardPlasticDto[];
-    cardStatus?: CardStatusEnum;
-}
 
 const statusMaping: Record<CardStatusEnum, string> = {
     ACTIVE: 'Активная',
@@ -25,24 +21,24 @@ const statusMaping: Record<CardStatusEnum, string> = {
     STOLEN: 'Украдена',
 };
 
-export const CardNumberPills = ({
-    plastics,
-    maskedCardNumber,
+export const CardNumberPills = (): JSX.Element => {
+    const { cardId } = useParams();
+    const { data } = useGetCardDetails({ cardId });
 
-    cardStatus,
-}: CardNumberPillsProps): JSX.Element => {
+    const maskedCardNumber = data?.maskedPan || data?.dpan || '-';
+
     return (
         <Styles.Container>
             <WrT font='Header/H6'>{`Карта ${maskedCardNumber || ''}`}</WrT>
             <Styles.Pills>
-                {cardStatus && (
+                {data?.status && (
                     <WrPill
                         backgroundColor='Cyan/Cyan 70'
                         fontColor='Special/Static White'
-                        text={statusMaping[cardStatus]}
+                        text={statusMaping[data?.status]}
                     />
                 )}
-                {plastics?.map((value, index) => (
+                {data?.plastics?.map((value, index) => (
                     <CardPill key={index} type={value.plasticType} logisticStatus={value.statusLogistic} />
                 ))}
             </Styles.Pills>

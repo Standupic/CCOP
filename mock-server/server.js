@@ -77,9 +77,9 @@ server.get('/operations/:operationId', (req, res) => {
 });
 
 server.post('/tasks', (req, res) => {
-    const newTask = req.body;
-    newTask.id = Math.random().toString(36).substr(2, 9); // Generate a random ID
-    router.db.get('tasks').push(newTask).write();
+    const newTask = router.db.get('tasks').value();
+    // newTask.id = Math.random().toString(36).substr(2, 9); // Generate a random ID
+    // router.db.get('tasks').push(newTask).write();
     res.status(200).json(newTask);
 });
 
