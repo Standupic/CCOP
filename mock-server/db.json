@@ -179,10 +179,8 @@
             "transactionUndoState": "NORMAL"
         }
     ],
-    "tasks": [
-        {
-            "id": "task_id_1",
-            "status": "COMPLETED"
-        }
-    ]
+    "tasks": {
+        "id": "123",
+        "status": "COMPLETED"
+    }
 }

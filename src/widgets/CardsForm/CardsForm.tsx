@@ -79,7 +79,7 @@ export function CardsForm(): JSX.Element {
                             validate: {
                                 luhnAlgo: (val) => {
                                     if (/^\d+$/.test(val)) {
-                                        return luhnCheck(val) || 'Не корректный номер карты';
+                                        return luhnCheck(val) || 'Некорректный номер карты';
                                     }
                                     return true;
                                 },

@@ -1,8 +1,10 @@
 import type { FC } from 'react';
 import React from 'react';
 import { Outlet } from 'react-router';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { useAppContext } from 'src/shared/hooks/useAppContext';
 
+import { useGetTask } from '~/shared/api/useGetTask';
 import type { WrHorizontalTabProps } from '~/shared/ui/AdmiralWrappers/WrHorizontalTab';
 import { WrHorizontalTabs } from '~/shared/ui/AdmiralWrappers/WrHorizontalTabs';
 
@@ -16,6 +18,16 @@ const tabs: WrHorizontalTabProps[] = [
 export const HomePage: FC = () => {
     const location = useLocation();
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
+    const { ermoState } = useAppContext();
+
+    const { data } = useGetTask();
+
+    if (!searchParams.get('task-id')) {
+        if (data?.id && ermoState?.ermoProps?.startTask) {
+            ermoState?.ermoProps?.startTask(Number(data?.id));
+        }
+    }
 
     return (
         <Style.Box>

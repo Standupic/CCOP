@@ -2,6 +2,7 @@ import type { ErmoFederatedMenuHandlerProps } from '@vtb-ermo/contracts';
 import { useNotifications } from '@vtb-ermo/notifications';
 import type { FC } from 'react';
 import React from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 import { getStand } from '~/shared/api/urls';
 import useCompleteTask from '~/shared/api/useCompleteTask';
@@ -16,6 +17,9 @@ import * as Styles from './MainLayout.styles';
 export const MainLayout: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
     const { mutate } = useCompleteTask();
     const { publish } = useNotifications();
+    const [searchParams] = useSearchParams();
+
+    const taskId = searchParams.get('task-id');
 
     const { isError: isGetRolesError, isLoading: isGetRolesLoading, error: getRolesError } = useRoles();
     const { data: taskData, isError: isGetTaskError, isLoading: isGetTaskLoading, error: getTaskError } = useGetTask();
@@ -30,13 +34,17 @@ export const MainLayout: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
     }
 
     const completeTaskHandler = () => {
+        if (taskId) {
+            mutate(taskId);
+            props.navigateToScreen('UPZP::UPZP::TaskQueue::taskQueue');
+        }
         if (taskData && taskData.id) {
             mutate(taskData?.id);
             props.navigateToScreen('UPZP::UPZP::TaskQueue::taskQueue');
         } else {
             publish({
                 id: 'taskCompletionError',
-                message: `Не корректный айди задачи:  ${taskData?.id}`,
+                message: `Некорректный айди задачи:  ${taskData?.id}`,
                 type: 'DANGER',
             });
         }

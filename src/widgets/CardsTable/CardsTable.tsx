@@ -40,7 +40,7 @@ const columnList: WrColumnType[] = [
         title: 'Наименование ЮЛ',
         width: 300,
         renderCell(_client: string, row: WrTableRowType & CardItemDto) {
-            return row.client.fullName;
+            return row.client ? row.client.fullName : '-';
         },
     },
     {
@@ -58,7 +58,7 @@ const columnList: WrColumnType[] = [
         title: 'Идентификатор клиента',
         width: 200,
         renderCell(_client: string, row: WrTableRowType & CardItemDto) {
-            return row.client.clientId ?? '-';
+            return row.client && row.client.clientId ? row.client.clientId : '-';
         },
     },
 ];

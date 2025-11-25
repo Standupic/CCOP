@@ -39,6 +39,14 @@ const logisticStatusMapping: Record<string, string> = {
     '490': 'Ошибочно доставлен в ТП',
     '500': 'Потерян',
     '510': 'Готов к выдаче',
+    // Старые статусы
+    NEW: 'Новая',
+    MANUFACTURING: 'На изготовлении',
+    TRANSFERRING: 'Передана в службу доставки',
+    DELIVERED: 'Доставлена в пункт выдачи',
+    ISSUED: 'Выдана держателю',
+    NOTRECIEVED: 'Невостребована',
+    EXPIRED: 'Истек срок хранения',
 };
 
 interface CardPillProps {
@@ -60,7 +68,11 @@ export const CardPill = ({ type, logisticStatus }: CardPillProps): JSX.Element =
                     <WrPill
                         backgroundColor='Purple/Purple 20'
                         fontColor='Purple/Purple 60 Main'
-                        text={logisticStatusMapping[logisticStatus]}
+                        text={
+                            logisticStatus && logisticStatusMapping[logisticStatus.toUpperCase()]
+                                ? logisticStatusMapping[logisticStatus]
+                                : ' - '
+                        }
                         flattenLeftBorder
                     />
                 </Styles.Container>
