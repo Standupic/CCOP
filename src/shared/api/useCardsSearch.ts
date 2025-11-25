@@ -16,6 +16,7 @@ export const useCardsSearch = (): UseQueryResult<CardSearchResultDto, unknown> =
         retry: false,
         enabled: !!cardNum,
         refetchOnWindowFocus: false,
+        refetchOnMount: false,
     });
 
     return query;
