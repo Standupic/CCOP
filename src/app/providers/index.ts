@@ -4,6 +4,7 @@ import { withContext } from './withContext';
 import { withNotifications } from './withNotifications';
 import { withQuery } from './withQuery';
 import { withStrictMode } from './withStrictMode';
+import { withTasks } from './withTasks';
 import { withTheme } from './withTheme';
 import { withVirtualizedStyles } from './withVirtualizedStyles';
 
@@ -13,5 +14,6 @@ export const withProviders = compose(
     withVirtualizedStyles,
     withNotifications,
     withQuery,
-    withContext
+    withContext,
+    withTasks
 );
