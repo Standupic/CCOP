@@ -7,8 +7,7 @@ import { apiClient } from './client';
 export const useGetTask = (): UseQueryResult<TaskDto, unknown> => {
     const query = useQuery({
         queryKey: ['task'],
-        queryFn: async (c) => {
-            console.log(c);
+        queryFn: async () => {
             const response = await apiClient.startTask();
             return response;
         },

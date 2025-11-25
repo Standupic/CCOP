@@ -9,6 +9,8 @@ export enum Stand {
 
 // const HOST_DEV = 'ms-ccop-m130-lan-ui.ccop-akul-dev.innodev.local';
 const HOST_IFT = 'ms-ccop-m130-lan-ui.ccop-akul-ift.test.vtb.ru';
+// https://ms-ccop-m130-lan-ui.ccop-akul-rr.test.vtb.ru - PREPROD
+// https://ms-ccop-m130-lan-ui.ccop.region.vtb.ru - PROD
 
 const HOST_IFT_ERMO = 'epa-ig-if-lb.test.vtb.ru';
 // const HOST_PREPROD_ERMO = 'epa-ig-rr-lb.test.vtb.ru';
