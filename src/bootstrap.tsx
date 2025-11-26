@@ -1,4 +1,9 @@
-import type { ModuleOrchestrationApi } from '@vtb-ermo/contracts';
+import type {
+    ErmoFederatedComponentProps,
+    ModuleOrchestrationApi,
+    NavigationBlockerApi,
+    NavigationBlockerConfig,
+} from '@vtb-ermo/contracts';
 import { OperationResult } from '@vtb-ermo/contracts';
 import React from 'react';
 import ReactDOM from 'react-dom';
@@ -27,4 +32,36 @@ const orchestrationApiMock: ModuleOrchestrationApi = {
     },
 };
 
-ReactDOM.render(<App baseURL='/' orchestrationApi={orchestrationApiMock} />, document.getElementById('root'));
+const navigationBlocker: NavigationBlockerApi = {
+    blockHistory: () => null,
+
+    unblockHistory: () => null,
+
+    setConfig: (payload: NavigationBlockerConfig) => payload,
+};
+
+const getOperationCodeBySystemCode: ErmoFederatedComponentProps['getOperationCodeBySystemCode'] = (code) => {
+    return Promise.resolve(code);
+};
+
+const navigateToScreen: ErmoFederatedComponentProps['navigateToScreen'] = () => {
+    return Promise.resolve();
+};
+
+const startTask = (taskId: number) => {
+    // eslint-disable-next-line no-console
+    return Promise.resolve(console.log(`Start task: ${taskId}`));
+};
+
+ReactDOM.render(
+    <App
+        baseURL='/'
+        orchestrationApi={orchestrationApiMock}
+        getOperationCodeBySystemCode={getOperationCodeBySystemCode}
+        navigateToScreen={navigateToScreen}
+        navigationBlocker={navigationBlocker}
+        processId={-1}
+        startTask={startTask}
+    />,
+    document.getElementById('root')
+);

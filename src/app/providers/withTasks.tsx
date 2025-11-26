@@ -21,22 +21,25 @@ export const withTasks = (
         } = useGetTask();
         const { ermoActions } = useAppContext();
 
+        const taskId = new URLSearchParams(window.location.search).get('task-id');
+
         const startTask = () => {
-            try {
-                props.startTask(Number(taskData?.id));
-            } catch (e) {
-                console.error(`Ошибка во время перевода задания в работу: ${e}`);
+            if (taskData && taskData.id) {
+                try {
+                    props.startTask(Number(taskData?.id));
+                } catch (e) {
+                    console.error(`Ошибка во время перевода задания в работу: ${e}`);
+                }
             }
         };
 
         useEffect(() => {
-            const params = new URLSearchParams(window.location.search);
             ermoActions?.setProps(props);
-            if (!params.get('task-id')) {
+            if (!taskId) {
                 startTask();
             }
             // eslint-disable-next-line react-hooks/exhaustive-deps
-        }, []);
+        }, [taskData]);
 
         if (isGetRolesLoading || isGetTaskLoading) {
             return <LoadingScreen />;
