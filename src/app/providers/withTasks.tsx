@@ -1,25 +1,21 @@
 import type { ErmoFederatedMenuHandlerProps } from '@vtb-ermo/contracts';
 import type { ComponentType } from 'react';
 import React, { useEffect } from 'react';
-import { useAppContext } from 'src/shared/hooks/useAppContext';
 
 import { useGetTask } from '~/shared/api/useGetTask';
-import { useRoles } from '~/shared/api/useRoles';
 import { ErrorScreen } from '~/shared/ui/ErrorScreen';
 import { LoadingScreen } from '~/shared/ui/LoadingScreen/LoadingScreen';
 
 export const withTasks = (
     WrappedComponent: ComponentType<ErmoFederatedMenuHandlerProps>
 ): ComponentType<ErmoFederatedMenuHandlerProps> =>
-    function QueryProviderHOC(props) {
-        const { isError: isGetRolesError, isLoading: isGetRolesLoading, error: getRolesError } = useRoles();
+    function TasksProviderHOC(props) {
         const {
             data: taskData,
             isError: isGetTaskError,
             isLoading: isGetTaskLoading,
             error: getTaskError,
         } = useGetTask();
-        const { ermoActions } = useAppContext();
 
         const taskId = new URLSearchParams(window.location.search).get('task-id');
 
@@ -34,20 +30,19 @@ export const withTasks = (
         };
 
         useEffect(() => {
-            ermoActions?.setProps(props);
             if (!taskId) {
                 startTask();
             }
             // eslint-disable-next-line react-hooks/exhaustive-deps
         }, [taskData]);
 
-        if (isGetRolesLoading || isGetTaskLoading) {
+        if (isGetTaskLoading) {
             return <LoadingScreen />;
         }
 
-        // eslint-disable-next-line sonarjs/no-redundant-boolean
-        if (isGetRolesError || (isGetTaskError && false)) {
-            return <ErrorScreen errorMessage={`${getRolesError || getTaskError}\n\nПопробуйте обновить страницу.`} />;
+        // eslint-disable-next-line sonarjs/no-redundant-boolean, no-constant-condition
+        if (isGetTaskError && false) {
+            return <ErrorScreen errorMessage={`${getTaskError}\n\nПопробуйте обновить страницу.`} />;
         }
         return <WrappedComponent {...props} />;
     };
