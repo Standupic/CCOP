@@ -4,24 +4,28 @@ import { ENV } from './config';
 export enum Stand {
     DEV = 'dev',
     IFT = 'ift',
+    PREPROD = 'pre',
     PROD = 'prod',
 }
 
-// const HOST_DEV = 'ms-ccop-m130-lan-ui.ccop-akul-dev.innodev.local';
+// m130 URLS
+// ms-ccop-m130-lan-ui.ccop-akul-dev.innodev.local - DEV
+// ms-ccop-m130-lan-ui.ccop-akul-rr.test.vtb.ru - PREPROD
+// ms-ccop-m130-lan-ui.ccop.region.vtb.ru - PROD
+// m131 URLS
+// ms-ccop-m131-lan-hms-bff.ccop-akul-ift.test.vtb.ru/api/front/v1 - IFT
+
 const HOST_IFT = 'ms-ccop-m130-lan-ui.ccop-akul-ift.test.vtb.ru';
-// https://ms-ccop-m130-lan-ui.ccop-akul-rr.test.vtb.ru - PREPROD
-// https://ms-ccop-m130-lan-ui.ccop.region.vtb.ru - PROD
 
 const HOST_IFT_ERMO = 'epa-ig-if-lb.test.vtb.ru';
-// const HOST_PREPROD_ERMO = 'epa-ig-rr-lb.test.vtb.ru';
+const HOST_PREPROD_ERMO = 'epa-ig-rr-lb.test.vtb.ru';
 // const HOST_HOTFIX_ERMO = 'epa-ig-hf-lb.test.vtb.ru';
 
-const BASE_TYK_DEV = `https://ms-ccop-m131-lan-hms-bff.ccop-akul-dev.innodev.local/api/front/v1`;
-// const BASE_TYK_IFT = 'https://ms-ccop-m131-lan-hms-bff.ccop-akul-ift.test.vtb.ru/api/front/v1';
-const BASE_TYK_IFT = 'https://iftykc-gw-fapi-main-lb.test.vtb.ru/inside/public/main/frontapi/kib/ccop/akulBff/v1';
-const BASE_TYK_PROD = '';
-
 const BASE_MOCK_URL = 'http://localhost:3000';
+const BASE_TYK_DEV = `https://ms-ccop-m131-lan-hms-bff.ccop-akul-dev.innodev.local/api/front/v1`;
+const BASE_TYK_IFT = 'https://iftykc-gw-fapi-main-lb.test.vtb.ru/inside/public/main/frontapi/kib/ccop/akulBff/v1';
+const BASE_TYK_PREPROD = 'https://rrtykс-gw-fapi-main-lb.test.vtb.ru/inside/public/main/frontapi/kib/ccop/akulBff/v1';
+const BASE_TYK_PROD = 'https://tyk-gw-fapi-main-lb.region.vtb.ru/inside/public/main/frontapi/kib/ccop/akulBff/v1';
 
 export const getStand = (): Stand => {
     const { host } = window.location;
@@ -35,11 +39,16 @@ export const getStand = (): Stand => {
         return Stand.IFT;
     }
 
+    if (host.includes(HOST_PREPROD_ERMO)) {
+        return Stand.PREPROD;
+    }
+
     return stand;
 };
 
 export const API_URL = {
     [Stand.DEV]: ENV.useMocks ? BASE_MOCK_URL : BASE_TYK_DEV,
     [Stand.IFT]: BASE_TYK_IFT,
+    [Stand.PREPROD]: BASE_TYK_PREPROD,
     [Stand.PROD]: BASE_TYK_PROD,
 }[getStand()];
