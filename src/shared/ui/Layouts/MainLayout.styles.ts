@@ -1,5 +1,7 @@
 import styled from 'styled-components';
 
+import { getStand } from '~/shared/api/urls';
+
 export const Container = styled.div`
     width: 100%;
     display: flex;
@@ -12,6 +14,7 @@ export const UpperHeader = styled.div`
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+    ${() => (getStand() == 'dev' ? 'margin: 12px 24px;' : '')}
 `;
 
 export const Content = styled.div`

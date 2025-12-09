@@ -125,7 +125,7 @@ const fetchRoles = async (): Promise<FormsConfigurationDto> => {
     }
 };
 
-const startTask = async (): Promise<TaskDto> => {
+const getTask = async (): Promise<TaskDto> => {
     try {
         const response: AxiosResponse<TaskDto> = await apiAxiosClient.post(API_URLS.TASKS, {
             status: TaskStatus.PROCESS,
@@ -156,6 +156,6 @@ export const apiClient = {
     reversalOperation,
     fetchLimits,
     fetchRoles,
-    startTask,
+    getTask,
     completeTask,
 };

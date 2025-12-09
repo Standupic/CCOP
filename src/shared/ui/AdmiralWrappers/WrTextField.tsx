@@ -2,6 +2,6 @@ import type { TextFieldProps } from '@admiral-ds/react-ui';
 import { TextField } from '@admiral-ds/react-ui';
 import React from 'react';
 
-export const WrTextField = React.forwardRef((props: Readonly<TextFieldProps>) => {
+export const WrTextField = (props: Readonly<TextFieldProps>): JSX.Element => {
     return <TextField {...props} />;
-});
+};

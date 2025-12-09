@@ -9,8 +9,6 @@ const StyledModalContent = styled(ModalContent)`
     }
 `;
 
-export const WrModalContent = React.forwardRef(
-    (props: Readonly<ScrollContainerProps & { children: React.ReactNode }>) => {
-        return <StyledModalContent {...props} />;
-    }
-);
+export const WrModalContent = (props: Readonly<ScrollContainerProps & { children: React.ReactNode }>): JSX.Element => {
+    return <StyledModalContent {...props} />;
+};

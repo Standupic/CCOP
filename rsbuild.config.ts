@@ -17,7 +17,7 @@ export default defineConfig((env): RsbuildConfig => {
 
     const defines = {
         BUILD_VERSION: `'${pkg.name}@${pkg.version}-build.${process.env['BUILD_NUMBER']}'`,
-        MOCK: `'${process.env.MOCK}'`,
+        MOCK: `${process.env.MOCK}` === 'true',
     };
 
     console.log(defines);

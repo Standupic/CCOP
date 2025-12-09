@@ -4,7 +4,6 @@ import type { FC } from 'react';
 import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 
-import { getStand } from '~/shared/api/urls';
 import useCompleteTask from '~/shared/api/useCompleteTask';
 import { useGetTask } from '~/shared/api/useGetTask';
 
@@ -36,17 +35,12 @@ export const MainLayout: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
     };
     return (
         <Styles.Container>
-            {getStand() !== 'dev' ? (
-                <Styles.UpperHeader>
-                    <WrT font='Header/H6'>Администрирование карточных операций ЮЛ</WrT>
-                    <WrButton dimension='s' appearance='secondary' onClick={completeTaskHandler}>
-                        Завершить задание
-                    </WrButton>
-                </Styles.UpperHeader>
-            ) : (
-                ''
-            )}
-
+            <Styles.UpperHeader>
+                <WrT font='Header/H6'>Администрирование карточных операций ЮЛ</WrT>
+                <WrButton dimension='s' appearance='secondary' onClick={completeTaskHandler}>
+                    Завершить задание
+                </WrButton>
+            </Styles.UpperHeader>
             <Styles.Content>{props.children}</Styles.Content>
         </Styles.Container>
     );

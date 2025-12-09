@@ -1,6 +1,6 @@
 import { ModalButtonPanel } from '@admiral-ds/react-ui';
 import React from 'react';
 
-export const WrModalButtonPanel = React.forwardRef((props: Readonly<{ children: React.ReactNode }>) => {
+export const WrModalButtonPanel = (props: Readonly<{ children: React.ReactNode }>): JSX.Element => {
     return <ModalButtonPanel {...props} />;
-});
+};

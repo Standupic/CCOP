@@ -18,7 +18,7 @@ export const CardDetailsMainInfoCard = ({ data }: CardDetailsMainInfoCardProps):
                 <DetailsField label='Платежная система' value={data.paymentSystem} />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField label='Срок действия' value={data.openingDate} />
+                <DetailsField label='Срок действия' value={data.expiryDate} />
                 <DetailsField label='Дата открытия' value={data.openingDate} />
                 <DetailsField label='Дата закрытия' value={data.closingDate} />
             </Styles.Row>
