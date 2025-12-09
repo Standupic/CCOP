@@ -6,7 +6,7 @@
     "license": "ISC",
     "main": "index.ts",
     "scripts": {
-        "start": "cross-env NODE_ENV=development TSC_WATCHFILE=UseFsEventsWithFallbackDynamicPolling rsbuild dev",
+        "start": "cross-env NODE_ENV=development MOCK=true TSC_WATCHFILE=UseFsEventsWithFallbackDynamicPolling rsbuild dev",
         "start:server": "node ./mock-server/server.js",
         "start:standalone": "cross-env NODE_ENV=standalone TSC_WATCHFILE=UseFsEventsWithFallbackDynamicPolling rsbuild dev",
         "start:analyser": "cross-env BUNDLE_ANALYZE=true rsbuild dev",

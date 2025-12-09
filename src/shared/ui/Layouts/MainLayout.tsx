@@ -36,7 +36,7 @@ export const MainLayout: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
     };
     return (
         <Styles.Container>
-            {getStand() !== 'dev' ? (
+            {getStand() == 'dev' ? (
                 <Styles.UpperHeader>
                     <WrT font='Header/H6'>Администрирование карточных операций ЮЛ</WrT>
                     <WrButton dimension='s' appearance='secondary' onClick={completeTaskHandler}>
