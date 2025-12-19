@@ -1,4 +1,5 @@
 export { WrButton } from './WrButton';
+export { WrDateField } from './WrDateField';
 export { WrDrawer } from './WrDrawer';
 export { WrHorizontalTab } from './WrHorizontalTab';
 export { WrHorizontalTabs } from './WrHorizontalTabs';

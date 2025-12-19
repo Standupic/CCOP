@@ -1,7 +1,7 @@
 import type { ErmoFederatedMenuHandlerProps } from '@vtb-ermo/contracts';
 import type { ComponentType } from 'react';
 import React, { useEffect } from 'react';
-import { useAppContext } from 'src/shared/hooks/useAppContext';
+import { useErmoStore } from 'src/shared/store/useErmoStore';
 
 import { useRoles } from '~/shared/api/useRoles';
 import { ErrorScreen } from '~/shared/ui/ErrorScreen';
@@ -13,10 +13,10 @@ export const withRoles = (
     function RolesProviderHOC(props) {
         const { isError: isGetRolesError, isLoading: isGetRolesLoading, error: getRolesError } = useRoles();
 
-        const { ermoActions } = useAppContext();
+        const setErmoProps = useErmoStore((state) => state.setProps);
 
         useEffect(() => {
-            ermoActions?.setProps(props);
+            setErmoProps(props);
 
             // eslint-disable-next-line react-hooks/exhaustive-deps
         }, []);

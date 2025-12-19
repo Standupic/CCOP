@@ -8,6 +8,7 @@ export const Container = styled.div`
 `;
 
 export const Row = styled.div`
+    height: 96px;
     display: flex;
     flex-direction: row;
     gap: 24px;

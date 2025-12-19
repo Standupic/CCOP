@@ -2,7 +2,7 @@
 import type { PaginationDto, SortingDto } from './Common.types';
 
 export interface OperationsFilterDto {
-    cardId: string;
+    cardId?: string;
     pan?: string;
     accountNumber?: string;
     rrn?: string;

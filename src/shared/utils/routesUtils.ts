@@ -1,15 +1,8 @@
 import { ROUTES } from '../constants/routes';
-import { useAppContext } from '../hooks/useAppContext';
 
 export const routeUtils = {
     getBaseUrl: (): string => {
-        // eslint-disable-next-line react-hooks/rules-of-hooks
-        const { ermoState } = useAppContext();
-
-        const baseUrl =
-            ermoState && ermoState.ermoProps && ermoState.ermoProps.baseURL ? ermoState.ermoProps.baseURL : ROUTES.HOME;
-
-        return baseUrl;
+        return ROUTES.HOME;
     },
     createRootUrl: function (): string {
         return ROUTES.HOME + window.location.search;

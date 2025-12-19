@@ -64,8 +64,8 @@ server.post('/limits', (req, res) => {
 server.post('/operations/search', (req, res) => {
     const operations = router.db.get('operations').value();
     // Simple filtering by cardId for demonstration purposes
-    const filteredOperations = operations.filter((operation) => operation.cardId === req.body.filter.cardId);
-    res.json({ items: filteredOperations });
+    // const filteredOperations = operations.filter((operation) => operation.cardId === req.body.filter.cardId);
+    res.json({ items: operations });
 });
 
 server.get('/operations/:operationId', (req, res) => {
