@@ -1,23 +1,22 @@
 import { ROUTES } from '../constants/routes';
-import { useAppContext } from '../hooks/useAppContext';
 
 export const routeUtils = {
     getBaseUrl: (): string => {
-        // eslint-disable-next-line react-hooks/rules-of-hooks
-        const { ermoState } = useAppContext();
-
-        const baseUrl =
-            ermoState && ermoState.ermoProps && ermoState.ermoProps.baseURL ? ermoState.ermoProps.baseURL : ROUTES.HOME;
-
-        return baseUrl;
+        return ROUTES.HOME;
     },
     createRootUrl: function (): string {
         return ROUTES.HOME + window.location.search;
+    },
+    createOperationsUrl: (): string => {
+        return ROUTES.OPERATIONS;
     },
     createCardDetailsUrl: function (cardId: string): string {
         return `${ROUTES.CARD_DETAILS.replace(':cardId', cardId)}${window.location.search}`;
     },
     createLimitDetailsUrl: (limitId: string): string => {
-        return `${window.location.href}limits/${limitId}/`;
+        return `${ROUTES.LIMIT_DETAILS.replace(':limitId', limitId)}${window.location.search}`;
+    },
+    createOperationDetailsUrl: (operId: string): string => {
+        return `${ROUTES.OPERATION_DETAILS.replace(':operationId', operId)}${window.location.search}`;
     },
 };

@@ -1,36 +1,29 @@
 import type { FC, ReactNode } from 'react';
 import React from 'react';
+import type { IOperation } from 'src/shared/mapper/Operation';
+import { routeUtils } from 'src/shared/utils/routesUtils';
 
+import { useGetOperations } from '~/shared/api/useGetOperations';
 import type { WrColumnType } from '~/shared/ui/AdmiralWrappers';
 import { WrLink, WrPill, WrTable } from '~/shared/ui/AdmiralWrappers';
-import { ReversalButton } from '~/widgets/OperationsTable/ReversalButton';
+import { ErrorScreen } from '~/shared/ui/ErrorScreen';
+import { LoadingScreen } from '~/shared/ui/LoadingScreen/LoadingScreen';
 import { ReversalModal } from '~/widgets/ReversalModal';
 
 import { ReadableCurrency } from '../../shared/constants/readableCurrency';
-import type { IOperation, TransactionalCurrency } from '../../shared/types/OperationsApi.types';
-
-interface CardOperationsTableProps {
-    operations: IOperation[];
-}
+import type { TransactionalCurrency } from '../../shared/types/OperationsApi.types';
 
 const columnList: WrColumnType[] = [
     {
         name: 'dpan',
         title: 'Карта',
         width: 104,
-        renderCell(dpan: string): React.ReactNode {
-            return (
-                <WrLink href={`/AdministrationOfCardTransactions/${dpan}/details/`} style={{ textWrap: 'nowrap' }}>
-                    {dpan}
-                </WrLink>
-            );
-        },
     },
     {
         name: 'arn',
         title: 'ARN',
-        renderCell(arn: string): React.ReactNode {
-            return <WrLink href={`/AdministrationOfCardTransactions/operations/${arn}/details/`}>{arn}</WrLink>;
+        renderCell(arn: string, row: IOperation): React.ReactNode {
+            return <WrLink href={routeUtils.createOperationDetailsUrl(row.id)}>{arn}</WrLink>;
         },
         width: 205,
     },
@@ -73,20 +66,34 @@ const columnList: WrColumnType[] = [
         },
         width: 174,
     },
-    {
-        name: 'action',
-        title: 'Действия',
-        renderCell(_, row: IOperation): ReactNode {
-            return <ReversalButton transactionLifePhase={row.transactionLifePhase} id={row.id} />;
-        },
-        width: 123,
-    },
+    // {
+    //     name: 'action',
+    //     title: 'Действия',
+    //     renderCell(_, row: IOperation): ReactNode {
+    //         return <ReversalButton transactionLifePhase={row.transactionLifePhase} id={row.id} />;
+    //     },
+    //     width: 123,
+    // },
 ];
 
-export const OperationsTable: FC<CardOperationsTableProps> = ({ operations }) => {
+export const OperationsTable: FC = () => {
+    const { data, isError, isLoading } = useGetOperations();
+
+    if (!data) {
+        return null;
+    }
+
+    if (isLoading) {
+        return <LoadingScreen />;
+    }
+
+    if (isError) {
+        return <ErrorScreen errorMessage='Произошла ошибка' />;
+    }
+
     return (
         <>
-            <WrTable columnList={columnList} rowList={operations} />
+            <WrTable columnList={columnList} rowList={data?.items} />
 
             <ReversalModal />
         </>

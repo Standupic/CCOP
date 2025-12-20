@@ -1,43 +1,213 @@
 import React from 'react';
 import type { SubmitHandler } from 'react-hook-form';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
+import type { OperationsFilterUI } from 'src/shared/store/useOperationsSearchStore';
+import { useOperationsSearchStore } from 'src/shared/store/useOperationsSearchStore';
 
-import { WrButton, WrInputField } from '~/shared/ui/AdmiralWrappers';
+import { useGetOperations } from '~/shared/api/useGetOperations';
+import { WrButton, WrDateField, WrInputField } from '~/shared/ui/AdmiralWrappers';
 
 import * as Styles from './OperationsForm.styles';
 
-interface FormFields {
-    cardNum?: string;
-    accNum?: string;
-    period: string;
-    rrn?: string;
-    arn?: string;
-    authCode?: string;
-}
-
 export const OperationsForm = (): JSX.Element => {
-    const { register, handleSubmit } = useForm<FormFields>();
+    const operationsFilterStore = useOperationsSearchStore((state) => state.filter);
+    const operationsFilterStoreReset = useOperationsSearchStore((state) => state.reset);
+    const setSearchEnabled = useOperationsSearchStore((state) => state.setSearchEnabled);
+    const setFilterStore = useOperationsSearchStore((state) => state.setFilter);
+    const { handleSubmit, control, reset, watch } = useForm<OperationsFilterUI>();
 
-    // eslint-disable-next-line no-console
-    const onSubmit: SubmitHandler<FormFields> = (data) => console.log(data);
+    const { isFetching } = useGetOperations();
+
+    const onReset = () => {
+        operationsFilterStoreReset();
+        reset({ accountNumber: '', arn: '', authorizationCode: '', date: '', pan: '', rrn: '' });
+    };
+
+    const watchWrapper = (fieldName: keyof OperationsFilterUI) => {
+        const val = watch(fieldName);
+        return val ?? '';
+    };
+
+    const onSubmit: SubmitHandler<OperationsFilterUI> = (data) => {
+        setFilterStore(data);
+        setSearchEnabled(true);
+    };
+
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
             <Styles.Container>
                 <Styles.Row>
-                    <WrInputField data-container-id='id1' label='Номер карты' {...register('cardNum')} />
-                    <WrInputField data-container-id='id1' label='Номер счета' {...register('accNum')} />
-                    <WrInputField required data-container-id='id1' label='Период' {...register('period')} />
+                    <Controller
+                        name='pan'
+                        control={control}
+                        defaultValue={operationsFilterStore.pan}
+                        disabled={isFetching || watchWrapper('accountNumber').length > 0}
+                        rules={{
+                            minLength: { value: 16, message: 'Номер карты - 16 символов' },
+                            maxLength: { value: 16, message: 'Номер карты - 16 символов' },
+                            required: {
+                                value: watchWrapper('accountNumber').length === 0,
+                                message: 'Поле является обязательным',
+                            },
+                        }}
+                        render={({ field, fieldState }) => (
+                            <WrInputField
+                                label='Номер карты'
+                                style={{ width: 320 }}
+                                dimension='s'
+                                required={watchWrapper('accountNumber').length === 0}
+                                {...field}
+                                status={fieldState.isTouched && fieldState.error ? 'error' : undefined}
+                                extraText={
+                                    fieldState.isTouched && fieldState.error ? fieldState.error.message : undefined
+                                }
+                                maxLength={16}
+                            />
+                        )}
+                    />
+                    <Controller
+                        name='accountNumber'
+                        control={control}
+                        disabled={isFetching || watchWrapper('pan').length > 0}
+                        defaultValue={operationsFilterStore.accountNumber}
+                        rules={{
+                            minLength: { value: 20, message: 'Номер счета - 20 символов' },
+                            maxLength: { value: 20, message: 'Номер счета - 20 символов' },
+                            required: {
+                                value: watchWrapper('pan').length === 0,
+                                message: 'Поле является обязательным',
+                            },
+                        }}
+                        render={({ field, fieldState }) => (
+                            <WrInputField
+                                label='Номер счета'
+                                style={{ width: 320 }}
+                                dimension='s'
+                                required={watchWrapper('pan').length === 0}
+                                {...field}
+                                status={fieldState.isTouched && fieldState.error ? 'error' : undefined}
+                                extraText={
+                                    fieldState.isTouched && fieldState.error ? fieldState.error.message : undefined
+                                }
+                                maxLength={20}
+                            />
+                        )}
+                    />
+                    <Controller
+                        name='date'
+                        control={control}
+                        disabled={isFetching}
+                        defaultValue={operationsFilterStore.date}
+                        rules={{
+                            required: {
+                                value:
+                                    watchWrapper('rrn').length === 0 &&
+                                    watchWrapper('arn').length === 0 &&
+                                    watchWrapper('authorizationCode').length === 0,
+                                message: 'Поле является обязательным',
+                            },
+                            validate: {
+                                dateComplete: (val) => {
+                                    if (val && /_/g.test(val)) {
+                                        return 'Некорректная дата';
+                                    }
+                                    return true;
+                                },
+                            },
+                        }}
+                        render={({ field, fieldState }) => (
+                            <WrDateField
+                                label='Период'
+                                type='date-range'
+                                style={{ width: 320 }}
+                                dimension='s'
+                                {...field}
+                                required={
+                                    watchWrapper('rrn').length === 0 &&
+                                    watchWrapper('arn').length === 0 &&
+                                    watchWrapper('authorizationCode').length === 0
+                                }
+                                status={fieldState.isTouched && fieldState.error ? 'error' : undefined}
+                                extraText={
+                                    fieldState.isTouched && fieldState.error ? fieldState.error.message : undefined
+                                }
+                            />
+                        )}
+                    />
                 </Styles.Row>
                 <Styles.Row>
-                    <WrInputField data-container-id='id1' label='RRN' {...register('rrn')} />
-                    <WrInputField data-container-id='id1' label='ARN' {...register('arn')} />
-                    <WrInputField data-container-id='id1' label='Код авторизации' {...register('authCode')} />
+                    <Controller
+                        name='rrn'
+                        control={control}
+                        disabled={isFetching}
+                        defaultValue={operationsFilterStore.rrn}
+                        rules={{
+                            minLength: { value: 12, message: 'RRN - 12 символов' },
+                            maxLength: { value: 12, message: 'RRN - 12 символов' },
+                        }}
+                        render={({ field, fieldState }) => (
+                            <WrInputField
+                                label='RRN'
+                                style={{ width: 320 }}
+                                dimension='s'
+                                {...field}
+                                status={fieldState.isTouched && fieldState.error ? 'error' : undefined}
+                                extraText={
+                                    fieldState.isTouched && fieldState.error ? fieldState.error.message : undefined
+                                }
+                            />
+                        )}
+                    />
+                    <Controller
+                        name='arn'
+                        control={control}
+                        disabled={isFetching}
+                        defaultValue={operationsFilterStore.arn}
+                        rules={{
+                            minLength: { value: 23, message: 'ARN - 23 символов' },
+                            maxLength: { value: 23, message: 'ARN - 23 символов' },
+                        }}
+                        render={({ field, fieldState }) => (
+                            <WrInputField
+                                label='ARN'
+                                style={{ width: 320 }}
+                                dimension='s'
+                                {...field}
+                                status={fieldState.isTouched && fieldState.error ? 'error' : undefined}
+                                extraText={
+                                    fieldState.isTouched && fieldState.error ? fieldState.error.message : undefined
+                                }
+                            />
+                        )}
+                    />
+                    <Controller
+                        name='authorizationCode'
+                        control={control}
+                        disabled={isFetching}
+                        defaultValue={operationsFilterStore.authorizationCode}
+                        rules={{
+                            minLength: { value: 6, message: 'Код авторизации - 6 символов' },
+                            maxLength: { value: 6, message: 'Код авторизации - 6 символов' },
+                        }}
+                        render={({ field, fieldState }) => (
+                            <WrInputField
+                                label='Код авторизации'
+                                style={{ width: 320 }}
+                                dimension='s'
+                                {...field}
+                                status={fieldState.isTouched && fieldState.error ? 'error' : undefined}
+                                extraText={
+                                    fieldState.isTouched && fieldState.error ? fieldState.error.message : undefined
+                                }
+                            />
+                        )}
+                    />
                 </Styles.Row>
                 <Styles.Row>
-                    <WrButton dimension='m' type='submit'>
+                    <WrButton dimension='m' type='submit' disabled={isFetching}>
                         Найти
                     </WrButton>
-                    <WrButton appearance='secondary' dimension='m' type='reset'>
+                    <WrButton onClick={onReset} appearance='secondary' dimension='m' type='reset' disabled={isFetching}>
                         Сбросить
                     </WrButton>
                 </Styles.Row>

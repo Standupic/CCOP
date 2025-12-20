@@ -1,6 +1,5 @@
 import compose from 'compose-function';
 
-import { withContext } from './withContext';
 import { withNotifications } from './withNotifications';
 import { withQuery } from './withQuery';
 import { withRoles } from './withRoles';
@@ -15,7 +14,7 @@ export const withProviders = compose(
     withVirtualizedStyles,
     withNotifications,
     withQuery,
-    withContext,
+
     withRoles,
     withTasks
 );

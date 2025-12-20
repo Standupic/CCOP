@@ -1,13 +1,13 @@
 import type { UseQueryResult } from '@tanstack/react-query';
 import { useQuery } from '@tanstack/react-query';
 
-import { useAppContext } from '../hooks/useAppContext';
+import { useErmoStore } from '../store/useErmoStore';
 import type { TaskDto } from '../types/TasksApi.types';
 import { apiClient } from './client';
 
 export const useGetTask = (): UseQueryResult<TaskDto, unknown> => {
     const taskId = new URLSearchParams(window.location.search).get('task-id');
-    const { ermoState } = useAppContext();
+    const ermoProps = useErmoStore((state) => state.ermoProps);
 
     const query = useQuery({
         queryKey: ['task'],
@@ -16,13 +16,12 @@ export const useGetTask = (): UseQueryResult<TaskDto, unknown> => {
             return response;
         },
         onSuccess: (data) => {
-            ermoState?.ermoProps?.startTask(Number(data.id));
+            ermoProps?.startTask(Number(data.id));
         },
         enabled: taskId === null,
         retry: false,
         refetchOnWindowFocus: false,
         cacheTime: Infinity,
-        // staleTime: Infinity,
         staleTime: 1000,
         refetchOnMount: true,
     });

@@ -12,7 +12,7 @@ export const OperationDetailsPage: React.FC = () => {
     return (
         <Style.Box>
             <Style.BackLink>
-                <LinkBack href={routeUtils.createRootUrl()} text='Результаты поиска' />
+                <LinkBack href={routeUtils.createOperationsUrl()} text='Результаты поиска' />
             </Style.BackLink>
             <Style.SumWithBadges>
                 <OperationDetailSumWithBadges />

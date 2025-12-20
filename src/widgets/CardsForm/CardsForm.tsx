@@ -4,7 +4,7 @@ import { Button } from '@admiral-ds/react-ui';
 import React, { useEffect } from 'react';
 import type { SubmitHandler, UseControllerProps } from 'react-hook-form';
 import { useController, useForm } from 'react-hook-form';
-import { useAppContext } from 'src/shared/hooks/useAppContext';
+import { useCardSearchStore } from 'src/shared/store/useCardSearchStore';
 import { luhnCheck } from 'src/shared/utils/validationUtils';
 
 import { useCardsSearch } from '~/shared/api/useCardsSearch';
@@ -36,12 +36,11 @@ export function CardsForm(): JSX.Element {
         mode: 'onChange',
     });
 
-    const { cardsSearchActions: actions } = useAppContext();
-
+    const setCardNum = useCardSearchStore((state) => state.setCardNum);
     const { data, isFetching } = useCardsSearch();
 
     const onSubmit: SubmitHandler<CardSearchInputs> = (data) => {
-        actions.updateCardNum(data.cardNum);
+        setCardNum(data.cardNum);
     };
 
     /**
@@ -75,7 +74,7 @@ export function CardsForm(): JSX.Element {
                         maxLength={16}
                         rules={{
                             required: { value: true, message: 'Поле обязательное' },
-                            minLength: { value: 16, message: 'Номер карты состоит 16 символов' },
+                            minLength: { value: 16, message: 'Номер карты состоит из 16 символов' },
                             validate: {
                                 luhnAlgo: (val) => {
                                     if (/^\d+$/.test(val)) {

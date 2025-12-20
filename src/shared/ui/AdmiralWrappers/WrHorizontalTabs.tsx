@@ -55,7 +55,8 @@ export const WrHorizontalTabs = ({
                 />
             );
         },
-        [dimension, tabs]
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        [dimension, tabs, selectedTab]
     );
 
     return (
