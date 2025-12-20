@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 
+import type { PaginationDto, SortingDto } from '../types/Common.types';
 import type { OperationsFilterDto } from '../types/OperationsApi.types';
 
 export interface OperationsFilterUI extends Omit<OperationsFilterDto, 'from' | 'to' | 'cardId'> {
@@ -17,6 +18,8 @@ export interface OperationsFilterUI extends Omit<OperationsFilterDto, 'from' | '
 interface OperationsSearchFilterStore {
     filter: OperationsFilterUI;
     searchEnabled: boolean;
+    pagination: PaginationDto;
+    sorting?: SortingDto[];
     setSearchEnabled: (value: boolean) => void;
     setFilterField: (fieldName: keyof OperationsFilterUI, value: string) => void;
     setFilter: (filterValue: OperationsFilterUI) => void;
@@ -35,6 +38,7 @@ const defautlOperationFilter: OperationsFilterUI = {
 export const useOperationsSearchStore = create<OperationsSearchFilterStore>((set) => ({
     filter: defautlOperationFilter,
     searchEnabled: false,
+    pagination: { pageNumber: 1, pageSize: 10 },
     setSearchEnabled: (val) => {
         set({ searchEnabled: val });
     },

@@ -12,7 +12,7 @@ const Wrapper = styled.div`
 `;
 
 export const CardDetailsOperations: FC = () => {
-    const { data: operations, isFetching } = useGetOperations();
+    const { data: isFetching } = useGetOperations();
 
     return (
         <Wrapper>
@@ -21,7 +21,7 @@ export const CardDetailsOperations: FC = () => {
                 <Loader />
             ) : (
                 <>
-                    <OperationsTable operations={operations?.items ?? []} />
+                    <OperationsTable />
                 </>
             )}
         </Wrapper>

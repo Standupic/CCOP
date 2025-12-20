@@ -1,4 +1,5 @@
 // Операция по карте
+import type { IOperation } from '../mapper/Operation';
 import type { PaginationDto, SortingDto } from './Common.types';
 
 export interface OperationsFilterDto {
@@ -40,20 +41,6 @@ export interface OperationDto {
     arn: string;
     paymentSystem: string;
     transactionAmount: TransactionAmount;
-}
-
-export interface IOperation {
-    id: string;
-    dpan: string;
-    maskedPan: string;
-    transactionLifePhase: string;
-    transactionLocalDateTime: string;
-    rrn: string;
-    authorizationCode: string;
-    arn: string;
-    paymentSystem: string;
-    transactionAmountValue: string;
-    transactionAmountCurrency: TransactionalCurrency;
 }
 
 export interface OperationDetailsDto {

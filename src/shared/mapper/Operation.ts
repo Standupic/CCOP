@@ -1,4 +1,18 @@
-import type { IOperation, OperationDto, TransactionalCurrency } from '../types/OperationsApi.types';
+import type { OperationDto, TransactionalCurrency } from '../types/OperationsApi.types';
+
+export interface IOperation {
+    id: string;
+    dpan: string;
+    maskedPan: string;
+    transactionLifePhase: string;
+    transactionLocalDateTime: string;
+    rrn: string;
+    authorizationCode: string;
+    arn: string;
+    paymentSystem: string;
+    transactionAmountValue: string;
+    transactionAmountCurrency: TransactionalCurrency;
+}
 
 export class Operation implements IOperation {
     id: string;
