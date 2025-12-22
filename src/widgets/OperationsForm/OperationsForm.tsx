@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import type { SubmitHandler } from 'react-hook-form';
 import { Controller, useForm } from 'react-hook-form';
 import type { OperationsFilterUI } from 'src/shared/store/useOperationsSearchStore';
@@ -14,9 +14,9 @@ export const OperationsForm = (): JSX.Element => {
     const operationsFilterStoreReset = useOperationsSearchStore((state) => state.reset);
     const setSearchEnabled = useOperationsSearchStore((state) => state.setSearchEnabled);
     const setFilterStore = useOperationsSearchStore((state) => state.setFilter);
-    const { handleSubmit, control, reset, watch } = useForm<OperationsFilterUI>();
+    const { handleSubmit, control, reset, watch, getValues, setValue } = useForm<OperationsFilterUI>();
 
-    const { isFetching } = useGetOperations();
+    const { data, isFetching } = useGetOperations();
 
     const onReset = () => {
         operationsFilterStoreReset();
@@ -32,6 +32,23 @@ export const OperationsForm = (): JSX.Element => {
         setFilterStore(data);
         setSearchEnabled(true);
     };
+
+    /**
+     * Эффект необходим для скрытия не шифрованного номера карты
+     * путем установки значения поля 'cardNum' на основе данных из пропса 'data'.
+     * Если значение 'cardNum' не является числом и пропс 'data' содержит элементы,
+     * то устанавливает значение 'cardNum' равным dpan первого элемента массива items.
+     *
+     * @param {Object} data - Объект с данными, содержащий массив items.
+     * @param {Function} getValues - Функция для получения значений полей формы.
+     * @param {Function} setValue - Функция для установки значения поля формы.
+     */
+    useEffect(() => {
+        const pan = getValues('pan') ?? '';
+        if (pan.length > 0 && /^\d+$/.test(pan) && data && data.items.length > 0) {
+            setValue('pan', data.items[0].dpan);
+        }
+    }, [data, getValues, setValue]);
 
     return (
         <form onSubmit={handleSubmit(onSubmit)}>

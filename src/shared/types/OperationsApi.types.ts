@@ -9,8 +9,8 @@ export interface OperationsFilterDto {
     rrn?: string;
     arn?: string;
     authorizationCode?: string;
-    from: string;
-    to: string;
+    from?: string;
+    to?: string;
 }
 
 // Поиск операций по карте
