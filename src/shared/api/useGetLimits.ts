@@ -1,7 +1,7 @@
 import type { UseQueryResult } from '@tanstack/react-query';
 import { useQuery } from '@tanstack/react-query';
 
-import type { LimitFilterDto, LimitSearchResultDto } from '../types/LimitsApi.types';
+import type { LimitFilterDto, LimitSearchResultDto } from '../model';
 import { apiClient } from './client';
 
 interface UseGetLimitsProps {

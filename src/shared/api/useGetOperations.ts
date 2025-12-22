@@ -2,14 +2,15 @@ import type { UseQueryResult } from '@tanstack/react-query';
 import { useQuery } from '@tanstack/react-query';
 import { parse } from 'date-fns';
 
+import type { OperationFilterDto } from '../model';
 import type { OperationsFilterUI } from '../store/useOperationsSearchStore';
 import { useOperationsSearchStore } from '../store/useOperationsSearchStore';
-import type { OperationsFilterDto, OperationsSearchResult } from '../types/OperationsApi.types';
 import { dateWithoutOffset } from '../utils/dateUtils';
+import type { OperationSearchResult } from './client';
 import { apiClient } from './client';
 
-const prepareOperationsFilter = (filter: OperationsFilterUI): OperationsFilterDto => {
-    const resultFilter: OperationsFilterDto = {};
+const prepareOperationsFilter = (filter: OperationsFilterUI): OperationFilterDto => {
+    const resultFilter: OperationFilterDto = {};
 
     if (filter.date && filter.date.length > 0) {
         const dates = filter.date.split(' - ');
@@ -38,7 +39,7 @@ const prepareOperationsFilter = (filter: OperationsFilterUI): OperationsFilterDt
     return resultFilter;
 };
 
-export const useGetOperations = (): UseQueryResult<OperationsSearchResult> => {
+export const useGetOperations = (): UseQueryResult<OperationSearchResult> => {
     const operationsStore = useOperationsSearchStore((state) => state);
 
     return useQuery({

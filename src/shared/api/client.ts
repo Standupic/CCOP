@@ -1,21 +1,43 @@
 import type { AxiosResponse } from 'axios';
 import axios from 'axios';
 
+import type { IOperation } from '../mapper/Operation';
 import { Operation } from '../mapper/Operation';
-import type { CardDetailDto, CardSearchQueryDto, CardSearchResultDto } from '../types/CardsApi.types';
-import type { LimitFilterDto, LimitSearchQueryDto, LimitSearchResultDto } from '../types/LimitsApi.types';
 import type {
-    OperationDetailsDto,
-    OperationReversalDto,
-    OperationReversalResultDto,
-    OperationsSearchDto,
-    OperationsSearchResult,
-    OperationsSearchResultDto,
-} from '../types/OperationsApi.types';
-import type { FormsConfigurationDto } from '../types/RolesApi.types';
-import { type TaskDto, TaskStatus } from '../types/TasksApi.types';
+    CardDetailDto,
+    CardSearchQueryDto,
+    CardSearchResultDto,
+    FormsConfigurationDto,
+    LimitFilterDto,
+    LimitSearchQueryDto,
+    LimitSearchResultDto,
+    OperationDetailDto,
+    OperationSearchQueryDto,
+    OperationSearchResultDto,
+    TaskDto,
+} from '../model';
 import { API_URLS } from './config';
 import { API_URL, getStand } from './urls';
+
+export interface OperationSearchResult extends Omit<OperationSearchResultDto, 'items'> {
+    items: IOperation[];
+}
+
+export interface OperationReversalDto {
+    operationId: string;
+    declineReason: string;
+    amount: string;
+}
+
+export interface OperationReversalResultDto {
+    declineReason: string;
+    amount: string;
+}
+
+export enum TaskStatus {
+    PROCESS = 'PROCESS',
+    COMPLETED = 'COMPLETED',
+}
 
 const apiAxiosClient = axios.create({
     baseURL: API_URL,
@@ -56,12 +78,9 @@ const fetchCardDetailsById = async (cardId?: string): Promise<CardDetailDto> => 
     }
 };
 
-const fetchOperationsByFilter = async (body: OperationsSearchDto): Promise<OperationsSearchResult> => {
+const fetchOperationsByFilter = async (body: OperationSearchQueryDto): Promise<OperationSearchResult> => {
     try {
-        const response: AxiosResponse<OperationsSearchResultDto> = await apiAxiosClient.post(
-            `/operations/search`,
-            body
-        );
+        const response: AxiosResponse<OperationSearchResultDto> = await apiAxiosClient.post(`/operations/search`, body);
 
         const items = response.data.items.map((item) => new Operation(item));
 
@@ -71,9 +90,9 @@ const fetchOperationsByFilter = async (body: OperationsSearchDto): Promise<Opera
     }
 };
 
-const fetchOperationById = async (operationId: string): Promise<OperationDetailsDto> => {
+const fetchOperationById = async (operationId: string): Promise<OperationDetailDto> => {
     try {
-        const response: AxiosResponse<OperationDetailsDto> = await apiAxiosClient.get(`/operations/${operationId}`);
+        const response: AxiosResponse<OperationDetailDto> = await apiAxiosClient.get(`/operations/${operationId}`);
 
         return response.data;
     } catch (error) {

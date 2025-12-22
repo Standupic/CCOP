@@ -1,8 +1,8 @@
 import type { UseQueryResult } from '@tanstack/react-query';
 import { useQuery } from '@tanstack/react-query';
 
+import type { CardSearchResultDto } from '../model';
 import { useCardSearchStore } from '../store/useCardSearchStore';
-import type { CardSearchResultDto } from '../types/CardsApi.types';
 import { apiClient } from './client';
 
 export const useCardsSearch = (): UseQueryResult<CardSearchResultDto, unknown> => {

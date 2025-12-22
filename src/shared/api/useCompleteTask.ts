@@ -1,7 +1,7 @@
 import type { UseMutationResult } from '@tanstack/react-query';
 import { useMutation } from '@tanstack/react-query';
 
-import type { TaskDto } from '../types/TasksApi.types';
+import type { TaskDto } from '../model';
 import { apiClient } from './client';
 
 const useCompleteTask = (): UseMutationResult<TaskDto, unknown, string, unknown> => {

@@ -1,15 +1,15 @@
 import type { FC } from 'react';
 import React, { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import type { OperationDetailDto } from 'src/shared/model';
 
 import { useGetOperationById } from '~/shared/api/useGetOperationById';
 import { WrModal, WrModalTitle } from '~/shared/ui/AdmiralWrappers';
 import { ReversalForm, ReversalGreetings } from '~/widgets/ReversalModal';
 
 import { ROUTES } from '../../shared/constants/routes';
-import type { OperationDetailsDto } from '../../shared/types/OperationsApi.types';
 
-const operationDetails: OperationDetailsDto = {
+const operationDetails: OperationDetailDto = {
     operationId: '22ad7fa9-9a60-4f45-8df3-aa8b885f7880',
     dpan: 'string',
     maskedPan: '0619168478316945',
@@ -71,7 +71,7 @@ export const ReversalModal: FC = () => {
     const [searchParams] = useSearchParams();
     const operationId = searchParams.get('modal');
 
-    const { data, isFetching } = useGetOperationById(operationId);
+    const { isFetching } = useGetOperationById(operationId);
 
     const navigate = useNavigate();
 

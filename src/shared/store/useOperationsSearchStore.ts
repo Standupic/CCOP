@@ -1,9 +1,8 @@
 import { create } from 'zustand';
 
-import type { PaginationDto, SortingDto } from '../types/Common.types';
-import type { OperationsFilterDto } from '../types/OperationsApi.types';
+import type { OperationFilterDto, PaginationDto, SortingDto } from '../model';
 
-export interface OperationsFilterUI extends Omit<OperationsFilterDto, 'from' | 'to' | 'cardId'> {
+export interface OperationsFilterUI extends Omit<OperationFilterDto, 'from' | 'to' | 'cardId'> {
     date?: string;
 }
 

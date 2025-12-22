@@ -10,9 +10,6 @@ import { ErrorScreen } from '~/shared/ui/ErrorScreen';
 import { LoadingScreen } from '~/shared/ui/LoadingScreen/LoadingScreen';
 import { ReversalModal } from '~/widgets/ReversalModal';
 
-import { ReadableCurrency } from '../../shared/constants/readableCurrency';
-import type { TransactionalCurrency } from '../../shared/types/OperationsApi.types';
-
 const columnList: WrColumnType[] = [
     {
         name: 'dpan',
@@ -49,9 +46,6 @@ const columnList: WrColumnType[] = [
         name: 'transactionAmountCurrency',
         title: 'Валюта транзакции',
         width: 161,
-        renderCell(transactionAmountCurrency: TransactionalCurrency): ReactNode {
-            return <>{ReadableCurrency[transactionAmountCurrency]}</>;
-        },
     },
     {
         name: 'authorizationCode',

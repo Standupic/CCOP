@@ -1,5 +1,5 @@
 import React from 'react';
-import type { PlasticTypeEnum } from 'src/shared/types/CardsApi.types';
+import type { PlasticTypeEnum } from 'src/shared/model';
 
 import { WrPill } from '~/shared/ui/AdmiralWrappers';
 

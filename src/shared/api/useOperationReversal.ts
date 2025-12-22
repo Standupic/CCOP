@@ -1,7 +1,7 @@
 import type { UseMutationResult } from '@tanstack/react-query';
 import { useMutation } from '@tanstack/react-query';
 
-import type { OperationReversalDto, OperationReversalResultDto } from '../types/OperationsApi.types';
+import type { OperationReversalDto, OperationReversalResultDto } from './client';
 import { apiClient } from './client';
 
 export const useOperationReversal = (): UseMutationResult<
