@@ -36,7 +36,7 @@ export interface OperationDetailDto {
     transactionLifePhase?: TransactionLifePhaseEnum;
     transactionUndoState?: TransactionUndoStateEnum;
     /** Дата и время операции */
-    transactionLocalDateTime?: unknown;
+    transactionLocalDateTime?: string;
     operationStatus?: IncomingMessageStatusEnum;
     financialInstructionStatus: FinancialInstructionStatusEnum;
     /**

@@ -10,10 +10,22 @@ import { WrButton, WrDateField, WrInputField } from '~/shared/ui/AdmiralWrappers
 import * as Styles from './OperationsForm.styles';
 
 export const OperationsForm = (): JSX.Element => {
-    const operationsFilterStore = useOperationsSearchStore((state) => state.filter);
-    const operationsFilterStoreReset = useOperationsSearchStore((state) => state.reset);
-    const setSearchEnabled = useOperationsSearchStore((state) => state.setSearchEnabled);
-    const setFilterStore = useOperationsSearchStore((state) => state.setFilter);
+    const [
+        operationsFilterStore,
+        operationsFilterStoreReset,
+        setSearchEnabled,
+        setFilterStore,
+        resetPagination,
+        setFilterField,
+    ] = useOperationsSearchStore((state) => [
+        state.filter,
+        state.resetFilter,
+        state.setSearchEnabled,
+        state.setFilter,
+        state.resetPagination,
+        state.setFilterField,
+    ]);
+
     const { handleSubmit, control, reset, watch, getValues, setValue } = useForm<OperationsFilterUI>();
 
     const { data, isFetching } = useGetOperations();
@@ -30,6 +42,7 @@ export const OperationsForm = (): JSX.Element => {
 
     const onSubmit: SubmitHandler<OperationsFilterUI> = (data) => {
         setFilterStore(data);
+        resetPagination();
         setSearchEnabled(true);
     };
 
@@ -46,9 +59,10 @@ export const OperationsForm = (): JSX.Element => {
     useEffect(() => {
         const pan = getValues('pan') ?? '';
         if (pan.length > 0 && /^\d+$/.test(pan) && data && data.items.length > 0) {
+            if (data.items[0].dpan) setFilterField('pan', data.items[0].dpan);
             setValue('pan', data.items[0].dpan);
         }
-    }, [data, getValues, setValue]);
+    }, [data, getValues, setFilterField, setValue]);
 
     return (
         <form onSubmit={handleSubmit(onSubmit)}>

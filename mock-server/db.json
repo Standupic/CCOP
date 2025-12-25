@@ -138,45 +138,380 @@
     ],
     "operations": [
         {
-            "operationId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
-            "dpan": "123456DPAN345678",
-            "maskedPan": "123456****1234",
-            "transactionLifePhase": "AUTH",
-            "transactionLocalDateTime": "2023-01-01T00:00:00Z",
-            "rrn": "513413504695",
-            "authorizationCode": "D4HJ91",
-            "arn": "79999995217716170000069",
-            "paymentSystem": "MIR",
+            "operationId": "operation-1",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
             "transactionAmount": {
-                "value": "500000.00",
-                "currency": "RUB"
-            },
-            "transactionClearingAmount": {
-                "value": "500000.00",
-                "currency": "RUB"
-            },
-            "transactionKind": "Cash",
-            "isAdviceTransaction": false,
-            "isReversalTransaction": false,
-            "reversalReason": null,
-            "result": {
-                "resultMessage": "Approved",
-                "authorizationCode": "D4HJ91",
-                "declineReason": null
-            },
-            "reversalReasonDescription": null,
-            "cardId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
-            "purpose": {
-                "description": "Оплата ЖКХ"
-            },
-            "source": {
-                "accountNumber": "1234567890123456"
-            },
-            "target": {
-                "accountNumber": "1234567890123457"
-            },
-            "tokenKind": "CARD",
-            "transactionUndoState": "NORMAL"
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+        {
+            "operationId": "operation-2",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+        {
+            "operationId": "operation-3",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+        {
+            "operationId": "operation-4",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+        {
+            "operationId": "operation-5",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+
+        {
+            "operationId": "operation-6",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+        {
+            "operationId": "operation-7",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+        {
+            "operationId": "operation-8",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+        {
+            "operationId": "operation-9",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+        {
+            "operationId": "operation-10",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+        {
+            "operationId": "operation-11",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+        {
+            "operationId": "operation-12",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+        {
+            "operationId": "operation-13",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+        {
+            "operationId": "operation-14",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+        {
+            "operationId": "operation-15",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+        {
+            "operationId": "operation-16",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+        {
+            "operationId": "operation-17",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+        {
+            "operationId": "operation-18",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+        {
+            "operationId": "operation-19",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+        {
+            "operationId": "operation-20",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+        {
+            "operationId": "operation-21",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+        {
+            "operationId": "operation-22",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+        {
+            "operationId": "operation-23",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+        {
+            "operationId": "operation-24",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
+        },
+        {
+            "operationId": "operation-25",
+            "dpan": "1234567890DPAN50",
+            "maskedPan": "5105105105105100",
+            "transactionLifePhase": "COMPLETED",
+            "transactionLocalDateTime": "2023-10-05T14:48:00.000Z",
+            "rrn": "rrn-1",
+            "authorizationCode": "auth-1",
+            "arn": "arn-1",
+            "paymentSystem": "payment-system-1",
+            "transactionAmount": {
+                "value": 45.67,
+                "currency": "USD"
+            }
         }
     ],
     "tasks": {

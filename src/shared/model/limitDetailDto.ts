@@ -85,7 +85,7 @@ export interface LimitDetailDto {
      */
     currency?: string;
     /** Дата изменений */
-    dateModify: unknown;
+    dateModify: string;
     reverseType?: LimitReverseTypeEnum;
     /**
      * Код типа лимита, служит для приоритезации лимитов, принадлежащих к разным уровням иерархии

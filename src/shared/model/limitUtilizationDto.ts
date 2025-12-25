@@ -23,5 +23,5 @@ export interface LimitUtilizationDto {
      */
     utilizationCount?: number;
     /** Дата последнего изменения счетчика лимитов */
-    dateModify: unknown;
+    dateModify: string;
 }

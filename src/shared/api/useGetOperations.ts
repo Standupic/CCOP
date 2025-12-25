@@ -43,15 +43,21 @@ export const useGetOperations = (): UseQueryResult<OperationSearchResult> => {
     const operationsStore = useOperationsSearchStore((state) => state);
 
     return useQuery({
-        queryKey: ['cardDetailsOperations', operationsStore.filter],
+        queryKey: ['cardDetailsOperations'],
         queryFn: async () => {
             return await apiClient.fetchOperationsByFilter({
                 filter: prepareOperationsFilter(operationsStore.filter),
-                pagination: operationsStore.pagination,
+                pagination: {
+                    pageNumber: operationsStore.pagination.pageNumber,
+                    pageSize: operationsStore.pagination.pageSize,
+                },
                 sort: undefined,
             });
         },
-        onSettled: () => operationsStore.setSearchEnabled(false),
+        onSettled: (data) => {
+            if (data?.pagination) operationsStore.setPagination(data?.pagination);
+            operationsStore.setSearchEnabled(false);
+        },
         retry: false,
         refetchOnWindowFocus: false,
         refetchOnMount: false,

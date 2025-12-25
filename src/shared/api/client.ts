@@ -83,7 +83,6 @@ const fetchOperationsByFilter = async (body: OperationSearchQueryDto): Promise<O
         const response: AxiosResponse<OperationSearchResultDto> = await apiAxiosClient.post(`/operations/search`, body);
 
         const items = response.data.items.map((item) => new Operation(item));
-
         return { ...response.data, items };
     } catch (error) {
         throw new Error(`Ошибка во время запроса операций по карте: ${error}`);

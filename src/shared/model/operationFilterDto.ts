@@ -38,7 +38,7 @@ export interface OperationFilterDto {
      */
     authorizationCode?: string;
     /** с */
-    from?: unknown;
+    from?: string;
     /** по */
-    to?: unknown;
+    to?: string;
 }
