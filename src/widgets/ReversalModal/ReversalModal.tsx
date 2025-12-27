@@ -71,7 +71,7 @@ export const ReversalModal: FC = () => {
     const [searchParams] = useSearchParams();
     const operationId = searchParams.get('modal');
 
-    const { isFetching } = useGetOperationById(operationId);
+    const { isFetching } = useGetOperationById(operationId ?? undefined);
 
     const navigate = useNavigate();
 

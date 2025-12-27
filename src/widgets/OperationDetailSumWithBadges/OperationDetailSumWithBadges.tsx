@@ -1,19 +1,51 @@
 import React from 'react';
+import { useParams } from 'react-router-dom';
+import { currencyCodeMapping } from 'src/shared/utils/mappingUtils';
 
+import { useGetOperationById } from '~/shared/api/useGetOperationById';
 import { WrPill } from '~/shared/ui/AdmiralWrappers';
 
 import * as Styles from './OperationDetailSumWithBadges.styles';
 
 export const OperationDetailSumWithBadges = (): JSX.Element => {
+    const { operationId } = useParams();
+    const { data } = useGetOperationById(operationId);
     return (
         <Styles.Container>
-            <Styles.Sum>1 000 000 RUB</Styles.Sum>
-            <Styles.DateAndTime>12.12.2025 12:30:40</Styles.DateAndTime>
+            <Styles.Sum>{`${data?.transactionAmount?.value} ${currencyCodeMapping(data?.transactionAmount?.currency)}`}</Styles.Sum>
+            <Styles.DateAndTime>{data?.transactionLocalDateTime}</Styles.DateAndTime>
             <Styles.Badges>
-                <WrPill text='Reversal' />
-                <WrPill text='Auth' />
-                <WrPill text='GoodsWithCashback' />
-                <WrPill text='ATM' />
+                {data?.isReversalTransaction ? (
+                    <WrPill
+                        backgroundColor='Warning/Warning 50 Main'
+                        fontColor='Special/Static White'
+                        text='Reversal'
+                    />
+                ) : null}
+                {data?.isAdviceTransaction ? (
+                    <WrPill backgroundColor='Warning/Warning 50 Main' fontColor='Special/Static White' text='Advice' />
+                ) : null}
+                {data?.transactionLifePhase ? (
+                    <WrPill
+                        backgroundColor='Primary/Primary 80'
+                        fontColor='Special/Static White'
+                        text={data?.transactionLifePhase}
+                    />
+                ) : null}
+                {data?.transactionKind ? (
+                    <WrPill
+                        backgroundColor='Neutral/Neutral 40'
+                        fontColor='Special/Static White'
+                        text={data?.transactionKind}
+                    />
+                ) : null}
+                {data?.terminal?.type ? (
+                    <WrPill
+                        backgroundColor='Neutral/Neutral 90'
+                        fontColor='Special/Static White'
+                        text={data?.terminal?.type}
+                    />
+                ) : null}
             </Styles.Badges>
         </Styles.Container>
     );

@@ -16,13 +16,13 @@ const columnList: WrColumnType[] = [
         name: 'dpan',
         title: 'Карта',
         width: 104,
+        renderCell(dpan: string, row: IOperation): React.ReactNode {
+            return <WrLink href={routeUtils.createOperationDetailsUrl(row.id)}>{dpan}</WrLink>;
+        },
     },
     {
         name: 'arn',
         title: 'ARN',
-        renderCell(arn: string, row: IOperation): React.ReactNode {
-            return <WrLink href={routeUtils.createOperationDetailsUrl(row.id)}>{arn}</WrLink>;
-        },
         width: 205,
     },
     {
@@ -93,7 +93,6 @@ export const OperationsTable: FC = () => {
             setPageSize(event.pageSize);
         }
         state.setSearchEnabled(true);
-        console.log(state);
     };
 
     return (

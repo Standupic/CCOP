@@ -79,7 +79,7 @@ server.post('/operations/search', (req, res) => {
 });
 
 server.get('/operations/:operationId', (req, res) => {
-    const operation = router.db.get('operations').find({ operationId: req.params.operationId }).value();
+    const operation = router.db.get('operationDetails').value();
     if (!operation) {
         return res.status(404).json({ code: 'NOT_FOUND', message: 'Operation not found' });
     }

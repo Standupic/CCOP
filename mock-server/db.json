@@ -514,6 +514,43 @@
             }
         }
     ],
+    "operationDetails": {
+        "operationId": "454b45c0-8f3f-42ff-afee-134086c6487f",
+        "dpan": "1234567890123456",
+        "transactionLifePhase": "AUTH",
+        "transactionUndoState": "NORMAL",
+        "transactionLocalDateTime": "2025-04-25T08:38:19Z",
+        "operationStatus": "RECEIVED",
+        "financialInstructionStatus": "COMPLETED",
+        "rrn": "511508501059",
+        "terminal": {
+            "merchantName": "POSTEST",
+            "name": "00005606",
+            "type": "Pos"
+        },
+        "customerChecks": {
+            "isCustomerPresent": true,
+            "isSignChecked": false
+        },
+        "cardEntryMode": "Icc",
+        "tokenKind": "CARD",
+        "paymentSystem": "MIR",
+        "transactionAmount": {
+            "value": "7000.00",
+            "currency": "643"
+        },
+        "transactionClearingAmount": {
+            "value": "7000.00",
+            "currency": "643"
+        },
+        "transactionKind": "Goods",
+        "isAdviceTransaction": false,
+        "isReversalTransaction": false,
+        "result": {
+            "resultMessage": "Approved",
+            "authorizationCode": "CHW31E"
+        }
+    },
     "tasks": {
         "id": "123",
         "status": "COMPLETED"
