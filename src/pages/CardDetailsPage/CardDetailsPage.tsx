@@ -6,7 +6,7 @@ import { routeUtils } from 'src/shared/utils/routesUtils';
 
 import { CardDetailsLimits } from '~/features/CardDetailsLimits';
 import { CardDetailsMainInfoUI } from '~/features/CardDetailsMainInfoUI';
-import { CardDetailsOperations } from '~/features/CardDetailsOperations';
+import { CardDetailsOperationsUI } from '~/features/CardDetailsOperationsUI';
 import { useGetCardDetails } from '~/shared/api/useGetCardDetails';
 import { WrHorizontalTabs } from '~/shared/ui/AdmiralWrappers';
 import type { WrHorizontalTabProps } from '~/shared/ui/AdmiralWrappers/WrHorizontalTab';
@@ -19,7 +19,7 @@ import * as Style from './CardDetailsPage.styles';
 const tabs: WrHorizontalTabProps[] = [
     { text: 'Основная информация', tabId: 'details' },
     { text: 'Лимиты', tabId: 'limits', disabled: true },
-    { text: 'Операции', tabId: 'operations', disabled: true },
+    { text: 'Операции', tabId: 'operations' },
 ] as const;
 
 interface CardDetailsSelectedTabProps {
@@ -43,7 +43,7 @@ const CardDetailsSelectedTab = ({
         case 'limits':
             return <CardDetailsLimits />;
         case 'operations':
-            return <CardDetailsOperations />;
+            return <CardDetailsOperationsUI />;
     }
 
     return <div>Некорректный id для выбора табов - ({selectedTabId})</div>;

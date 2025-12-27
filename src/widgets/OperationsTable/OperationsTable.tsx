@@ -70,9 +70,13 @@ const columnList: WrColumnType[] = [
 
 export const OperationsTable: FC = () => {
     const { data, isError, isLoading } = useGetOperations();
-    const pagination = useOperationsSearchStore((state) => state.pagination);
-    const [setPage, setPageSize] = useOperationsSearchStore((state) => [state.setPage, state.setPageSize]);
-    const state = useOperationsSearchStore((state) => state);
+
+    const [pagination, setPage, setPageSize, setSearchEnabled] = useOperationsSearchStore((state) => [
+        state.pagination,
+        state.setPage,
+        state.setPageSize,
+        state.setSearchEnabled,
+    ]);
 
     if (!data) {
         return null;
@@ -92,7 +96,7 @@ export const OperationsTable: FC = () => {
         } else if (pagination.pageSize != event.pageSize) {
             setPageSize(event.pageSize);
         }
-        state.setSearchEnabled(true);
+        setSearchEnabled(true);
     };
 
     return (

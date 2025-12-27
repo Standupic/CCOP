@@ -12,12 +12,10 @@ import { apiClient } from './client';
 const prepareOperationsFilter = (filter: OperationsFilterUI): OperationFilterDto => {
     const resultFilter: OperationFilterDto = {};
 
-    if (filter.date && filter.date.length > 0) {
-        const dates = filter.date.split(' - ');
+    if (filter.period && filter.period.length > 0) {
+        const dates = filter.period.split(' - ');
         resultFilter.from = dateWithoutOffset(parse(dates[0], 'dd.MM.yyyy', new Date())).toISOString();
-        const dateTo = dateWithoutOffset(parse(dates[1], 'dd.MM.yyyy', new Date()));
-        dateTo.setUTCHours(23, 59, 59, 999);
-        resultFilter.to = dateTo.toISOString();
+        resultFilter.to = dateWithoutOffset(parse(dates[1], 'dd.MM.yyyy', new Date()), true).toISOString();
     }
 
     if (filter.accountNumber && filter.accountNumber.length > 0) {
@@ -43,7 +41,7 @@ export const useGetOperations = (): UseQueryResult<OperationSearchResult> => {
     const operationsStore = useOperationsSearchStore((state) => state);
 
     return useQuery({
-        queryKey: ['cardDetailsOperations'],
+        queryKey: ['operations'],
         queryFn: async () => {
             return await apiClient.fetchOperationsByFilter({
                 filter: prepareOperationsFilter(operationsStore.filter),

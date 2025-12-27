@@ -6,9 +6,10 @@ import { apiClient } from './client';
 
 export const useGetOperationById = (operationId?: string): UseQueryResult<OperationDetailDto, unknown> => {
     return useQuery({
-        queryKey: ['cardDetailsOperations', operationId],
+        queryKey: ['operationDetails', operationId],
         queryFn: async () => await apiClient.fetchOperationById(operationId as string),
         retry: false,
         refetchOnWindowFocus: false,
+        enabled: !!operationId,
     });
 };

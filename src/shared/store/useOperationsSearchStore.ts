@@ -1,18 +1,11 @@
 import { create } from 'zustand';
 
+import { defaultPagination } from '../constants/pagination';
 import type { OperationFilterDto, PaginationDto, SortingDto } from '../model';
 
 export interface OperationsFilterUI extends Omit<OperationFilterDto, 'from' | 'to' | 'cardId'> {
-    date?: string;
+    period?: string;
 }
-
-// pan?: string;
-// accountNumber?: string;
-// rrn?: string;
-// arn?: string;
-// authorizationCode?: string;
-// from: string;
-// to: string;
 
 interface OperationsSearchFilterStore {
     filter: OperationsFilterUI;
@@ -35,10 +28,8 @@ const defautlOperationFilter: OperationsFilterUI = {
     authorizationCode: '',
     pan: '',
     rrn: '',
-    date: '',
+    period: '',
 };
-
-const defaultPagination: PaginationDto = { pageNumber: 1, pageSize: 10 };
 
 export const useOperationsSearchStore = create<OperationsSearchFilterStore>((set) => ({
     searchEnabled: false,

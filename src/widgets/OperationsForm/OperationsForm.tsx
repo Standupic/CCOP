@@ -32,7 +32,7 @@ export const OperationsForm = (): JSX.Element => {
 
     const onReset = () => {
         operationsFilterStoreReset();
-        reset({ accountNumber: '', arn: '', authorizationCode: '', date: '', pan: '', rrn: '' });
+        reset({ accountNumber: '', arn: '', authorizationCode: '', period: '', pan: '', rrn: '' });
     };
 
     const watchWrapper = (fieldName: keyof OperationsFilterUI) => {
@@ -125,10 +125,10 @@ export const OperationsForm = (): JSX.Element => {
                         )}
                     />
                     <Controller
-                        name='date'
+                        name='period'
                         control={control}
                         disabled={isFetching}
-                        defaultValue={operationsFilterStore.date}
+                        defaultValue={operationsFilterStore.period}
                         rules={{
                             required: {
                                 value:

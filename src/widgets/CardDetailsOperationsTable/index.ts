@@ -1,0 +1,1 @@
+export { CardDetailsOperationsTable } from './CardDetailsOperationsTable';

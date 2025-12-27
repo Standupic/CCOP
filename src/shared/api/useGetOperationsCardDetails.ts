@@ -1,0 +1,47 @@
+import type { UseQueryResult } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
+import { parse } from 'date-fns';
+import { useParams } from 'react-router-dom';
+
+import type { OperationFilterDto } from '../model';
+import { useCardDetailsOperationsStore } from '../store/useCardDetailsOperationsStore';
+import { dateWithoutOffset } from '../utils/dateUtils';
+import type { OperationSearchResult } from './client';
+import { apiClient } from './client';
+
+const prepareOperationsFilter = (period: string): OperationFilterDto => {
+    const resultFilter: OperationFilterDto = {};
+
+    const dates = period.split(' - ');
+    resultFilter.from = dateWithoutOffset(parse(dates[0], 'dd.MM.yyyy', new Date())).toISOString();
+    resultFilter.to = dateWithoutOffset(parse(dates[1], 'dd.MM.yyyy', new Date()), true).toISOString();
+
+    return resultFilter;
+};
+
+export const useGetOperationsCardDetails = (): UseQueryResult<OperationSearchResult> => {
+    const store = useCardDetailsOperationsStore((state) => state);
+    const { cardId } = useParams();
+
+    return useQuery({
+        queryKey: ['operationsCardDetails'],
+        queryFn: async () => {
+            return await apiClient.fetchOperationsByFilter({
+                filter: { ...prepareOperationsFilter(store.period), cardId },
+                pagination: {
+                    pageNumber: store.pagination.pageNumber,
+                    pageSize: store.pagination.pageSize,
+                },
+                sort: undefined,
+            });
+        },
+        onSettled: (data) => {
+            if (data?.pagination) store.setPagination(data?.pagination);
+            store.setSearchEnabled(false);
+        },
+        retry: false,
+        refetchOnWindowFocus: false,
+        refetchOnMount: false,
+        enabled: store.searchEnabled,
+    });
+};
