@@ -1,19 +1,11 @@
 import { create } from 'zustand';
 
-import type { PaginationDto, SortingDto } from '../types/Common.types';
-import type { OperationsFilterDto } from '../types/OperationsApi.types';
+import { defaultPagination } from '../constants/pagination';
+import type { OperationFilterDto, PaginationDto, SortingDto } from '../model';
 
-export interface OperationsFilterUI extends Omit<OperationsFilterDto, 'from' | 'to' | 'cardId'> {
-    date?: string;
+export interface OperationsFilterUI extends Omit<OperationFilterDto, 'from' | 'to' | 'cardId'> {
+    period?: string;
 }
-
-// pan?: string;
-// accountNumber?: string;
-// rrn?: string;
-// arn?: string;
-// authorizationCode?: string;
-// from: string;
-// to: string;
 
 interface OperationsSearchFilterStore {
     filter: OperationsFilterUI;
@@ -23,7 +15,11 @@ interface OperationsSearchFilterStore {
     setSearchEnabled: (value: boolean) => void;
     setFilterField: (fieldName: keyof OperationsFilterUI, value: string) => void;
     setFilter: (filterValue: OperationsFilterUI) => void;
-    reset: () => void;
+    resetFilter: () => void;
+    setPagination: (value: PaginationDto) => void;
+    resetPagination: () => void;
+    setPage: (page: number) => void;
+    setPageSize: (size: number) => void;
 }
 
 const defautlOperationFilter: OperationsFilterUI = {
@@ -32,19 +28,25 @@ const defautlOperationFilter: OperationsFilterUI = {
     authorizationCode: '',
     pan: '',
     rrn: '',
-    date: '',
+    period: '',
 };
 
 export const useOperationsSearchStore = create<OperationsSearchFilterStore>((set) => ({
-    filter: defautlOperationFilter,
     searchEnabled: false,
-    pagination: { pageNumber: 1, pageSize: 10 },
     setSearchEnabled: (val) => {
         set({ searchEnabled: val });
     },
+
+    filter: defautlOperationFilter,
     setFilterField: (fieldName, value) => {
         set((state) => ({ filter: { ...state.filter, [fieldName]: value } }));
     },
     setFilter: (filterValue) => set({ filter: filterValue }),
-    reset: () => set({ filter: defautlOperationFilter }),
+    resetFilter: () => set({ filter: defautlOperationFilter }),
+
+    pagination: defaultPagination,
+    setPagination: (value: PaginationDto) => set({ pagination: value }),
+    resetPagination: () => set({ pagination: defaultPagination }),
+    setPage: (page: number) => set((state) => ({ pagination: { ...state.pagination, pageNumber: page } })),
+    setPageSize: (size: number) => set((state) => ({ pagination: { ...state.pagination, pageSize: size } })),
 }));

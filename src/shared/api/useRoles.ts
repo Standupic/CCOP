@@ -1,7 +1,7 @@
 import type { UseQueryResult } from '@tanstack/react-query';
 import { useQuery } from '@tanstack/react-query';
 
-import type { FormsConfigurationDto } from '../types/RolesApi.types';
+import type { FormsConfigurationDto } from '../model';
 import { apiClient } from './client';
 
 export const useRoles = (): UseQueryResult<FormsConfigurationDto, unknown> => {

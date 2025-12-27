@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
-import type { LimitFilterDto, LimitItemDto } from 'src/shared/types/LimitsApi.types';
+import type { LimitFilterDto, LimitItemDto } from 'src/shared/model';
 import { routeUtils } from 'src/shared/utils/routesUtils';
 import type { AddTypeToFields } from 'src/shared/utils/typeUtils';
 

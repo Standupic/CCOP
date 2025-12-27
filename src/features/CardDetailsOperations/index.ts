@@ -1,1 +1,0 @@
-export { CardDetailsOperations } from './CardDetailsOperations';

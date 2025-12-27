@@ -1,30 +1,28 @@
 import type { FC, ReactNode } from 'react';
 import React from 'react';
 import type { IOperation } from 'src/shared/mapper/Operation';
+import { useOperationsSearchStore } from 'src/shared/store/useOperationsSearchStore';
 import { routeUtils } from 'src/shared/utils/routesUtils';
 
 import { useGetOperations } from '~/shared/api/useGetOperations';
 import type { WrColumnType } from '~/shared/ui/AdmiralWrappers';
-import { WrLink, WrPill, WrTable } from '~/shared/ui/AdmiralWrappers';
+import { WrLink, WrPaginationOne, WrPill, WrTable } from '~/shared/ui/AdmiralWrappers';
 import { ErrorScreen } from '~/shared/ui/ErrorScreen';
 import { LoadingScreen } from '~/shared/ui/LoadingScreen/LoadingScreen';
 import { ReversalModal } from '~/widgets/ReversalModal';
-
-import { ReadableCurrency } from '../../shared/constants/readableCurrency';
-import type { TransactionalCurrency } from '../../shared/types/OperationsApi.types';
 
 const columnList: WrColumnType[] = [
     {
         name: 'dpan',
         title: 'Карта',
         width: 104,
+        renderCell(dpan: string, row: IOperation): React.ReactNode {
+            return <WrLink href={routeUtils.createOperationDetailsUrl(row.id)}>{dpan}</WrLink>;
+        },
     },
     {
         name: 'arn',
         title: 'ARN',
-        renderCell(arn: string, row: IOperation): React.ReactNode {
-            return <WrLink href={routeUtils.createOperationDetailsUrl(row.id)}>{arn}</WrLink>;
-        },
         width: 205,
     },
     {
@@ -41,17 +39,11 @@ const columnList: WrColumnType[] = [
         name: 'transactionAmountValue',
         title: 'Сумма транзакции',
         width: 157,
-        renderCell(transactionAmountValue: string): ReactNode {
-            return <>{transactionAmountValue}</>;
-        },
     },
     {
         name: 'transactionAmountCurrency',
         title: 'Валюта транзакции',
         width: 161,
-        renderCell(transactionAmountCurrency: TransactionalCurrency): ReactNode {
-            return <>{ReadableCurrency[transactionAmountCurrency]}</>;
-        },
     },
     {
         name: 'authorizationCode',
@@ -79,6 +71,13 @@ const columnList: WrColumnType[] = [
 export const OperationsTable: FC = () => {
     const { data, isError, isLoading } = useGetOperations();
 
+    const [pagination, setPage, setPageSize, setSearchEnabled] = useOperationsSearchStore((state) => [
+        state.pagination,
+        state.setPage,
+        state.setPageSize,
+        state.setSearchEnabled,
+    ]);
+
     if (!data) {
         return null;
     }
@@ -91,9 +90,25 @@ export const OperationsTable: FC = () => {
         return <ErrorScreen errorMessage='Произошла ошибка' />;
     }
 
+    const handlePaginationChange = (event: { page: number; pageSize: number }) => {
+        if (pagination.pageNumber != event.page) {
+            setPage(event.page);
+        } else if (pagination.pageSize != event.pageSize) {
+            setPageSize(event.pageSize);
+        }
+        setSearchEnabled(true);
+    };
+
     return (
         <>
             <WrTable columnList={columnList} rowList={data?.items} />
+            <WrPaginationOne
+                onChange={handlePaginationChange}
+                page={pagination.pageNumber}
+                pageSize={pagination.pageSize}
+                pageSizes={[10, 20, 30]}
+                totalItems={pagination.totalItems ?? data.items.length}
+            />
 
             <ReversalModal />
         </>

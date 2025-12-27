@@ -1,17 +1,17 @@
 import type { FC } from 'react';
 import React from 'react';
 import { type SubmitHandler, useForm } from 'react-hook-form';
+import type { OperationDetailDto } from 'src/shared/model';
 
+import type { OperationReversalDto } from '~/shared/api/client';
 import { useOperationReversal } from '~/shared/api/useOperationReversal';
 import { WrButton, WrInputField, WrModalButtonPanel, WrModalContent } from '~/shared/ui/AdmiralWrappers';
 import { WrTextField } from '~/shared/ui/AdmiralWrappers/WrTextField';
 import { DetailsField } from '~/shared/ui/DetailsField';
 import { Row } from '~/shared/ui/Row';
 
-import type { OperationDetailsDto, OperationReversalDto } from '../../shared/types/OperationsApi.types';
-
 interface ReversalFormProps {
-    operation: OperationDetailsDto;
+    operation: OperationDetailDto;
     isFetching: boolean;
 }
 
@@ -20,8 +20,8 @@ interface ReversalFormState {
     declineReason: string;
 }
 
-export const ReversalForm: FC<ReversalFormProps> = ({ operation, isFetching }) => {
-    const { mutate, data, isPending } = useOperationReversal();
+export const ReversalForm: FC<ReversalFormProps> = ({ operation }) => {
+    const { mutate, isPending } = useOperationReversal();
 
     const {
         handleSubmit,
@@ -47,8 +47,8 @@ export const ReversalForm: FC<ReversalFormProps> = ({ operation, isFetching }) =
             <form onSubmit={handleSubmit(onSubmit)}>
                 <WrModalContent>
                     <Row>
-                        <DetailsField label='Полная сумма операции' value={operation.transactionAmount.value} />
-                        <DetailsField label='Доступная для отмены' value={operation.transactionClearingAmount.value} />
+                        <DetailsField label='Полная сумма операции' value={operation.transactionAmount?.value} />
+                        <DetailsField label='Доступная для отмены' value={operation.transactionClearingAmount?.value} />
                     </Row>
 
                     <WrInputField

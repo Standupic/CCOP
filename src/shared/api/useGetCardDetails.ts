@@ -1,7 +1,7 @@
 import type { UseQueryResult } from '@tanstack/react-query';
 import { useQuery } from '@tanstack/react-query';
 
-import type { CardDetailDto } from '../types/CardsApi.types';
+import type { CardDetailDto } from '../model';
 import { apiClient } from './client';
 
 interface UseGetCardDetailsProps {

@@ -63,13 +63,23 @@ server.post('/limits', (req, res) => {
 
 server.post('/operations/search', (req, res) => {
     const operations = router.db.get('operations').value();
-    // Simple filtering by cardId for demonstration purposes
-    // const filteredOperations = operations.filter((operation) => operation.cardId === req.body.filter.cardId);
-    res.json({ items: operations });
+    const pagination = req.body.pagination;
+    const pageNumber = pagination.pageNumber || 1;
+    const pageSize = pagination.pageSize || 10;
+    const totalItems = operations.length;
+    const totalPages = Math.ceil(totalItems / pageSize);
+
+    // Вычисляем начальный и конечный индексы для среза массива
+    const startIndex = (pageNumber - 1) * pageSize;
+    const endIndex = startIndex + pageSize;
+
+    // Получаем нужную часть массива операций
+    const paginatedOperations = operations.slice(startIndex, endIndex);
+    res.json({ items: paginatedOperations, pagination: { pageNumber, pageSize, totalItems, totalPages } });
 });
 
 server.get('/operations/:operationId', (req, res) => {
-    const operation = router.db.get('operations').find({ operationId: req.params.operationId }).value();
+    const operation = router.db.get('operationDetails').value();
     if (!operation) {
         return res.status(404).json({ code: 'NOT_FOUND', message: 'Operation not found' });
     }

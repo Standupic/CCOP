@@ -1,5 +1,5 @@
 import React from 'react';
-import type { CardDetailDto } from 'src/shared/types/CardsApi.types';
+import type { CardDetailDto } from 'src/shared/model';
 
 import { WrSpinner } from '~/shared/ui/AdmiralWrappers';
 import { CardDetailsHolderInfoCard } from '~/widgets/CardDetailsHolderInfo';

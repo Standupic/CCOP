@@ -1,5 +1,5 @@
 import React from 'react';
-import type { CardItemDto, CardSearchResultDto } from 'src/shared/types/CardsApi.types';
+import type { CardItemDto, CardSearchResultDto } from 'src/shared/model';
 import { routeUtils } from 'src/shared/utils/routesUtils';
 import type { AddTypeToFields } from 'src/shared/utils/typeUtils';
 

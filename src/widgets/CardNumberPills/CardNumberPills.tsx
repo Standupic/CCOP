@@ -1,6 +1,6 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import type { CardStatusEnum } from 'src/shared/types/CardsApi.types';
+import type { CardStatusEnum } from 'src/shared/model';
 
 import { useGetCardDetails } from '~/shared/api/useGetCardDetails';
 import { WrPill, WrT } from '~/shared/ui/AdmiralWrappers';

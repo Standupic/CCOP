@@ -1,5 +1,5 @@
 import React from 'react';
-import type { CardDetailDto } from 'src/shared/types/CardsApi.types';
+import type { CardDetailDto } from 'src/shared/model';
 
 import { WrT } from '~/shared/ui/AdmiralWrappers';
 import { DetailsField } from '~/shared/ui/DetailsField';

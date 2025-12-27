@@ -54,7 +54,7 @@ export function CardsForm(): JSX.Element {
      * @param {Function} setValue - Функция для установки значения поля формы.
      */
     useEffect(() => {
-        if (/^\d+$/.test(getValues('cardNum')) && data && data.items.length > 0) {
+        if (/^\d+$/.test(getValues('cardNum')) && data && data.items.length > 0 && data.items[0].dpan) {
             setValue('cardNum', data.items[0].dpan);
         }
     }, [data, getValues, setValue]);

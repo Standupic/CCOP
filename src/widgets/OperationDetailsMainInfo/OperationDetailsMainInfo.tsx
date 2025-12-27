@@ -1,48 +1,52 @@
 import React from 'react';
+import { useParams } from 'react-router-dom';
 
+import { useGetOperationById } from '~/shared/api/useGetOperationById';
 import { WrT } from '~/shared/ui/AdmiralWrappers';
 import { DetailsField } from '~/shared/ui/DetailsField';
 
 import * as Styles from './OperationDetailsMainInfo.styles';
 
 export const OperationDetailsMainInfo = (): JSX.Element => {
+    const { operationId } = useParams();
+    const { data } = useGetOperationById(operationId);
     return (
         <Styles.Container>
             <Styles.Row>
-                <DetailsField label='Результат обработки' value='Approved' />
-                <DetailsField label='Карта' value='FA 38EA' />
-                <DetailsField label='ARN' value='[код]' />
+                <DetailsField label='Результат обработки' value={data?.result?.resultMessage} />
+                <DetailsField label='Карта' value={data?.dpan} />
+                <DetailsField label='ARN' value={data?.arn} />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField label='Назначение платежа' value='Описание длинное' />
+                <DetailsField label='Назначение платежа' value={data?.purpose?.description} />
             </Styles.Row>
             <WrT font='Header/H6'>Авторизация</WrT>
             <Styles.Row>
-                <DetailsField label='Код авторизации' value='[код]' />
-                <DetailsField label='RRN' value='[код]' />
-                <DetailsField label='Внутренний идентификатор операции' value='[код]' />
+                <DetailsField label='Код авторизации' value={data?.result?.authorizationCode} />
+                <DetailsField label='RRN' value={data?.rrn} />
+                <DetailsField label='Внутренний идентификатор операции' value={data?.operationId} />
             </Styles.Row>
             <WrT font='Header/H6'>Клиринг/сеттлмент</WrT>
             <Styles.Row>
-                <DetailsField label='Номер файла клиринга' value='[код]' />
-                <DetailsField label='Сумма в валюте сеттлемента' value='1 000 000 руб.' />
-                <DetailsField label='Валюта сеттлемента' value='RUB' />
+                <DetailsField label='Номер файла клиринга' value={undefined} />
+                <DetailsField label='Сумма в валюте сеттлемента' value={data?.transactionAmount?.value} />
+                <DetailsField label='Валюта сеттлемента' value={data?.transactionAmount?.currency} />
             </Styles.Row>
             <WrT font='Header/H6'>Reversal</WrT>
             <Styles.Row>
-                <DetailsField label='Причина реверса' value='Timeout' />
-                <DetailsField label='Основание ручной отмены' value='Текст' />
+                <DetailsField label='Причина реверса' value={data?.reversalReason} />
+                <DetailsField label='Основание ручной отмены' value={data?.reversalReasonDescription} />
             </Styles.Row>
             <WrT font='Header/H6'>Проводка</WrT>
             <Styles.Row>
-                <DetailsField label='Номер счета (ДТ)' value='[код]' />
-                <DetailsField label='Номер счета (КТ)' value='[код]' />
+                <DetailsField label='Номер счета (ДТ)' value={data?.source?.accountNumber} />
+                <DetailsField label='Номер счета (КТ)' value={data?.target?.accountNumber} />
             </Styles.Row>
             <WrT font='Header/H6'>Иные детали</WrT>
             <Styles.Row>
-                <DetailsField label='Статус операции' value='New' />
-                <DetailsField label='Статус фин. инструкции' value='New' />
-                <DetailsField label='Статус отката транзакции' value='[статус]' />
+                <DetailsField label='Статус операции' value={data?.operationStatus} />
+                <DetailsField label='Статус фин. инструкции' value={data?.financialInstructionStatus} />
+                <DetailsField label='Статус отката транзакции' value={data?.transactionUndoState} />
             </Styles.Row>
         </Styles.Container>
     );

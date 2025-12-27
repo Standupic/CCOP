@@ -1,0 +1,1 @@
+export { CardDetailsOperationsSearchForm } from './CardDetailsOperationsSearchForm';
