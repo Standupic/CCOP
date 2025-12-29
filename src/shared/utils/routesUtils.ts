@@ -1,22 +1,30 @@
 import { ROUTES } from '../constants/routes';
 
 export const routeUtils = {
-    getBaseUrl: (): string => {
-        return ROUTES.HOME;
+    createRootRoute: function (): string {
+        return ROUTES.ROOT + window.location.search;
     },
-    createRootUrl: function (): string {
-        return ROUTES.HOME + window.location.search;
-    },
-    createOperationsUrl: (): string => {
+    createOperationsRoute: (): string => {
         return ROUTES.OPERATIONS;
     },
-    createCardDetailsUrl: function (cardId: string): string {
+    createCardDetailsRoute: function (cardId: string): string {
         return `${ROUTES.CARD_DETAILS.replace(':cardId', cardId)}${window.location.search}`;
     },
-    createLimitDetailsUrl: (limitId: string): string => {
-        return `${ROUTES.LIMIT_DETAILS.replace(':limitId', limitId)}${window.location.search}`;
+    createCardDetailsOperationsRoute: function (cardId?: string): string {
+        return cardId
+            ? `${ROUTES.CARD_DETAILS_OPEARATIONS.replace(':cardId', cardId)}${window.location.search}`
+            : ROUTES.ROOT;
     },
-    createOperationDetailsUrl: (operId: string): string => {
+    createCardDetailsOperationDetailsRoute: function (cardId: string, operationId: string): string {
+        return `${ROUTES.CARD_DETAILS_OPEARATIONS_DETAILS.replace(':cardId', cardId).replace(':operationId', operationId)}${window.location.search}`;
+    },
+    createCardDetailsLimitsRoute: function (cardId: string): string {
+        return `${ROUTES.CARD_DETAILS_LIMITS.replace(':cardId', cardId)}${window.location.search}`;
+    },
+    createLimitDetailsRoute: (limitId: string): string => {
+        return `${ROUTES.CARD_DETAILS_LIMITS_DETAILS.replace(':limitId', limitId)}${window.location.search}`;
+    },
+    createOperationDetailsRoute: (operId: string): string => {
         return `${ROUTES.OPERATION_DETAILS.replace(':operationId', operId)}${window.location.search}`;
     },
 };

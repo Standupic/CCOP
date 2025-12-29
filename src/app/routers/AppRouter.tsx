@@ -4,8 +4,11 @@ import React from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ROUTES } from 'src/shared/constants/routes';
 
+import { CardDetailsMainInfoUI } from '~/features/CardDetailsMainInfoUI';
+import { CardDetailsOperationsUI } from '~/features/CardDetailsOperationsUI';
 import { CardsSearchUI } from '~/features/CardsSearchUI';
 import { OperationsSearchUI } from '~/features/OperationsSearchUI';
+import { CardDetailsOperationDetailsPage } from '~/pages/CardDetailsOperationDetailsPage';
 import { CardDetailsPage } from '~/pages/CardDetailsPage';
 import { HomePage } from '~/pages/HomePage';
 import { LimitDetailsPage } from '~/pages/LimitDetailsPage';
@@ -20,15 +23,15 @@ export const AppRouter: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
             <BrowserRouter basename={props.baseURL}>
                 <Routes>
                     <Route
-                        path={ROUTES.HOME}
+                        path={ROUTES.ROOT}
                         element={
                             <MainLayout {...props}>
                                 <HomePage />
                             </MainLayout>
                         }
                     >
-                        <Route path={ROUTES.HOME} element={<CardsSearchUI />} />
-                        <Route path={ROUTES.OPERATIONS} element={<OperationsSearchUI />} />s
+                        <Route path={ROUTES.ROOT} element={<CardsSearchUI />} />
+                        <Route path={ROUTES.OPERATIONS} element={<OperationsSearchUI />} />
                     </Route>
                     <Route
                         path={ROUTES.CARD_DETAILS}
@@ -37,15 +40,26 @@ export const AppRouter: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
                                 <CardDetailsPage />
                             </MainLayout>
                         }
-                    ></Route>
+                    >
+                        <Route path={ROUTES.CARD_DETAILS} element={<CardDetailsMainInfoUI />} />
+                        <Route path={ROUTES.CARD_DETAILS_OPEARATIONS} element={<CardDetailsOperationsUI />} />
+                    </Route>
                     <Route
-                        path={ROUTES.LIMIT_DETAILS}
+                        path={ROUTES.CARD_DETAILS_LIMITS_DETAILS}
                         element={
                             <MainLayout {...props}>
                                 <LimitDetailsPage />
                             </MainLayout>
                         }
                     ></Route>
+                    <Route
+                        path={ROUTES.CARD_DETAILS_OPEARATIONS_DETAILS}
+                        element={
+                            <MainLayout {...props}>
+                                <CardDetailsOperationDetailsPage />
+                            </MainLayout>
+                        }
+                    />
                     <Route
                         path={ROUTES.OPERATION_DETAILS}
                         element={

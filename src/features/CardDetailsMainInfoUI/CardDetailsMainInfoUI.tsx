@@ -1,18 +1,16 @@
 import React from 'react';
-import type { CardDetailDto } from 'src/shared/model';
+import { useParams } from 'react-router-dom';
 
+import { useGetCardDetails } from '~/shared/api/useGetCardDetails';
 import { WrSpinner } from '~/shared/ui/AdmiralWrappers';
 import { CardDetailsHolderInfoCard } from '~/widgets/CardDetailsHolderInfo';
 import { CardDetailsMainInfoCard } from '~/widgets/CardDetailsMainInfoCard';
 
 import * as Styles from './CardDetailsMainInfoUI.styles';
 
-interface CardDetailsMainInfoUIProps {
-    data?: CardDetailDto;
-    isFetching: boolean;
-}
-
-export const CardDetailsMainInfoUI: React.FC<CardDetailsMainInfoUIProps> = ({ data, isFetching }) => {
+export const CardDetailsMainInfoUI: React.FC = () => {
+    const { cardId } = useParams();
+    const { data, isFetching } = useGetCardDetails({ cardId });
     if (isFetching) {
         return (
             <Styles.Loader>

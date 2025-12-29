@@ -1,0 +1,1 @@
+export { CardDetailsOperationDetailsPage } from './CardDetailsOperationDetailsPage';

@@ -1,5 +1,6 @@
 import type { FC, ReactNode } from 'react';
 import React from 'react';
+import { useParams } from 'react-router-dom';
 import type { IOperation } from 'src/shared/mapper/Operation';
 import { useCardDetailsOperationsStore } from 'src/shared/store/useCardDetailsOperationsStore';
 import { routeUtils } from 'src/shared/utils/routesUtils';
@@ -11,13 +12,13 @@ import { ErrorScreen } from '~/shared/ui/ErrorScreen';
 import { LoadingScreen } from '~/shared/ui/LoadingScreen/LoadingScreen';
 import { ReversalModal } from '~/widgets/ReversalModal';
 
-const columnList: WrColumnType[] = [
+const columnList: (cardId: string) => WrColumnType[] = (cardId: string) => [
     {
         name: 'dpan',
         title: 'Карта',
         width: 104,
         renderCell(dpan: string, row: IOperation): React.ReactNode {
-            return <WrLink href={routeUtils.createOperationDetailsUrl(row.id)}>{dpan}</WrLink>;
+            return <WrLink to={routeUtils.createCardDetailsOperationDetailsRoute(cardId, row.id)}>{dpan}</WrLink>;
         },
     },
     {
@@ -76,6 +77,7 @@ export const CardDetailsOperationsTable: FC = () => {
         state.setPageSize,
         state.setSearchEnabled,
     ]);
+    const { cardId } = useParams() as { cardId: string };
 
     if (!data) {
         return null;
@@ -100,7 +102,7 @@ export const CardDetailsOperationsTable: FC = () => {
 
     return (
         <>
-            <WrTable columnList={columnList} rowList={data?.items} />
+            <WrTable columnList={columnList(cardId)} rowList={data?.items} />
             <WrPaginationOne
                 onChange={handlePaginationChange}
                 page={pagination.pageNumber}

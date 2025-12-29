@@ -1,11 +1,11 @@
 import type { HTMLAttributes } from 'react';
 import React from 'react';
+import type { LinkProps } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 
-interface WrLinkProps extends HTMLAttributes<HTMLAnchorElement> {
+interface WrLinkProps extends LinkProps, HTMLAttributes<HTMLAnchorElement> {
     children: React.ReactNode;
-    href: string;
 }
 
 const Content = styled.div`
@@ -15,9 +15,9 @@ const Content = styled.div`
     gap: 10px;
 `;
 
-export const WrLink = ({ children, href, ...props }: WrLinkProps): JSX.Element => {
+export const WrLink = ({ children, ...props }: WrLinkProps): JSX.Element => {
     return (
-        <Link style={{ textDecoration: 'none' }} to={href} {...props}>
+        <Link style={{ textDecoration: 'none' }} {...props}>
             <Content>{children}</Content>
         </Link>
     );

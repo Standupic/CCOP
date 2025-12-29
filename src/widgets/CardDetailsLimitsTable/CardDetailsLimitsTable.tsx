@@ -21,7 +21,7 @@ const columnList: LimitsTableColumnType[] = [
         name: 'limitId',
         title: 'ID лимита',
         width: 160,
-        renderCell: (id) => <WrLink href={routeUtils.createLimitDetailsUrl(id)}>{id}</WrLink>,
+        renderCell: (id) => <WrLink to={routeUtils.createLimitDetailsRoute(id)}>{id}</WrLink>,
     },
     {
         name: 'limitUtilization',
