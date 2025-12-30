@@ -18,6 +18,7 @@ export const useGetCardDetails = ({ cardId }: UseGetCardDetailsProps): UseQueryR
         enabled: !!cardId,
         retry: false,
         refetchOnWindowFocus: false,
+        refetchOnMount: false,
     });
 
     return query;

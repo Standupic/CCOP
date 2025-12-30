@@ -11,7 +11,7 @@ export const LimitDetailsPage: React.FC = () => {
     return (
         <Styles.Container>
             <Styles.LinkBack>
-                <LinkBack href={routeUtils.createRootUrl()} text='Список лимитов' />
+                <LinkBack href={routeUtils.createRootRoute()} text='Список лимитов' />
             </Styles.LinkBack>
             <Styles.LimitPills>
                 <LimitDetailsPills />

@@ -17,7 +17,7 @@ const columnList: WrColumnType[] = [
         title: 'Карта',
         width: 104,
         renderCell(dpan: string, row: IOperation): React.ReactNode {
-            return <WrLink href={routeUtils.createOperationDetailsUrl(row.id)}>{dpan}</WrLink>;
+            return <WrLink to={routeUtils.createOperationDetailsRoute(row.id)}>{dpan}</WrLink>;
         },
     },
     {

@@ -25,7 +25,7 @@ const columnList: WrColumnType[] = [
         title: 'DPAN',
         width: 180,
         renderCell(dpan: string, row: WrTableRowType & CardItemDto) {
-            return <WrLink href={routeUtils.createCardDetailsUrl(row.cardId)}>{dpan}</WrLink>;
+            return <WrLink to={routeUtils.createCardDetailsRoute(row.cardId)}>{dpan}</WrLink>;
         },
     },
     {
