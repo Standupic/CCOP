@@ -7,7 +7,7 @@ export interface OperationsFilterUI extends Omit<OperationFilterDto, 'from' | 't
     period?: string;
 }
 
-interface OperationsSearchFilterStore {
+export interface OperationsSearchFilterStore {
     filter: OperationsFilterUI;
     searchEnabled: boolean;
     pagination: PaginationDto;
