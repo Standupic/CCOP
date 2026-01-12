@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import React from 'react';
 
 import { CardDetailsOperationsSearchForm } from '~/widgets/CardDetailsOperationsSearchForm';
-import { CardDetailsOperationsTable } from '~/widgets/CardDetailsOperationsTable';
+import { OperationsTable } from '~/widgets/OperationsTable';
 
 import * as Styles from './CardDetailsOperationsUI.styles';
 
@@ -13,7 +13,7 @@ export const CardDetailsOperationsUI: FC = () => {
                 <CardDetailsOperationsSearchForm />
             </Styles.Form>
             <Styles.Table>
-                <CardDetailsOperationsTable />
+                <OperationsTable />
             </Styles.Table>
         </Styles.Container>
     );

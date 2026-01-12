@@ -3,7 +3,7 @@ import { create } from 'zustand';
 import { defaultPagination } from '../constants/pagination';
 import type { PaginationDto, SortingDto } from '../model';
 
-interface CardDetailsOperationsStore {
+export interface CardDetailsOperationsStore {
     period: string;
     setPeriod: (val: string) => void;
 

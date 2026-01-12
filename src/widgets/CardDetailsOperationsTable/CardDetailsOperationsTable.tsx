@@ -69,6 +69,14 @@ const columnList: (cardId: string) => WrColumnType[] = (cardId: string) => [
     // },
 ];
 
+/**
+ * Компонент для отображения таблицы операций по карте в деталях карты.
+ * @deprecated Использовал единый компонент OperationsTable.
+ * В случае если будет необходимость в сильном разделении логики,
+ * то можно вернуться к использованию этого компонента,
+ * в ином случае удалить в одной из будущих версий.
+ * @returns Возвращает JSX элемент с таблицей операций.
+ */
 export const CardDetailsOperationsTable: FC = () => {
     const { data, isError, isLoading } = useGetOperationsCardDetails();
     const [pagination, setPage, setPageSize, setSearchEnabled] = useCardDetailsOperationsStore((state) => [

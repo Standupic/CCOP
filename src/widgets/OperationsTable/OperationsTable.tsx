@@ -1,22 +1,25 @@
 import type { FC, ReactNode } from 'react';
 import React from 'react';
+import { useParams } from 'react-router-dom';
+import { useOperationsTableQuery, useOperationsTableStore } from 'src/shared/hooks/useOperationsTable';
 import type { IOperation } from 'src/shared/mapper/Operation';
-import { useOperationsSearchStore } from 'src/shared/store/useOperationsSearchStore';
 import { routeUtils } from 'src/shared/utils/routesUtils';
 
-import { useGetOperations } from '~/shared/api/useGetOperations';
 import type { WrColumnType } from '~/shared/ui/AdmiralWrappers';
 import { WrLink, WrPaginationOne, WrPill, WrTable } from '~/shared/ui/AdmiralWrappers';
 import { ErrorScreen } from '~/shared/ui/ErrorScreen';
 import { LoadingScreen } from '~/shared/ui/LoadingScreen/LoadingScreen';
 import { ReversalModal } from '~/widgets/ReversalModal';
 
-const columnList: WrColumnType[] = [
+const columnList: (cardId?: string) => WrColumnType[] = (cardId?: string) => [
     {
         name: 'dpan',
         title: 'Карта',
         width: 104,
         renderCell(dpan: string, row: IOperation): React.ReactNode {
+            if (cardId) {
+                return <WrLink to={routeUtils.createCardDetailsOperationDetailsRoute(cardId, row.id)}>{dpan}</WrLink>;
+            }
             return <WrLink to={routeUtils.createOperationDetailsRoute(row.id)}>{dpan}</WrLink>;
         },
     },
@@ -69,14 +72,18 @@ const columnList: WrColumnType[] = [
 ];
 
 export const OperationsTable: FC = () => {
-    const { data, isError, isLoading } = useGetOperations();
+    const { data, isError, isLoading } = useOperationsTableQuery()();
 
-    const [pagination, setPage, setPageSize, setSearchEnabled] = useOperationsSearchStore((state) => [
+    // const store = useOperationsTableStore()
+
+    const [pagination, setPage, setPageSize, setSearchEnabled] = useOperationsTableStore()((state) => [
         state.pagination,
         state.setPage,
         state.setPageSize,
         state.setSearchEnabled,
     ]);
+
+    const { cardId } = useParams();
 
     if (!data) {
         return null;
@@ -91,9 +98,9 @@ export const OperationsTable: FC = () => {
     }
 
     const handlePaginationChange = (event: { page: number; pageSize: number }) => {
-        if (pagination.pageNumber != event.page) {
+        if (pagination.pageNumber !== event.page) {
             setPage(event.page);
-        } else if (pagination.pageSize != event.pageSize) {
+        } else if (pagination.pageSize !== event.pageSize) {
             setPageSize(event.pageSize);
         }
         setSearchEnabled(true);
@@ -101,7 +108,7 @@ export const OperationsTable: FC = () => {
 
     return (
         <>
-            <WrTable columnList={columnList} rowList={data?.items} />
+            <WrTable columnList={columnList(cardId)} rowList={data?.items} />
             <WrPaginationOne
                 onChange={handlePaginationChange}
                 page={pagination.pageNumber}
