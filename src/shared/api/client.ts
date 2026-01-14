@@ -16,7 +16,7 @@ import type {
     OperationSearchResultDto,
     TaskDto,
 } from '../model';
-import { API_URLS } from './config';
+import { getApiUrl } from './config';
 import { API_URL, getStand } from './urls';
 
 export interface OperationSearchResult extends Omit<OperationSearchResultDto, 'items'> {
@@ -47,6 +47,22 @@ const apiAxiosClient = axios.create({
     withCredentials: getStand() != 'dev',
 });
 
+apiAxiosClient.interceptors.response.use(
+    (response) => response,
+    (error) => {
+        console.error(`Error log`, {
+            timestamp: new Date().toISOString(),
+            level: 'error',
+            message: error.message,
+            url: error.config.url,
+            method: error.config.method,
+            status: error.response ? error.response.status : null,
+            data: error.response ? error.response.data : null,
+        });
+        return Promise.reject(error);
+    }
+);
+
 const searchCards = async (cardNum: string): Promise<CardSearchResultDto> => {
     const numericRegex = /^\d+$/;
 
@@ -59,7 +75,7 @@ const searchCards = async (cardNum: string): Promise<CardSearchResultDto> => {
 
     try {
         const resp = await apiAxiosClient.post<CardSearchQueryDto, AxiosResponse<CardSearchResultDto>>(
-            API_URLS.CARDS_SEARCH,
+            getApiUrl('CARDS_SEARCH'),
             req
         );
 
@@ -71,7 +87,7 @@ const searchCards = async (cardNum: string): Promise<CardSearchResultDto> => {
 
 const fetchCardDetailsById = async (cardId?: string): Promise<CardDetailDto> => {
     try {
-        const response: AxiosResponse<CardDetailDto> = await apiAxiosClient.get(`/cards/${cardId}`);
+        const response: AxiosResponse<CardDetailDto> = await apiAxiosClient.get(getApiUrl('GET_CARD_BY_ID', cardId));
         return response.data;
     } catch (error) {
         throw new Error(`Ошибка во время запроса детальной информации по карте: ${error}`);
@@ -80,7 +96,10 @@ const fetchCardDetailsById = async (cardId?: string): Promise<CardDetailDto> => 
 
 const fetchOperationsByFilter = async (body: OperationSearchQueryDto): Promise<OperationSearchResult> => {
     try {
-        const response: AxiosResponse<OperationSearchResultDto> = await apiAxiosClient.post(`/operations/search`, body);
+        const response: AxiosResponse<OperationSearchResultDto> = await apiAxiosClient.post(
+            getApiUrl('OPERATIONS_SEARCH'),
+            body
+        );
 
         const items = response.data.items.map((item) => new Operation(item));
         return { ...response.data, items };
@@ -91,7 +110,9 @@ const fetchOperationsByFilter = async (body: OperationSearchQueryDto): Promise<O
 
 const fetchOperationById = async (operationId: string): Promise<OperationDetailDto> => {
     try {
-        const response: AxiosResponse<OperationDetailDto> = await apiAxiosClient.get(`/operations/${operationId}`);
+        const response: AxiosResponse<OperationDetailDto> = await apiAxiosClient.get(
+            getApiUrl('GET_OPERATION_BY_ID', operationId)
+        );
 
         return response.data;
     } catch (error) {
@@ -105,7 +126,7 @@ const reversalOperation = async ({
 }: OperationReversalDto): Promise<OperationReversalResultDto> => {
     try {
         const response: AxiosResponse<OperationReversalResultDto> = await apiAxiosClient.post(
-            `/operations/${operationId}/reversal`,
+            getApiUrl('REVERSAL', operationId),
             body
         );
 
@@ -118,7 +139,7 @@ const reversalOperation = async ({
 const fetchLimits = async (filter: LimitFilterDto): Promise<LimitSearchResultDto> => {
     try {
         const response = await apiAxiosClient.post<LimitSearchQueryDto, AxiosResponse<LimitSearchResultDto>>(
-            API_URLS.LIMITS_SEARCH,
+            getApiUrl('LIMITS_SEARCH'),
             {
                 filter: filter,
                 pagination: {
@@ -136,7 +157,7 @@ const fetchLimits = async (filter: LimitFilterDto): Promise<LimitSearchResultDto
 
 const fetchRoles = async (): Promise<FormsConfigurationDto> => {
     try {
-        const response: AxiosResponse<FormsConfigurationDto> = await apiAxiosClient.get(API_URLS.ROLES);
+        const response: AxiosResponse<FormsConfigurationDto> = await apiAxiosClient.get(getApiUrl('ROLES'));
         return response.data;
     } catch (error) {
         throw new Error(`Ошибка во время получения ролей: ${error}`);
@@ -145,7 +166,7 @@ const fetchRoles = async (): Promise<FormsConfigurationDto> => {
 
 const getTask = async (): Promise<TaskDto> => {
     try {
-        const response: AxiosResponse<TaskDto> = await apiAxiosClient.post(API_URLS.TASKS, {
+        const response: AxiosResponse<TaskDto> = await apiAxiosClient.post(getApiUrl('TASKS'), {
             status: TaskStatus.PROCESS,
         });
         return response.data;
@@ -156,7 +177,7 @@ const getTask = async (): Promise<TaskDto> => {
 
 const completeTask = async (id: string): Promise<TaskDto> => {
     try {
-        const response: AxiosResponse<TaskDto> = await apiAxiosClient.post(API_URLS.TASKS, {
+        const response: AxiosResponse<TaskDto> = await apiAxiosClient.post(getApiUrl('TASKS'), {
             id,
             status: TaskStatus.COMPLETED,
         });

@@ -12,7 +12,9 @@ server.use(jsonServer.bodyParser);
 
 // Custom routes
 server.get('/forms/init', (req, res) => {
-    res.json(router.db.get('forms').get('configuration').value());
+    // this route should return error
+    // res.status(500).json(router.db.get('error').value());
+    res.json(router.db.get('forms').value());
 });
 
 server.post('/cards/search', (req, res) => {

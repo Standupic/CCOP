@@ -26,7 +26,9 @@ export const OperationsForm = (): JSX.Element => {
         state.setFilterField,
     ]);
 
-    const { handleSubmit, control, reset, watch, getValues, setValue } = useForm<OperationsFilterUI>();
+    const { handleSubmit, control, reset, watch, getValues, setValue } = useForm<OperationsFilterUI>({
+        reValidateMode: 'onChange',
+    });
 
     const { data, isFetching } = useGetOperations();
 
@@ -158,10 +160,8 @@ export const OperationsForm = (): JSX.Element => {
                                     watchWrapper('arn').length === 0 &&
                                     watchWrapper('authorizationCode').length === 0
                                 }
-                                status={fieldState.isTouched && fieldState.error ? 'error' : undefined}
-                                extraText={
-                                    fieldState.isTouched && fieldState.error ? fieldState.error.message : undefined
-                                }
+                                status={fieldState.error ? 'error' : undefined}
+                                extraText={fieldState.error ? fieldState.error.message : undefined}
                             />
                         )}
                     />

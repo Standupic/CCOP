@@ -1,9 +1,7 @@
 {
     "forms": {
-        "configuration": {
-            "user": {
-                "roles": ["ADMIN", "USER"]
-            }
+        "user": {
+            "roles": ["ADMIN", "USER"]
         }
     },
     "cardsSearch": [
@@ -554,5 +552,21 @@
     "tasks": {
         "id": "123",
         "status": "COMPLETED"
-    }
+    },
+    "error": [
+        {
+            "code": "ERR_001",
+            "message": "Недостаточно прав доступа",
+            "payload": "{\"userId\": 123}"
+        },
+        {
+            "code": "ERR_002",
+            "message": "Ресурс не найден"
+        },
+        {
+            "code": "ERR_003",
+            "message": "Внутренняя ошибка сервера",
+            "payload": "{\"errorType\": \"DatabaseError\"}"
+        }
+    ]
 }
