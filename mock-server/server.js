@@ -92,6 +92,8 @@ server.post('/tasks', (req, res) => {
     const newTask = router.db.get('tasks').value();
     // newTask.id = Math.random().toString(36).substr(2, 9); // Generate a random ID
     // router.db.get('tasks').push(newTask).write();
+
+    // res.status(500).json(router.db.get('error').value());
     res.status(200).json(newTask);
 });
 

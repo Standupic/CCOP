@@ -11,7 +11,15 @@ import simpleImportSort from 'eslint-plugin-simple-import-sort';
 
 export default tseslint.config(
     {
-        ignores: ['dist/**/*.ts', 'dist/**', '**/*.mjs', 'eslint.config.mjs', '**/*.js', './*.ts'],
+        ignores: [
+            'dist/**/*.ts',
+            'dist/**',
+            '**/*.mjs',
+            'eslint.config.mjs',
+            '**/*.js',
+            './*.ts',
+            './src/shared/ccop-m131-lan-hms-bff',
+        ],
     },
     {
         settings: {

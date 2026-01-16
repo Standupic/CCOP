@@ -5,6 +5,7 @@
  * Спецификация API для взаимодействия с СУБО Администрирования карточных операций ЮЛ
  * OpenAPI spec version: 1.2.0
  */
+import type { IncomingMessageStatusEnum } from './incomingMessageStatusEnum';
 import type { MoneyDto } from './moneyDto';
 import type { TransactionLifePhaseEnum } from './transactionLifePhaseEnum';
 
@@ -47,5 +48,10 @@ export interface OperationItemDto {
      * @maxLength 255
      */
     paymentSystem?: string;
+    operationStatus?: IncomingMessageStatusEnum;
+    /** Тип транзакции */
+    transactionKind?: string;
+    /** Транзакция является реверсом (реверсирует другую транзакцию) */
+    isReversalTransaction?: boolean;
     transactionAmount?: MoneyDto;
 }
