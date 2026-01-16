@@ -20,7 +20,7 @@ import { MainLayout } from '~/shared/ui/Layouts/MainLayout';
 export const AppRouter: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
     return (
         <>
-            <BrowserRouter basename={props.baseURL}>
+            <BrowserRouter basename={props.baseURL} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
                 <Routes>
                     <Route
                         path={ROUTES.ROOT}

@@ -27,6 +27,7 @@ export const OperationsForm = (): JSX.Element => {
     ]);
 
     const { handleSubmit, control, reset, watch, getValues, setValue } = useForm<OperationsFilterUI>({
+        mode: 'onBlur',
         reValidateMode: 'onChange',
     });
 
@@ -90,9 +91,13 @@ export const OperationsForm = (): JSX.Element => {
                                 dimension='s'
                                 required={watchWrapper('accountNumber').length === 0}
                                 {...field}
-                                status={fieldState.isTouched && fieldState.error ? 'error' : undefined}
+                                status={
+                                    fieldState.isTouched && fieldState.error && !field.disabled ? 'error' : undefined
+                                }
                                 extraText={
-                                    fieldState.isTouched && fieldState.error ? fieldState.error.message : undefined
+                                    fieldState.isTouched && fieldState.error && !field.disabled
+                                        ? fieldState.error.message
+                                        : undefined
                                 }
                                 maxLength={16}
                             />
@@ -110,6 +115,10 @@ export const OperationsForm = (): JSX.Element => {
                                 value: watchWrapper('pan').length === 0,
                                 message: 'Поле является обязательным',
                             },
+                            pattern: {
+                                value: /^\d+$/,
+                                message: 'Поле должно содержать только цифры',
+                            },
                         }}
                         render={({ field, fieldState }) => (
                             <WrInputField
@@ -118,9 +127,13 @@ export const OperationsForm = (): JSX.Element => {
                                 dimension='s'
                                 required={watchWrapper('pan').length === 0}
                                 {...field}
-                                status={fieldState.isTouched && fieldState.error ? 'error' : undefined}
+                                status={
+                                    fieldState.isTouched && fieldState.error && !field.disabled ? 'error' : undefined
+                                }
                                 extraText={
-                                    fieldState.isTouched && fieldState.error ? fieldState.error.message : undefined
+                                    fieldState.isTouched && fieldState.error && !field.disabled
+                                        ? fieldState.error.message
+                                        : undefined
                                 }
                                 maxLength={20}
                             />
@@ -146,6 +159,14 @@ export const OperationsForm = (): JSX.Element => {
                                     }
                                     return true;
                                 },
+                                // dateRange: (val) => {
+                                //     if (!val) {
+                                //         return false;
+                                //     }
+                                //     const [startStr, endStr] = val.split(' - ');
+                                //     console.log(startStr, endStr);
+                                //     return true;
+                                // },
                             },
                         }}
                         render={({ field, fieldState }) => (
@@ -186,6 +207,7 @@ export const OperationsForm = (): JSX.Element => {
                                 extraText={
                                     fieldState.isTouched && fieldState.error ? fieldState.error.message : undefined
                                 }
+                                maxLength={12}
                             />
                         )}
                     />
@@ -208,6 +230,7 @@ export const OperationsForm = (): JSX.Element => {
                                 extraText={
                                     fieldState.isTouched && fieldState.error ? fieldState.error.message : undefined
                                 }
+                                maxLength={23}
                             />
                         )}
                     />
@@ -230,6 +253,7 @@ export const OperationsForm = (): JSX.Element => {
                                 extraText={
                                     fieldState.isTouched && fieldState.error ? fieldState.error.message : undefined
                                 }
+                                maxLength={6}
                             />
                         )}
                     />
