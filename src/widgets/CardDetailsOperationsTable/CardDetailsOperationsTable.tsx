@@ -1,12 +1,12 @@
 import type { FC, ReactNode } from 'react';
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import type { IOperation } from 'src/shared/mapper/Operation';
+import type { OperationItemDto } from 'src/shared/model';
 import { useCardDetailsOperationsStore } from 'src/shared/store/useCardDetailsOperationsStore';
 import { routeUtils } from 'src/shared/utils/routesUtils';
 
 import { useGetOperationsCardDetails } from '~/shared/api/useGetOperationsCardDetails';
-import type { WrColumnType } from '~/shared/ui/AdmiralWrappers';
+import type { WrColumnType, WrTableRowType } from '~/shared/ui/AdmiralWrappers';
 import { WrLink, WrPaginationOne, WrPill, WrTable } from '~/shared/ui/AdmiralWrappers';
 import { ErrorScreen } from '~/shared/ui/ErrorScreen';
 import { LoadingScreen } from '~/shared/ui/LoadingScreen/LoadingScreen';
@@ -17,8 +17,10 @@ const columnList: (cardId: string) => WrColumnType[] = (cardId: string) => [
         name: 'dpan',
         title: 'Карта',
         width: 104,
-        renderCell(dpan: string, row: IOperation): React.ReactNode {
-            return <WrLink to={routeUtils.createCardDetailsOperationDetailsRoute(cardId, row.id)}>{dpan}</WrLink>;
+        renderCell(dpan: string, row: WrTableRowType & OperationItemDto): React.ReactNode {
+            return (
+                <WrLink to={routeUtils.createCardDetailsOperationDetailsRoute(cardId, row.operationId)}>{dpan}</WrLink>
+            );
         },
     },
     {
@@ -110,7 +112,7 @@ export const CardDetailsOperationsTable: FC = () => {
 
     return (
         <>
-            <WrTable columnList={columnList(cardId)} rowList={data?.items} />
+            <WrTable columnList={columnList(cardId)} data={data?.items} idKey='operationId' />
             <WrPaginationOne
                 onChange={handlePaginationChange}
                 page={pagination.pageNumber}

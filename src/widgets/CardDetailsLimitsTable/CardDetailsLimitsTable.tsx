@@ -151,7 +151,7 @@ export const CardDetailsLimitsTable: React.FC = () => {
                 </WrButton>
             </Styles.Buttons>
             <Styles.Table>
-                {data?.items ? <WrTable columnList={columnList} rowList={data?.items as TableLimitItems[]} /> : ''}
+                {data?.items ? <WrTable columnList={columnList} data={data?.items as TableLimitItems[]} /> : ''}
             </Styles.Table>
         </Styles.Box>
     );

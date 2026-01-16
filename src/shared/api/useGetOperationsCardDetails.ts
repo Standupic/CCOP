@@ -3,10 +3,9 @@ import { useQuery } from '@tanstack/react-query';
 import { parse } from 'date-fns';
 import { useParams } from 'react-router-dom';
 
-import type { OperationFilterDto } from '../model';
+import type { OperationFilterDto, OperationSearchResultDto } from '../model';
 import { useCardDetailsOperationsStore } from '../store/useCardDetailsOperationsStore';
 import { dateWithoutOffset } from '../utils/dateUtils';
-import type { OperationSearchResult } from './client';
 import { apiClient } from './client';
 
 const prepareOperationsFilter = (period: string): OperationFilterDto => {
@@ -19,7 +18,7 @@ const prepareOperationsFilter = (period: string): OperationFilterDto => {
     return resultFilter;
 };
 
-export const useGetOperationsCardDetails = (): UseQueryResult<OperationSearchResult> => {
+export const useGetOperationsCardDetails = (): UseQueryResult<OperationSearchResultDto> => {
     const store = useCardDetailsOperationsStore((state) => state);
     const { cardId } = useParams();
 

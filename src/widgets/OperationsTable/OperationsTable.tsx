@@ -2,25 +2,29 @@ import type { FC, ReactNode } from 'react';
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import { useOperationsTableQuery, useOperationsTableStore } from 'src/shared/hooks/useOperationsTable';
-import type { IOperation } from 'src/shared/mapper/Operation';
+import type { OperationItemDto } from 'src/shared/model';
 import { routeUtils } from 'src/shared/utils/routesUtils';
 
-import type { WrColumnType } from '~/shared/ui/AdmiralWrappers';
+import type { WrColumnType, WrTableRowType } from '~/shared/ui/AdmiralWrappers';
 import { WrLink, WrPaginationOne, WrPill, WrTable } from '~/shared/ui/AdmiralWrappers';
 import { ErrorScreen } from '~/shared/ui/ErrorScreen';
 import { LoadingScreen } from '~/shared/ui/LoadingScreen/LoadingScreen';
 import { ReversalModal } from '~/widgets/ReversalModal';
 
-const columnList: (cardId?: string) => WrColumnType[] = (cardId?: string) => [
+const columnList = (cardId?: string): WrColumnType[] => [
     {
         name: 'dpan',
         title: 'Карта',
         width: 104,
-        renderCell(dpan: string, row: IOperation): React.ReactNode {
+        renderCell(dpan: string, row: WrTableRowType & OperationItemDto): React.ReactNode {
             if (cardId) {
-                return <WrLink to={routeUtils.createCardDetailsOperationDetailsRoute(cardId, row.id)}>{dpan}</WrLink>;
+                return (
+                    <WrLink to={routeUtils.createCardDetailsOperationDetailsRoute(cardId, row.operationId)}>
+                        {dpan}
+                    </WrLink>
+                );
             }
-            return <WrLink to={routeUtils.createOperationDetailsRoute(row.id)}>{dpan}</WrLink>;
+            return <WrLink to={routeUtils.createOperationDetailsRoute(row.operationId)}>{dpan}</WrLink>;
         },
     },
     {
@@ -108,7 +112,7 @@ export const OperationsTable: FC = () => {
 
     return (
         <>
-            <WrTable columnList={columnList(cardId)} rowList={data?.items} />
+            <WrTable columnList={columnList(cardId)} data={data?.items} idKey='operationId' />
             <WrPaginationOne
                 onChange={handlePaginationChange}
                 page={pagination.pageNumber}
