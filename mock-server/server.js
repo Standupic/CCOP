@@ -2,6 +2,7 @@ const jsonServer = require('json-server');
 const server = jsonServer.create();
 const router = jsonServer.router('./mock-server/db.json');
 const middlewares = jsonServer.defaults();
+const crypto = require('crypto');
 
 // Set default middlewares (logger, static, cors and no-cache)
 server.use(middlewares);
@@ -64,7 +65,8 @@ server.post('/limits', (req, res) => {
 });
 
 server.post('/operations/search', (req, res) => {
-    const operations = router.db.get('operations').value();
+    const operation = router.db.get('operations').value();
+    const operations = Array.from({ length: 25 }, () => ({ ...operation, operationId: crypto.randomUUID() }));
     const pagination = req.body.pagination;
     const pageNumber = pagination.pageNumber || 1;
     const pageSize = pagination.pageSize || 10;

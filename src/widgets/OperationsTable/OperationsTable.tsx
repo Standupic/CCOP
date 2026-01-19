@@ -11,6 +11,8 @@ import { ErrorScreen } from '~/shared/ui/ErrorScreen';
 import { LoadingScreen } from '~/shared/ui/LoadingScreen/LoadingScreen';
 import { ReversalModal } from '~/widgets/ReversalModal';
 
+import { ReversalButton } from '../ReversalButton';
+
 const columnList = (cardId?: string): WrColumnType[] => [
     {
         name: 'dpan',
@@ -65,14 +67,21 @@ const columnList = (cardId?: string): WrColumnType[] => [
         },
         width: 174,
     },
-    // {
-    //     name: 'action',
-    //     title: 'Действия',
-    //     renderCell(_, row: IOperation): ReactNode {
-    //         return <ReversalButton transactionLifePhase={row.transactionLifePhase} id={row.id} />;
-    //     },
-    //     width: 123,
-    // },
+    {
+        name: 'action',
+        title: 'Действия',
+        renderCell(_, row: WrTableRowType & OperationItemDto): ReactNode {
+            return (
+                <ReversalButton
+                    id={row.operationId}
+                    operationStatus={row.operationStatus}
+                    transactionKind={row.transactionKind}
+                    isReversalTransaction={row.isReversalTransaction}
+                />
+            );
+        },
+        width: 123,
+    },
 ];
 
 export const OperationsTable: FC = () => {
