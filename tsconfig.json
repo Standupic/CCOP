@@ -21,6 +21,7 @@
         "paths": {
             "~/shared/api/*": ["./src/shared/api/*"],
             "~/shared/lib/*": ["./src/shared/lib/*"],
+            "~/shared/utils/*": ["./src/shared/utils/*"],
             "~/shared/ui/*": ["./src/shared/ui/*"],
             "~/entities/*": ["./src/entities/*"],
             "~/features/*": ["./src/features/*"],

@@ -10,6 +10,7 @@ export { WrModalButtonPanel } from './WrModalButtonPanel';
 export { WrModalContent } from './WrModalContent';
 export { WrModalTitle } from './WrModalTitle';
 export { WrNotificationItem } from './WrNotificationItem';
+export { WrNumberInputField } from './WrNumberInputField';
 export { WrPaginationOne } from './WrPaginationOne';
 export { WrPill } from './WrPill';
 export { WrSelect } from './WrSelect';

@@ -208,5 +208,8 @@
             "message": "Внутренняя ошибка сервера",
             "payload": "{\"errorType\": \"DatabaseError\"}"
         }
-    ]
+    ],
+    "reversal": {
+        "operationId": "22ad7fa9-9a60-4f45-8df3-aa8b885f7880"
+    }
 }

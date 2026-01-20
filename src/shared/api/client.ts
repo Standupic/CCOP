@@ -12,21 +12,14 @@ import type {
     OperationDetailDto,
     OperationSearchQueryDto,
     OperationSearchResultDto,
+    ReversalExecuteDto,
+    ReversalExecutResultDto,
     TaskDto,
 } from '../model';
 import { getApiUrl } from './config';
 import { API_URL, getStand } from './urls';
 
-export interface OperationReversalDto {
-    operationId: string;
-    declineReason: string;
-    amount: string;
-}
-
-export interface OperationReversalResultDto {
-    declineReason: string;
-    amount: string;
-}
+export type ReversalRequestData = ReversalExecuteDto & { operationId: string };
 
 export enum TaskStatus {
     PROCESS = 'PROCESS',
@@ -113,12 +106,9 @@ const fetchOperationById = async (operationId: string): Promise<OperationDetailD
     }
 };
 
-const reversalOperation = async ({
-    operationId,
-    ...body
-}: OperationReversalDto): Promise<OperationReversalResultDto> => {
+const reversalOperation = async ({ operationId, ...body }: ReversalRequestData): Promise<ReversalExecutResultDto> => {
     try {
-        const response: AxiosResponse<OperationReversalResultDto> = await apiAxiosClient.post(
+        const response: AxiosResponse<ReversalExecutResultDto> = await apiAxiosClient.post(
             getApiUrl('REVERSAL', operationId),
             body
         );

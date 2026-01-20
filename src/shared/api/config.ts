@@ -15,7 +15,7 @@ export enum API_URLS {
     TASKS = '/tasks',
     OPERATIONS_SEARCH = `/operations/search`,
     GET_OPERATION_BY_ID = `/operations/:operationId`,
-    REVERSAL = `/operations/:operationId/reversal`,
+    REVERSAL = `/operations/:operationId/reversal/execute`,
 }
 
 type ApiUrlsNames = keyof typeof API_URLS;

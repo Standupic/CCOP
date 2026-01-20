@@ -90,6 +90,11 @@ server.get('/operations/:operationId', (req, res) => {
     res.json(operation);
 });
 
+server.post('/operations/:operationId/reversal/execute', (req, res) => {
+    const response = router.db.get('reversal').value();
+    res.json(response);
+});
+
 server.post('/tasks', (req, res) => {
     const newTask = router.db.get('tasks').value();
     // newTask.id = Math.random().toString(36).substr(2, 9); // Generate a random ID
