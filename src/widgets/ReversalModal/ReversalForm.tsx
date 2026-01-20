@@ -1,6 +1,7 @@
 import type { FC } from 'react';
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Controller, type SubmitHandler, useForm } from 'react-hook-form';
+import { useConfirm } from 'src/shared/hooks/useConfirm';
 import type { OperationDetailDto } from 'src/shared/model';
 
 import type { ReversalRequestData } from '~/shared/api/client';
@@ -23,15 +24,43 @@ interface ReversalFormState {
     declineReason: string;
 }
 
+enum CONFIRM_MESSAGES {
+    KIND = 'Возможен уход клиента в тех. овер. Подтвердите формирование отмены',
+    IS_REVERSAL = 'Подтвердите формирование отмены на Reversal',
+    BOTH = 'Подтвердите формирование отмены на Reversal. Тип транзакции Return/Deposit/PaymentCredit',
+}
+
+const KIND_LIST = ['Return', 'Deposit', 'PaymentCredit'];
+
 export const ReversalForm: FC<ReversalFormProps> = ({ operation, isFetching, closeModal }) => {
     const { mutate, isPending } = useOperationReversal();
+    const message = useMemo(() => {
+        const isRevers = operation.isReversalTransaction;
+        const isKind = operation.transactionKind in KIND_LIST;
+        if (isRevers && isKind) {
+            return CONFIRM_MESSAGES.BOTH;
+        }
+        if (isRevers) {
+            return CONFIRM_MESSAGES.IS_REVERSAL;
+        }
+        if (isKind) {
+            return CONFIRM_MESSAGES.KIND;
+        }
+        return '';
+    }, [operation.isReversalTransaction, operation.transactionKind]);
+
+    const [ConfirmDialog, confirm] = useConfirm(message);
 
     const { handleSubmit, control } = useForm<ReversalFormState>({
         defaultValues: { declineReason: '', amount: operation.transactionAmount?.value },
         mode: 'onChange',
     });
 
-    const onSubmit: SubmitHandler<ReversalFormState> = (data) => {
+    const onSubmit: SubmitHandler<ReversalFormState> = async (data) => {
+        if (message) {
+            const ok = await confirm();
+            if (!ok) return;
+        }
         const body: ReversalRequestData = {
             operationId: operation.operationId,
             reversalReasonDescription: data.declineReason,
@@ -124,6 +153,7 @@ export const ReversalForm: FC<ReversalFormProps> = ({ operation, isFetching, clo
                     </WrButton>
                 </WrModalButtonPanel>
             </form>
+            <ConfirmDialog />
         </>
     );
 };
