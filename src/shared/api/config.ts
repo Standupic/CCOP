@@ -7,20 +7,54 @@ export const ENV = {
 
 export enum API_URLS {
     CARDS_SEARCH = '/cards/search',
-    CARD_DETAILS = '/cards/:cardId',
+    GET_CARD_BY_ID = '/cards/:cardId',
     LIMITS_SEARCH = '/limits/search',
-    LIMIT_DETAILS = '/limits/{limitId}',
+    GET_LIMIT_BY_ID = '/limits/:limitId',
     ADD_LIMIT = '/limits',
     ROLES = '/forms/init',
     TASKS = '/tasks',
+    OPERATIONS_SEARCH = `/operations/search`,
+    GET_OPERATION_BY_ID = `/operations/:operationId`,
+    REVERSAL = `/operations/:operationId/reversal/execute`,
 }
 
-export enum QUERY_KEYS {
-    CARDS_SEARCH = 'cardsSearch',
-    CARD_DETAILS = 'cardDetails',
-    LIMITS_SEARCH = 'limitsSearch',
-    LIMIT_DETAILS = '/limits/{limitId}',
-    ADD_LIMIT = '/limits',
-    ROLES = '/forms/init',
-    TASKS = '/tasks',
+type ApiUrlsNames = keyof typeof API_URLS;
+
+export function getApiUrl(
+    apiUrlName: 'GET_CARD_BY_ID' | 'GET_LIMIT_BY_ID' | 'GET_OPERATION_BY_ID' | 'REVERSAL',
+    id?: string
+): string;
+export function getApiUrl(
+    apiUrlName: Exclude<ApiUrlsNames, 'GET_CARD_BY_ID' | 'GET_LIMIT_BY_ID' | 'GET_OPERATION_BY_ID' | 'REVERSAL'>
+): string;
+
+export function getApiUrl(apiUrlName: ApiUrlsNames, id?: string): string {
+    switch (apiUrlName) {
+        case 'CARDS_SEARCH':
+            return API_URLS.CARDS_SEARCH;
+        case 'GET_CARD_BY_ID':
+            if (!id) throw new Error('ID is required for GET_CARD_BY_ID');
+            return API_URLS.GET_CARD_BY_ID.replace(':cardId', id);
+        case 'LIMITS_SEARCH':
+            return API_URLS.LIMITS_SEARCH;
+        case 'GET_LIMIT_BY_ID':
+            if (!id) throw new Error('ID is required for GET_LIMIT_BY_ID');
+            return API_URLS.GET_LIMIT_BY_ID.replace(':limitId', id);
+        case 'ADD_LIMIT':
+            return API_URLS.ADD_LIMIT;
+        case 'ROLES':
+            return API_URLS.ROLES;
+        case 'TASKS':
+            return API_URLS.TASKS;
+        case 'OPERATIONS_SEARCH':
+            return API_URLS.OPERATIONS_SEARCH;
+        case 'GET_OPERATION_BY_ID':
+            if (!id) throw new Error('ID is required for GET_OPERATION_BY_ID');
+            return API_URLS.GET_OPERATION_BY_ID.replace(':operationId', id);
+        case 'REVERSAL':
+            if (!id) throw new Error('ID is required for REVERSAL');
+            return API_URLS.REVERSAL.replace(':operationId', id);
+    }
+
+    throw new Error(`Передан некорректный аргумент для формирования API URL ${apiUrlName}`);
 }

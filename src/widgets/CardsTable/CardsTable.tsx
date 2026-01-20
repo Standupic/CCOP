@@ -1,7 +1,6 @@
 import React from 'react';
-import type { CardItemDto, CardSearchResultDto } from 'src/shared/model';
+import type { CardItemDto } from 'src/shared/model';
 import { routeUtils } from 'src/shared/utils/routesUtils';
-import type { AddTypeToFields } from 'src/shared/utils/typeUtils';
 
 import { useCardsSearch } from '~/shared/api/useCardsSearch';
 import {
@@ -10,14 +9,11 @@ import {
     WrNotificationItem,
     WrPill,
     WrSpinner,
+    WrTable,
     type WrTableRowType,
 } from '~/shared/ui/AdmiralWrappers';
 
 import * as Styles from './CardsTable.styles';
-
-type TableCardItems = AddTypeToFields<CardItemDto, React.ReactNode>;
-
-type RowData = WrTableRowType & TableCardItems;
 
 const columnList: WrColumnType[] = [
     {
@@ -63,22 +59,6 @@ const columnList: WrColumnType[] = [
     },
 ];
 
-const rowList = (data?: CardSearchResultDto) => {
-    const res: RowData[] = [];
-    if (!data) {
-        return [];
-    }
-
-    data.items.map((item, index) => {
-        res.push({
-            ...item,
-            id: index,
-        });
-    });
-
-    return res;
-};
-
 export const CardsTable = (): JSX.Element => {
     const { data, isFetching } = useCardsSearch();
     if (isFetching) {
@@ -105,7 +85,7 @@ export const CardsTable = (): JSX.Element => {
             ) : (
                 ''
             )}
-            <Styles.StyledTable columnList={columnList} rowList={rowList(data)} />
+            <WrTable columnList={columnList} data={data.items} idKey='cardId' />
         </>
     );
 };

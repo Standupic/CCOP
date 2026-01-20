@@ -28,3 +28,16 @@ export const routeUtils = {
         return `${ROUTES.OPERATION_DETAILS.replace(':operationId', operId)}${window.location.search}`;
     },
 };
+
+/**
+ * Удаляет параметр запроса из текущего URL без перезагрузки страницы.
+ * @param paramName - Имя параметра запроса, который нужно удалить.
+ */
+export function removeQueryParam(paramName: string): void {
+    const url = new URL(window.location.href);
+    const params = url.searchParams;
+
+    params.delete(paramName);
+    url.search = params.toString();
+    window.history.replaceState(null, '', url.toString());
+}

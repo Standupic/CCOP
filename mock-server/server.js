@@ -2,6 +2,7 @@ const jsonServer = require('json-server');
 const server = jsonServer.create();
 const router = jsonServer.router('./mock-server/db.json');
 const middlewares = jsonServer.defaults();
+const crypto = require('crypto');
 
 // Set default middlewares (logger, static, cors and no-cache)
 server.use(middlewares);
@@ -12,7 +13,9 @@ server.use(jsonServer.bodyParser);
 
 // Custom routes
 server.get('/forms/init', (req, res) => {
-    res.json(router.db.get('forms').get('configuration').value());
+    // this route should return error
+    // res.status(500).json(router.db.get('error').value());
+    res.json(router.db.get('forms').value());
 });
 
 server.post('/cards/search', (req, res) => {
@@ -62,7 +65,8 @@ server.post('/limits', (req, res) => {
 });
 
 server.post('/operations/search', (req, res) => {
-    const operations = router.db.get('operations').value();
+    const operation = router.db.get('operations').value();
+    const operations = Array.from({ length: 25 }, () => ({ ...operation, operationId: crypto.randomUUID() }));
     const pagination = req.body.pagination;
     const pageNumber = pagination.pageNumber || 1;
     const pageSize = pagination.pageSize || 10;
@@ -86,10 +90,18 @@ server.get('/operations/:operationId', (req, res) => {
     res.json(operation);
 });
 
+server.post('/operations/:operationId/reversal/execute', (req, res) => {
+    const response = router.db.get('reversal').value();
+    res.json(response);
+    // res.status(500).json(router.db.get('error').value());
+});
+
 server.post('/tasks', (req, res) => {
     const newTask = router.db.get('tasks').value();
     // newTask.id = Math.random().toString(36).substr(2, 9); // Generate a random ID
     // router.db.get('tasks').push(newTask).write();
+
+    // res.status(500).json(router.db.get('error').value());
     res.status(200).json(newTask);
 });
 

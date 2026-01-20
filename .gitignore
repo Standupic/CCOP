@@ -256,3 +256,6 @@ modules.xml
 storybook-static
 **/*.*~
 **/*.tmp
+
+# Orval generated client
+\ccop-m131-lan-hms-bff

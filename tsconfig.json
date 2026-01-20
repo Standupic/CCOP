@@ -7,6 +7,7 @@
         "esModuleInterop": true,
         "allowSyntheticDefaultImports": true,
         "strict": true,
+        "strictNullChecks": true,
         "forceConsistentCasingInFileNames": true,
         "noFallthroughCasesInSwitch": true,
         "module": "esnext",
@@ -20,6 +21,7 @@
         "paths": {
             "~/shared/api/*": ["./src/shared/api/*"],
             "~/shared/lib/*": ["./src/shared/lib/*"],
+            "~/shared/utils/*": ["./src/shared/utils/*"],
             "~/shared/ui/*": ["./src/shared/ui/*"],
             "~/entities/*": ["./src/entities/*"],
             "~/features/*": ["./src/features/*"],
@@ -32,5 +34,5 @@
         "types": ["vitest/globals"]
     },
     "include": ["src", "eslint.config.mjs"],
-    "exclude": ["./node_modules", "/.*/"]
+    "exclude": ["./node_modules", "/.*/", "./src/shared/ccop-m131-lan-hms-bff"]
 }
