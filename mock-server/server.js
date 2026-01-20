@@ -93,6 +93,7 @@ server.get('/operations/:operationId', (req, res) => {
 server.post('/operations/:operationId/reversal/execute', (req, res) => {
     const response = router.db.get('reversal').value();
     res.json(response);
+    // res.status(500).json(router.db.get('error').value());
 });
 
 server.post('/tasks', (req, res) => {

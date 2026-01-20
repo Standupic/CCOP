@@ -1,11 +1,12 @@
 /**
  * Парсит строку локализованного числа в стандартное число JavaScript.
  * @param {string} localizedString Строка числа в определенном формате локали.
+ * @param {string} locale Локаль по-умолчанию 'ru'.
  * @returns {number} Разобранное число, или NaN, если парсинг не удался.
  */
-export function parseLocalizedNumber(localizedString?: string): number {
+export function parseLocalizedNumber(localizedString?: string, locale = 'ru'): number {
     if (!localizedString) return NaN;
-    const formatter = new Intl.NumberFormat('ru');
+    const formatter = new Intl.NumberFormat(locale);
     const parts = formatter.formatToParts(12345.67);
 
     // Определяем специфические для локали десятичный и групповые разделители.

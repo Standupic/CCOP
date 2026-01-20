@@ -33,7 +33,7 @@ export const ReversalModal: FC = () => {
             <WrModalTitle id='modal-title'>Внимание</WrModalTitle>
 
             {isConfirm ? (
-                <ReversalForm operation={data} isFetching={isFetching} />
+                <ReversalForm operation={data} isFetching={isFetching} closeModal={onClose} />
             ) : (
                 <ReversalGreetings onClose={onClose} onNextStep={() => setIsConfirm(true)} />
             )}

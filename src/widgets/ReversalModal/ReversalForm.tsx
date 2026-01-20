@@ -15,6 +15,7 @@ import { parseLocalizedNumber } from '~/shared/utils/stringUtils';
 interface ReversalFormProps {
     operation: OperationDetailDto;
     isFetching: boolean;
+    closeModal: () => void;
 }
 
 interface ReversalFormState {
@@ -22,20 +23,26 @@ interface ReversalFormState {
     declineReason: string;
 }
 
-export const ReversalForm: FC<ReversalFormProps> = ({ operation }) => {
+export const ReversalForm: FC<ReversalFormProps> = ({ operation, isFetching, closeModal }) => {
     const { mutate, isPending } = useOperationReversal();
 
     const { handleSubmit, control } = useForm<ReversalFormState>({
-        defaultValues: { declineReason: '', amount: '' },
+        defaultValues: { declineReason: '', amount: operation.transactionAmount?.value },
         mode: 'onChange',
     });
 
     const onSubmit: SubmitHandler<ReversalFormState> = (data) => {
         const body: ReversalRequestData = {
             operationId: operation.operationId,
-            ...data,
+            reversalReasonDescription: data.declineReason,
+            transactionAmount: operation.transactionAmount,
+            transactionAmountReversal: {
+                value: data.amount,
+                currency: operation.transactionAmount?.currency,
+            },
         };
         mutate(body);
+        closeModal();
     };
 
     if (!operation.transactionAmount?.value) {
@@ -87,6 +94,8 @@ export const ReversalForm: FC<ReversalFormProps> = ({ operation }) => {
                                 minValue={1}
                                 status={fieldState.error ? 'error' : undefined}
                                 extraText={fieldState.error ? fieldState.error.message : undefined}
+                                thousand=''
+                                decimal='.'
                             />
                         )}
                     />
@@ -110,7 +119,7 @@ export const ReversalForm: FC<ReversalFormProps> = ({ operation }) => {
                 </WrModalContent>
 
                 <WrModalButtonPanel>
-                    <WrButton type='submit' loading={isPending}>
+                    <WrButton type='submit' loading={isPending || isFetching}>
                         Произвести отмену
                     </WrButton>
                 </WrModalButtonPanel>
