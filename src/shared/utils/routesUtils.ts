@@ -7,13 +7,13 @@ export const routeUtils = {
     createOperationsRoute: (): string => {
         return ROUTES.OPERATIONS;
     },
-    createCardDetailsRoute: function (cardId: string): string {
-        return `${ROUTES.CARD_DETAILS.replace(':cardId', cardId)}${window.location.search}`;
+    createCardDetailsRoute: function (cardId: string, withParams = true): string {
+        const params = withParams ? window.location.search : '';
+        return `${ROUTES.CARD_DETAILS.replace(':cardId', cardId)}${params}`;
     },
-    createCardDetailsOperationsRoute: function (cardId?: string): string {
-        return cardId
-            ? `${ROUTES.CARD_DETAILS_OPEARATIONS.replace(':cardId', cardId)}${window.location.search}`
-            : ROUTES.ROOT;
+    createCardDetailsOperationsRoute: function (cardId?: string, withParams = true): string {
+        const params = withParams ? window.location.search : '';
+        return cardId ? `${ROUTES.CARD_DETAILS_OPEARATIONS.replace(':cardId', cardId)}${params}` : ROUTES.ROOT;
     },
     createCardDetailsOperationDetailsRoute: function (cardId: string, operationId: string): string {
         return `${ROUTES.CARD_DETAILS_OPEARATIONS_DETAILS.replace(':cardId', cardId).replace(':operationId', operationId)}${window.location.search}`;
