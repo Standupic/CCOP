@@ -9,6 +9,7 @@ import type { WrColumnType, WrTableRowType } from '~/shared/ui/AdmiralWrappers';
 import { WrLink, WrPaginationOne, WrPill, WrTable } from '~/shared/ui/AdmiralWrappers';
 import { ErrorScreen } from '~/shared/ui/ErrorScreen';
 import { LoadingScreen } from '~/shared/ui/LoadingScreen/LoadingScreen';
+import { formatDate } from '~/shared/utils/dateUtils';
 import { ReversalModal } from '~/widgets/ReversalModal';
 
 import { ReversalButton } from '../ReversalButton';
@@ -43,16 +44,25 @@ const columnList = (cardId?: string): WrColumnType[] => [
         name: 'transactionLocalDateTime',
         title: 'Дата и время операции',
         width: 190,
+        renderCell(date: string): ReactNode {
+            return formatDate(date);
+        },
     },
     {
         name: 'transactionAmountValue',
         title: 'Сумма транзакции',
         width: 157,
+        renderCell(_, row: WrTableRowType & OperationItemDto): ReactNode {
+            return row.transactionAmount?.value;
+        },
     },
     {
         name: 'transactionAmountCurrency',
         title: 'Валюта транзакции',
         width: 161,
+        renderCell(_, row: WrTableRowType & OperationItemDto): ReactNode {
+            return row.transactionAmount?.currency;
+        },
     },
     {
         name: 'authorizationCode',

@@ -19,7 +19,6 @@ export const WrHorizontalTabs = ({
     onSelectTab,
     ...props
 }: WrHorizontalTabsProps): JSX.Element => {
-    console.log('TABS: ', tabs);
     const [selectedTab, setSelectedTab] = useState<string | undefined>(defaultSelectedTabId);
     const handleSelectTab = (tabId: string) => {
         onSelectTab?.(tabId);
@@ -28,7 +27,6 @@ export const WrHorizontalTabs = ({
 
     const tabsMap = useMemo(() => {
         return tabs.map((tab) => {
-            console.log('MEMO: ', tab);
             return tab.tabId;
         });
     }, [tabs]);

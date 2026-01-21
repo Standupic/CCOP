@@ -37,7 +37,7 @@ const apiAxiosClient = axios.create({
 apiAxiosClient.interceptors.response.use(
     (response) => response,
     (error) => {
-        console.error(`Error log`, {
+        console.error(`ERROR LOG`, {
             timestamp: new Date().toISOString(),
             level: 'error',
             message: error.message,
