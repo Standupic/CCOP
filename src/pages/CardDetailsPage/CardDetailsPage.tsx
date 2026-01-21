@@ -21,7 +21,7 @@ export const CardDetailsPage: React.FC = () => {
     }
 
     const tabs: WrHorizontalTabProps[] = [
-        { text: 'Основная информация', tabId: routeUtils.createCardDetailsRoute(cardId) },
+        { text: 'Основная информация', tabId: routeUtils.createCardDetailsRoute(cardId, false) },
         { text: 'Лимиты', tabId: routeUtils.createCardDetailsLimitsRoute(cardId), disabled: true },
         { text: 'Операции', tabId: routeUtils.createCardDetailsOperationsRoute(cardId) },
     ];
@@ -35,11 +35,7 @@ export const CardDetailsPage: React.FC = () => {
                 <CardNumberPills />
             </Style.CardNumberWithBadges>
             <Style.Tabs>
-                <WrHorizontalTabs
-                    tabs={tabs}
-                    onSelectTab={navigate}
-                    defaultSelectedTabId={location.pathname ?? routeUtils.createCardDetailsRoute(cardId)}
-                />
+                <WrHorizontalTabs tabs={tabs} onSelectTab={navigate} defaultSelectedTabId={location.pathname} />
             </Style.Tabs>
             <Outlet />
         </Style.Box>
