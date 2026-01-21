@@ -3,6 +3,7 @@ import type { CardDetailDto } from 'src/shared/model';
 
 import { WrT } from '~/shared/ui/AdmiralWrappers';
 import { DetailsField } from '~/shared/ui/DetailsField';
+import { formatDate } from '~/shared/utils/dateUtils';
 
 import * as Styles from './CardDetailsMainInfoCard.styles';
 
@@ -19,8 +20,8 @@ export const CardDetailsMainInfoCard = ({ data }: CardDetailsMainInfoCardProps):
             </Styles.Row>
             <Styles.Row>
                 <DetailsField label='Срок действия' value={data.expiryDate} />
-                <DetailsField label='Дата открытия' value={data.openingDate} />
-                <DetailsField label='Дата закрытия' value={data.closingDate} />
+                <DetailsField label='Дата открытия' value={formatDate(data.openingDate, 'STD_NO_TIME')} />
+                <DetailsField label='Дата закрытия' value={formatDate(data.closingDate, 'STD_NO_TIME')} />
             </Styles.Row>
             <Styles.Row>
                 <DetailsField

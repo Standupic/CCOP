@@ -4,6 +4,7 @@ import { currencyCodeMapping } from 'src/shared/utils/mappingUtils';
 
 import { useGetOperationById } from '~/shared/api/useGetOperationById';
 import { WrPill } from '~/shared/ui/AdmiralWrappers';
+import { formatDate } from '~/shared/utils/dateUtils';
 
 import * as Styles from './OperationDetailSumWithBadges.styles';
 
@@ -13,7 +14,7 @@ export const OperationDetailSumWithBadges = (): JSX.Element => {
     return (
         <Styles.Container>
             <Styles.Sum>{`${data?.transactionAmount?.value} ${currencyCodeMapping(data?.transactionAmount?.currency)}`}</Styles.Sum>
-            <Styles.DateAndTime>{data?.transactionLocalDateTime}</Styles.DateAndTime>
+            <Styles.DateAndTime>{formatDate(data?.transactionLocalDateTime)}</Styles.DateAndTime>
             <Styles.Badges>
                 {data?.isReversalTransaction ? (
                     <WrPill

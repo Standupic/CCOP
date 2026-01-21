@@ -28,20 +28,18 @@ export const ReversalButton: FC<ReversalButtonProps> = ({
     const [searchParams, setSearchParams] = useSearchParams();
 
     const isDisabledStatus =
-        !operationStatus ||
         operationStatus === 'REJECTED' ||
         operationStatus === 'PROCESSING' ||
         operationStatus === 'RECEIVED' ||
         operationStatus === 'SYSTEM_ERROR';
 
     const isDisabledKind =
-        !transactionKind ||
         transactionKind === DISABLED_KINDS.CHECK_TOKEN ||
         transactionKind === DISABLED_KINDS.GET_CONTRACT_INFO ||
         transactionKind === DISABLED_KINDS.GET_TOKEN_INFO ||
         transactionKind === DISABLED_KINDS.PIN_CHANGE;
 
-    const isDisabledReversal = isReversalTransaction === undefined || isReversalTransaction === true;
+    const isDisabledReversal = isReversalTransaction === true;
 
     const isDisabled = isDisabledStatus || isDisabledKind || isDisabledReversal;
 

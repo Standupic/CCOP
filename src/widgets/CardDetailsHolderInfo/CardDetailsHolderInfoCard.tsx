@@ -3,6 +3,7 @@ import type { CardDetailDto } from 'src/shared/model';
 
 import { WrT } from '~/shared/ui/AdmiralWrappers';
 import { DetailsField } from '~/shared/ui/DetailsField';
+import { formatDate } from '~/shared/utils/dateUtils';
 
 import * as Styles from './CardDetailsHolderInfoCard.styles';
 
@@ -52,7 +53,7 @@ export const CardDetailsHolderInfoCard = ({ data }: CardDetailsHolderInfoCardPro
                 />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField label='Дата рождения' value={data.holder?.birthDateTime} />
+                <DetailsField label='Дата рождения' value={formatDate(data.holder?.birthDateTime, 'STD_NO_TIME')} />
                 <DetailsField label='Документ' value='Паспорт РФ' />
             </Styles.Row>
             <Styles.Row>
