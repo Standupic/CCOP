@@ -1,3 +1,4 @@
+import { CategoryKeysOutline, DocumentsAccountDetailOutline, SystemUndoOutline } from '@admiral-ds/icons';
 import React from 'react';
 import { useParams } from 'react-router-dom';
 
@@ -13,26 +14,39 @@ export const OperationDetailsMainInfo = (): JSX.Element => {
     return (
         <Styles.Container>
             <Styles.Row>
-                <DetailsField label='Результат обработки' value={data?.result?.resultMessage} />
+                <DetailsField
+                    icon={data?.result?.resultMessage === 'Approved' ? 'check' : undefined}
+                    label='Результат обработки'
+                    value={data?.result?.resultMessage}
+                />
                 <DetailsField label='Карта' value={data?.dpan} />
                 <DetailsField label='ARN' value={data?.arn} />
             </Styles.Row>
             <Styles.Row>
                 <DetailsField label='Назначение платежа' value={data?.purpose?.description} />
             </Styles.Row>
-            <WrT font='Header/H6'>Авторизация</WrT>
+            <Styles.Header>
+                <CategoryKeysOutline width={36} />
+                <WrT font='Header/H6'>Авторизация</WrT>
+            </Styles.Header>
             <Styles.Row>
                 <DetailsField label='Код авторизации' value={data?.result?.authorizationCode} />
                 <DetailsField label='RRN' value={data?.rrn} />
                 <DetailsField label='Внутренний идентификатор операции' value={data?.operationId} />
             </Styles.Row>
-            <WrT font='Header/H6'>Клиринг/сеттлмент</WrT>
+            <Styles.Header>
+                <DocumentsAccountDetailOutline width={36} />
+                <WrT font='Header/H6'>Клиринг/сеттлмент</WrT>
+            </Styles.Header>
             <Styles.Row>
                 <DetailsField label='Номер файла клиринга' value={undefined} />
                 <DetailsField label='Сумма в валюте сеттлемента' value={data?.transactionAmount?.value} />
                 <DetailsField label='Валюта сеттлемента' value={data?.transactionAmount?.currency} />
             </Styles.Row>
-            <WrT font='Header/H6'>Reversal</WrT>
+            <Styles.Header>
+                <SystemUndoOutline width={36} />
+                <WrT font='Header/H6'>Reversal</WrT>
+            </Styles.Header>
             <Styles.Row>
                 <DetailsField label='Причина реверса' value={data?.reversalReason} />
                 <DetailsField label='Основание ручной отмены' value={data?.reversalReasonDescription} />

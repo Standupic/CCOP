@@ -87,6 +87,7 @@ const columnList = (cardId?: string): WrColumnType[] => [
                     operationStatus={row.operationStatus}
                     transactionKind={row.transactionKind}
                     isReversalTransaction={row.isReversalTransaction}
+                    appearance='ghost'
                 />
             );
         },
