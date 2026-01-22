@@ -11,3 +11,13 @@ export const Row = styled.div`
     flex-direction: row;
     gap: 24px;
 `;
+
+export const Header = styled.div`
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    align-items: center;
+    *[fill^='#'] {
+        fill: ${(p) => p.theme.color['Primary/Primary 60 Main']};
+    }
+`;

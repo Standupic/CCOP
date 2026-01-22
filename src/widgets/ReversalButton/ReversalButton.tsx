@@ -1,9 +1,11 @@
 import { SystemUndoOutline } from '@admiral-ds/icons';
-import { TextButton } from '@admiral-ds/react-ui';
+import type { ButtonAppearance } from '@admiral-ds/react-ui';
 import type { FC } from 'react';
 import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import type { IncomingMessageStatusEnum } from 'src/shared/model';
+
+import { WrButton } from '~/shared/ui/AdmiralWrappers';
 
 enum DISABLED_KINDS {
     GET_CONTRACT_INFO = 'GetContractInfo',
@@ -17,6 +19,7 @@ interface ReversalButtonProps {
     operationStatus?: IncomingMessageStatusEnum;
     isReversalTransaction?: boolean;
     transactionKind?: string;
+    appearance?: ButtonAppearance;
 }
 
 export const ReversalButton: FC<ReversalButtonProps> = ({
@@ -24,6 +27,7 @@ export const ReversalButton: FC<ReversalButtonProps> = ({
     operationStatus,
     isReversalTransaction,
     transactionKind,
+    appearance,
 }) => {
     const [searchParams, setSearchParams] = useSearchParams();
 
@@ -44,16 +48,17 @@ export const ReversalButton: FC<ReversalButtonProps> = ({
     const isDisabled = isDisabledStatus || isDisabledKind || isDisabledReversal;
 
     return (
-        <TextButton
+        <WrButton
             disabled={isDisabled}
-            text='Reversal'
             iconStart={<SystemUndoOutline />}
+            appearance={appearance}
+            dimension='s'
             onClick={() => {
                 searchParams.set('modal', id);
                 setSearchParams(searchParams);
             }}
         >
             Reversal
-        </TextButton>
+        </WrButton>
     );
 };
