@@ -7,6 +7,7 @@ import type { OperationsFilterUI } from '../store/useOperationsSearchStore';
 import { useOperationsSearchStore } from '../store/useOperationsSearchStore';
 import { dateWithoutOffset } from '../utils/dateUtils';
 import { apiClient } from './client';
+import { QUERY_KEYS } from './config';
 
 const prepareOperationsFilter = (filter: OperationsFilterUI): OperationFilterDto => {
     const resultFilter: OperationFilterDto = {};
@@ -40,7 +41,7 @@ export const useGetOperations = (): UseQueryResult<OperationSearchResultDto> => 
     const operationsStore = useOperationsSearchStore((state) => state);
 
     return useQuery({
-        queryKey: ['operations'],
+        queryKey: [QUERY_KEYS.OPERATIONS],
         queryFn: async () => {
             return await apiClient.fetchOperationsByFilter({
                 filter: prepareOperationsFilter(operationsStore.filter),

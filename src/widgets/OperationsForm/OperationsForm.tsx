@@ -1,9 +1,11 @@
+import { useQueryClient } from '@tanstack/react-query';
 import React, { useEffect } from 'react';
 import type { SubmitHandler } from 'react-hook-form';
 import { Controller, useForm } from 'react-hook-form';
 import type { OperationsFilterUI } from 'src/shared/store/useOperationsSearchStore';
 import { useOperationsSearchStore } from 'src/shared/store/useOperationsSearchStore';
 
+import { QUERY_KEYS } from '~/shared/api/config';
 import { useGetOperations } from '~/shared/api/useGetOperations';
 import { WrButton, WrDateField, WrInputField } from '~/shared/ui/AdmiralWrappers';
 
@@ -26,6 +28,8 @@ export const OperationsForm = (): JSX.Element => {
         state.setFilterField,
     ]);
 
+    const queryClient = useQueryClient();
+
     const { handleSubmit, control, reset, watch, getValues, setValue } = useForm<OperationsFilterUI>({
         mode: 'onBlur',
         reValidateMode: 'onChange',
@@ -36,6 +40,7 @@ export const OperationsForm = (): JSX.Element => {
     const onReset = () => {
         operationsFilterStoreReset();
         reset({ accountNumber: '', arn: '', authorizationCode: '', period: '', pan: '', rrn: '' });
+        queryClient.removeQueries([QUERY_KEYS.OPERATIONS]);
     };
 
     const watchWrapper = (fieldName: keyof OperationsFilterUI) => {

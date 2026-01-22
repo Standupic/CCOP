@@ -7,6 +7,7 @@ import type { OperationFilterDto, OperationSearchResultDto } from '../model';
 import { useCardDetailsOperationsStore } from '../store/useCardDetailsOperationsStore';
 import { dateWithoutOffset } from '../utils/dateUtils';
 import { apiClient } from './client';
+import { QUERY_KEYS } from './config';
 
 const prepareOperationsFilter = (period: string): OperationFilterDto => {
     const resultFilter: OperationFilterDto = {};
@@ -23,7 +24,7 @@ export const useGetOperationsCardDetails = (): UseQueryResult<OperationSearchRes
     const { cardId } = useParams();
 
     return useQuery({
-        queryKey: ['operationsCardDetails'],
+        queryKey: [QUERY_KEYS.OPERATIONS_CARD_DETAILS],
         queryFn: async () => {
             return await apiClient.fetchOperationsByFilter({
                 filter: { ...prepareOperationsFilter(store.period), cardId },
