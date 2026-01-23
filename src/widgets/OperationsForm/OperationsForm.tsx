@@ -33,7 +33,7 @@ export const OperationsForm = (): JSX.Element => {
 
     const { handleSubmit, control, reset, watch, getValues, setValue } = useForm<OperationsFilterUI>({
         mode: 'onBlur',
-        reValidateMode: 'onChange',
+        // reValidateMode: 'onChange',
     });
 
     const { data, isFetching } = useGetOperations();
@@ -170,6 +170,12 @@ export const OperationsForm = (): JSX.Element => {
                                 style={{ width: 320 }}
                                 dimension='s'
                                 {...field}
+                                onChange={(e) => {
+                                    if (e.target.value === '__.__.____ - __.__.____') {
+                                        e.target.value = '';
+                                    }
+                                    field.onChange(e);
+                                }}
                                 required={
                                     watchWrapper('rrn').length === 0 &&
                                     watchWrapper('arn').length === 0 &&
@@ -177,6 +183,8 @@ export const OperationsForm = (): JSX.Element => {
                                 }
                                 status={fieldState.error ? 'error' : undefined}
                                 extraText={fieldState.error ? fieldState.error.message : undefined}
+                                onEmptied={() => ''}
+                                displayClearIcon
                             />
                         )}
                     />
@@ -190,6 +198,10 @@ export const OperationsForm = (): JSX.Element => {
                         rules={{
                             minLength: { value: 12, message: 'RRN - 12 символов' },
                             maxLength: { value: 12, message: 'RRN - 12 символов' },
+                            pattern: {
+                                value: /^\d+$/,
+                                message: 'Поле должно содержать только цифры',
+                            },
                         }}
                         render={({ field, fieldState }) => (
                             <WrInputField

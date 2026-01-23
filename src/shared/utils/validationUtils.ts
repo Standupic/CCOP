@@ -49,7 +49,7 @@ export const dateRangeFieldValidators = {
      */
     rangeValidator: (val?: string): boolean | string => {
         if (!val) {
-            return false;
+            return true;
         }
 
         const [startStr, endStr] = val.split(' - ');
