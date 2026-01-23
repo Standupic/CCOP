@@ -17,18 +17,11 @@ enum DISABLED_KINDS {
 interface ReversalButtonProps {
     id: string;
     operationStatus?: IncomingMessageStatusEnum;
-    isReversalTransaction?: boolean;
     transactionKind?: string;
     appearance?: ButtonAppearance;
 }
 
-export const ReversalButton: FC<ReversalButtonProps> = ({
-    id,
-    operationStatus,
-    isReversalTransaction,
-    transactionKind,
-    appearance,
-}) => {
+export const ReversalButton: FC<ReversalButtonProps> = ({ id, operationStatus, transactionKind, appearance }) => {
     const [searchParams, setSearchParams] = useSearchParams();
 
     const isDisabledStatus =
@@ -43,9 +36,7 @@ export const ReversalButton: FC<ReversalButtonProps> = ({
         transactionKind === DISABLED_KINDS.GET_TOKEN_INFO ||
         transactionKind === DISABLED_KINDS.PIN_CHANGE;
 
-    const isDisabledReversal = isReversalTransaction === true;
-
-    const isDisabled = isDisabledStatus || isDisabledKind || isDisabledReversal;
+    const isDisabled = isDisabledStatus || isDisabledKind;
 
     return (
         <WrButton
