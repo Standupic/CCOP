@@ -8,6 +8,7 @@ import { useOperationsSearchStore } from 'src/shared/store/useOperationsSearchSt
 import { QUERY_KEYS } from '~/shared/api/config';
 import { useGetOperations } from '~/shared/api/useGetOperations';
 import { WrButton, WrDateField, WrInputField } from '~/shared/ui/AdmiralWrappers';
+import { dateRangeFieldValidators } from '~/shared/utils/validationUtils';
 
 import * as Styles from './OperationsForm.styles';
 
@@ -158,20 +159,8 @@ export const OperationsForm = (): JSX.Element => {
                                 message: 'Поле является обязательным',
                             },
                             validate: {
-                                dateComplete: (val) => {
-                                    if (val && /_/g.test(val)) {
-                                        return 'Некорректная дата';
-                                    }
-                                    return true;
-                                },
-                                // dateRange: (val) => {
-                                //     if (!val) {
-                                //         return false;
-                                //     }
-                                //     const [startStr, endStr] = val.split(' - ');
-                                //     console.log(startStr, endStr);
-                                //     return true;
-                                // },
+                                dateComplete: dateRangeFieldValidators.underscoreValidator,
+                                dateRange: dateRangeFieldValidators.rangeValidator,
                             },
                         }}
                         render={({ field, fieldState }) => (
