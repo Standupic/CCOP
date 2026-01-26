@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import type { CardDetailDto } from '../model';
 import { apiClient } from './client';
+import { QUERY_KEYS } from './config';
 
 interface UseGetCardDetailsProps {
     cardId: string | undefined;
@@ -10,7 +11,7 @@ interface UseGetCardDetailsProps {
 
 export const useGetCardDetails = ({ cardId }: UseGetCardDetailsProps): UseQueryResult<CardDetailDto, unknown> => {
     const query = useQuery({
-        queryKey: ['cardDetails'],
+        queryKey: [QUERY_KEYS.CARD_DETAILS],
         queryFn: async () => {
             const response = await apiClient.fetchCardDetailsById(cardId);
             return response;

@@ -58,3 +58,14 @@ export function getApiUrl(apiUrlName: ApiUrlsNames, id?: string): string {
 
     throw new Error(`Передан некорректный аргумент для формирования API URL ${apiUrlName}`);
 }
+
+export enum QUERY_KEYS {
+    CARDS_SEARCH = 'cardsSearch',
+    CARD_DETAILS = 'cardDetails',
+    LIMITS = 'limits',
+    OPERATION_DETAILS = 'operationDetails',
+    OPERATIONS = 'operations',
+    OPERATIONS_CARD_DETAILS = 'operationsCardDetails',
+    TASK = 'task',
+    ROLES = 'roles',
+}

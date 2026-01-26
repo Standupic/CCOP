@@ -39,3 +39,30 @@ export const formatDate = (
 
     return dateFormat(date, DATE_FORMATS[format]);
 };
+
+/**
+ * Проверяет, является ли переданная строка допустимой датой в формате ДД.ММ.ГГГГ, ДД/ММ/ГГГГ или ДД-ММ-ГГГГ.
+ * @param dateString - Строка, представляющая дату.
+ * @returns Кортеж, где первое значение булево, указывает на валидность даты, а второе - объект Date или undefined.
+ */
+export function isValidDateString(dateString: string): [boolean, Date | undefined] {
+    // eslint-disable-next-line sonarjs/concise-regex
+    const regex = /^(0?[1-9]|[12][0-9]|3[01])[./-](0?[1-9]|1[0-2])[./-]\d{4}$/;
+
+    if (!regex.test(dateString)) {
+        return [false, undefined];
+    }
+
+    const parts = dateString.split(/[./-]/);
+    const day = parseInt(parts[0], 10);
+    const month = parseInt(parts[1], 10);
+    const year = parseInt(parts[2], 10);
+
+    const date = new Date(year, month - 1, day);
+
+    const isValid = date.getFullYear() === year && date.getMonth() + 1 === month && date.getDate() === day;
+
+    const isDateObjectValid = !isNaN(date.getTime());
+
+    return [isValid && isDateObjectValid, date];
+}

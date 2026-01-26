@@ -313,9 +313,9 @@ paths:
     post:
       tags:
         - ccop-m131-lan-hms-bff
+      summary: Отмена операции
       parameters:
         - $ref: '#/components/parameters/operationId'
-      summary: Отмена операции
       requestBody:
         required: true
         content:
@@ -1209,7 +1209,7 @@ components:
           $ref: '#/components/schemas/PaginationDto'
 
     OperationFilterDto:
-      type: object
+      type: objectSortingDto
       additionalProperties: false
       properties:
         cardId:
@@ -1328,6 +1328,10 @@ components:
           description: Транзакция является реверсом (реверсирует другую транзакцию)
           example: true
         transactionAmount:
+          description: Исходная сумма транзакции в валюте обслуживания
+          $ref: '#/components/schemas/MoneyDto'
+        transactionClearingAmount:
+          description: Сумма транзакции в валюте обработки
           $ref: '#/components/schemas/MoneyDto'
 
     OperationDetailDto:

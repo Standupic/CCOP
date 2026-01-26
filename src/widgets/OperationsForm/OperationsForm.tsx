@@ -1,11 +1,14 @@
+import { useQueryClient } from '@tanstack/react-query';
 import React, { useEffect } from 'react';
 import type { SubmitHandler } from 'react-hook-form';
 import { Controller, useForm } from 'react-hook-form';
 import type { OperationsFilterUI } from 'src/shared/store/useOperationsSearchStore';
 import { useOperationsSearchStore } from 'src/shared/store/useOperationsSearchStore';
 
+import { QUERY_KEYS } from '~/shared/api/config';
 import { useGetOperations } from '~/shared/api/useGetOperations';
 import { WrButton, WrDateField, WrInputField } from '~/shared/ui/AdmiralWrappers';
+import { dateRangeFieldValidators, luhnCheck } from '~/shared/utils/validationUtils';
 
 import * as Styles from './OperationsForm.styles';
 
@@ -26,9 +29,11 @@ export const OperationsForm = (): JSX.Element => {
         state.setFilterField,
     ]);
 
+    const queryClient = useQueryClient();
+
     const { handleSubmit, control, reset, watch, getValues, setValue } = useForm<OperationsFilterUI>({
         mode: 'onBlur',
-        reValidateMode: 'onChange',
+        // reValidateMode: 'onChange',
     });
 
     const { data, isFetching } = useGetOperations();
@@ -36,6 +41,7 @@ export const OperationsForm = (): JSX.Element => {
     const onReset = () => {
         operationsFilterStoreReset();
         reset({ accountNumber: '', arn: '', authorizationCode: '', period: '', pan: '', rrn: '' });
+        queryClient.removeQueries([QUERY_KEYS.OPERATIONS]);
     };
 
     const watchWrapper = (fieldName: keyof OperationsFilterUI) => {
@@ -82,6 +88,18 @@ export const OperationsForm = (): JSX.Element => {
                             required: {
                                 value: watchWrapper('accountNumber').length === 0,
                                 message: 'Поле является обязательным',
+                            },
+                            pattern: { value: /^[a-zA-Z0-9]{16}$/, message: 'Использованы некорректные символы' },
+                            validate: {
+                                luhnAlgo: (val) => {
+                                    if (!val) {
+                                        return true;
+                                    }
+                                    if (/^\d+$/.test(val)) {
+                                        return luhnCheck(val) || 'Некорректный номер карты';
+                                    }
+                                    return true;
+                                },
                             },
                         }}
                         render={({ field, fieldState }) => (
@@ -153,20 +171,8 @@ export const OperationsForm = (): JSX.Element => {
                                 message: 'Поле является обязательным',
                             },
                             validate: {
-                                dateComplete: (val) => {
-                                    if (val && /_/g.test(val)) {
-                                        return 'Некорректная дата';
-                                    }
-                                    return true;
-                                },
-                                // dateRange: (val) => {
-                                //     if (!val) {
-                                //         return false;
-                                //     }
-                                //     const [startStr, endStr] = val.split(' - ');
-                                //     console.log(startStr, endStr);
-                                //     return true;
-                                // },
+                                dateComplete: dateRangeFieldValidators.underscoreValidator,
+                                dateRange: dateRangeFieldValidators.rangeValidator,
                             },
                         }}
                         render={({ field, fieldState }) => (
@@ -176,6 +182,12 @@ export const OperationsForm = (): JSX.Element => {
                                 style={{ width: 320 }}
                                 dimension='s'
                                 {...field}
+                                onChange={(e) => {
+                                    if (e.target.value === '__.__.____ - __.__.____') {
+                                        e.target.value = '';
+                                    }
+                                    field.onChange(e);
+                                }}
                                 required={
                                     watchWrapper('rrn').length === 0 &&
                                     watchWrapper('arn').length === 0 &&
@@ -183,6 +195,8 @@ export const OperationsForm = (): JSX.Element => {
                                 }
                                 status={fieldState.error ? 'error' : undefined}
                                 extraText={fieldState.error ? fieldState.error.message : undefined}
+                                onEmptied={() => ''}
+                                displayClearIcon
                             />
                         )}
                     />
@@ -196,6 +210,10 @@ export const OperationsForm = (): JSX.Element => {
                         rules={{
                             minLength: { value: 12, message: 'RRN - 12 символов' },
                             maxLength: { value: 12, message: 'RRN - 12 символов' },
+                            pattern: {
+                                value: /^\d+$/,
+                                message: 'Поле должно содержать только цифры',
+                            },
                         }}
                         render={({ field, fieldState }) => (
                             <WrInputField

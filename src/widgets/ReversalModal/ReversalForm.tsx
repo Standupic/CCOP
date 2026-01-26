@@ -125,6 +125,7 @@ export const ReversalForm: FC<ReversalFormProps> = ({ operation, isFetching, clo
                                 extraText={fieldState.error ? fieldState.error.message : undefined}
                                 thousand=''
                                 decimal='.'
+                                disabled={operation.isReversalTransaction}
                             />
                         )}
                     />
