@@ -1,4 +1,5 @@
 import React from 'react';
+import { ACCOUNT_STATUS_MAPPING, CARD_PRODUCT_MAPPING } from 'src/shared/constants/uiMappings';
 import type { CardDetailDto } from 'src/shared/model';
 
 import { WrT } from '~/shared/ui/AdmiralWrappers';
@@ -15,7 +16,7 @@ export const CardDetailsMainInfoCard = ({ data }: CardDetailsMainInfoCardProps):
     return (
         <Styles.Container>
             <Styles.Row>
-                <DetailsField label='Наименование продукта' value={data.productCode} />
+                <DetailsField label='Наименование продукта' value={CARD_PRODUCT_MAPPING[data.productCode]} />
                 <DetailsField label='Платежная система' value={data.paymentSystem} />
             </Styles.Row>
             <Styles.Row>
@@ -36,7 +37,7 @@ export const CardDetailsMainInfoCard = ({ data }: CardDetailsMainInfoCardProps):
                     label='Статус счета'
                     value={
                         data.productInstance?.accounts && data.productInstance?.accounts.length > 0
-                            ? data.productInstance?.accounts?.[0].accountStatus
+                            ? ACCOUNT_STATUS_MAPPING[data.productInstance?.accounts?.[0].accountStatus as string]
                             : undefined
                     }
                 />

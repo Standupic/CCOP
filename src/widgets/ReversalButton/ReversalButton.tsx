@@ -3,7 +3,7 @@ import type { ButtonAppearance } from '@admiral-ds/react-ui';
 import type { FC } from 'react';
 import React from 'react';
 import { useSearchParams } from 'react-router-dom';
-import type { IncomingMessageStatusEnum } from 'src/shared/model';
+import type { IncomingMessageStatusEnum, MoneyDto } from 'src/shared/model';
 
 import { WrButton } from '~/shared/ui/AdmiralWrappers';
 
@@ -19,6 +19,7 @@ interface ReversalButtonProps {
     operationStatus?: IncomingMessageStatusEnum;
     transactionKind?: string;
     isReversalTransaction?: boolean;
+    transactionClearingAmount?: MoneyDto;
     appearance?: ButtonAppearance;
 }
 
@@ -27,6 +28,7 @@ export const ReversalButton: FC<ReversalButtonProps> = ({
     operationStatus,
     transactionKind,
     isReversalTransaction,
+    transactionClearingAmount,
     appearance,
 }) => {
     const [searchParams, setSearchParams] = useSearchParams();
@@ -45,7 +47,9 @@ export const ReversalButton: FC<ReversalButtonProps> = ({
 
     const isDisabledReversal = isReversalTransaction === true;
 
-    const isDisabled = isDisabledStatus || isDisabledKind || isDisabledReversal;
+    const isCurrencyDisabled = transactionClearingAmount?.currency !== '643';
+
+    const isDisabled = isDisabledStatus || isDisabledKind || isDisabledReversal || isCurrencyDisabled;
 
     return (
         <WrButton

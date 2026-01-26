@@ -53,5 +53,8 @@ export interface OperationItemDto {
     transactionKind?: string;
     /** Транзакция является реверсом (реверсирует другую транзакцию) */
     isReversalTransaction?: boolean;
+    /** Исходная сумма транзакции в валюте обслуживания */
     transactionAmount?: MoneyDto;
+    /** Сумма транзакции в валюте обработки */
+    transactionClearingAmount?: MoneyDto;
 }

@@ -74,7 +74,7 @@ export function CardsForm(): JSX.Element {
                         maxLength={16}
                         rules={{
                             required: { value: true, message: 'Поле обязательное' },
-                            minLength: { value: 16, message: 'Номер карты состоит из 16 символов' },
+                            minLength: { value: 16, message: 'Номер карты - 16 символов' },
                             validate: {
                                 luhnAlgo: (val) => {
                                     if (/^\d+$/.test(val)) {

@@ -1,4 +1,5 @@
 import React from 'react';
+import { CARD_PRODUCT_MAPPING } from 'src/shared/constants/uiMappings';
 import type { CardItemDto } from 'src/shared/model';
 import { routeUtils } from 'src/shared/utils/routesUtils';
 
@@ -48,6 +49,9 @@ const columnList: WrColumnType[] = [
         name: 'productCode',
         title: 'Наименование продукта',
         width: 300,
+        renderCell(productCode: string) {
+            return CARD_PRODUCT_MAPPING[productCode] ?? '-';
+        },
     },
     {
         name: 'clientId',

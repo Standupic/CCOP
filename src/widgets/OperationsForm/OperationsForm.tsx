@@ -8,7 +8,7 @@ import { useOperationsSearchStore } from 'src/shared/store/useOperationsSearchSt
 import { QUERY_KEYS } from '~/shared/api/config';
 import { useGetOperations } from '~/shared/api/useGetOperations';
 import { WrButton, WrDateField, WrInputField } from '~/shared/ui/AdmiralWrappers';
-import { dateRangeFieldValidators } from '~/shared/utils/validationUtils';
+import { dateRangeFieldValidators, luhnCheck } from '~/shared/utils/validationUtils';
 
 import * as Styles from './OperationsForm.styles';
 
@@ -88,6 +88,18 @@ export const OperationsForm = (): JSX.Element => {
                             required: {
                                 value: watchWrapper('accountNumber').length === 0,
                                 message: 'Поле является обязательным',
+                            },
+                            pattern: { value: /^[a-zA-Z0-9]{16}$/, message: 'Использованы некорректные символы' },
+                            validate: {
+                                luhnAlgo: (val) => {
+                                    if (!val) {
+                                        return true;
+                                    }
+                                    if (/^\d+$/.test(val)) {
+                                        return luhnCheck(val) || 'Некорректный номер карты';
+                                    }
+                                    return true;
+                                },
                             },
                         }}
                         render={({ field, fieldState }) => (
