@@ -1042,7 +1042,7 @@ components:
           maxLength: 5
           description: Валюта лимита
         dateModify:
-          type: string
+          type: date-time
           description: Дата изменений
         reverseType:
           $ref: '#/components/schemas/LimitReverseTypeEnum'
@@ -1124,7 +1124,7 @@ components:
           maximum: 2147483000
           description: Израсходованное количество операций
         dateModify:
-          type: string
+          type: date-time
           description: Дата последнего изменения счетчика лимитов
 
     LimitOperationSelectionDto:
@@ -1220,6 +1220,9 @@ components:
           type: string
           pattern: ^\d{16}$
           description: Полный номер карты
+        dpan:
+          type: string
+          description: Токенизированный номер карты
         accountNumber:
           type: string
           maxLength: 20

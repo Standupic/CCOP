@@ -17,6 +17,8 @@ export interface OperationFilterDto {
      * @pattern ^\d{16}$
      */
     pan?: string;
+    /** Токенизированный номер карты */
+    dpan?: string;
     /**
      * Номер счета
      * @maxLength 20

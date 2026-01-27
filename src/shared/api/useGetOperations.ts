@@ -28,7 +28,12 @@ const prepareOperationsFilter = (filter: OperationsFilterUI): OperationFilterDto
         resultFilter.authorizationCode = filter.authorizationCode;
     }
     if (filter.pan && filter.pan.length > 0) {
-        resultFilter.pan = filter.pan;
+        const numericRegex = /^\d+$/;
+        if (numericRegex.test(filter.pan)) {
+            resultFilter.pan = filter.pan;
+        } else {
+            resultFilter.dpan = filter.pan;
+        }
     }
     if (filter.rrn && filter.rrn.length > 0) {
         resultFilter.rrn = filter.rrn;
