@@ -146,7 +146,11 @@
         "paymentSystem": "payment-system-1",
         "transactionAmount": {
             "value": 45.67,
-            "currency": "USD"
+            "currency": "643"
+        },
+        "transactionClearingAmount": {
+            "value": 45.67,
+            "currency": "643"
         },
         "operationStatus": "APPROVED",
         "transactionKind": "Goods",
