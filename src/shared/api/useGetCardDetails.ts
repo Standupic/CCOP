@@ -11,7 +11,7 @@ interface UseGetCardDetailsProps {
 
 export const useGetCardDetails = ({ cardId }: UseGetCardDetailsProps): UseQueryResult<CardDetailDto, unknown> => {
     const query = useQuery({
-        queryKey: [QUERY_KEYS.CARD_DETAILS],
+        queryKey: [QUERY_KEYS.CARD_DETAILS, cardId],
         queryFn: async () => {
             const response = await apiClient.fetchCardDetailsById(cardId);
             return response;
