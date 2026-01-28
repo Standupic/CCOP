@@ -91,6 +91,7 @@ const columnList = (cardId?: string): WrColumnType[] => [
                     operationStatus={row.operationStatus}
                     transactionKind={row.transactionKind}
                     isReversalTransaction={row.isReversalTransaction}
+                    transactionClearingAmount={row.transactionClearingAmount}
                     appearance='ghost'
                 />
             );
@@ -101,8 +102,6 @@ const columnList = (cardId?: string): WrColumnType[] => [
 
 export const OperationsTable: FC = () => {
     const { data, isError, isLoading } = useOperationsTableQuery()();
-
-    // const store = useOperationsTableStore()
 
     const [pagination, setPage, setPageSize, setSearchEnabled] = useOperationsTableStore()((state) => [
         state.pagination,
