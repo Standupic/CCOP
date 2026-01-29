@@ -37,6 +37,7 @@ export const OperationDetailsUI: React.FC = () => {
                     isReversalTransaction={data?.isReversalTransaction}
                     operationStatus={data?.operationStatus}
                     transactionKind={data?.transactionKind}
+                    transactionClearingAmount={data.transactionClearingAmount}
                     appearance='secondary'
                 />
             </Styles.SumWithBadges>
