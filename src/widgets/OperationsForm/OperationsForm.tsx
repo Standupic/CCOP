@@ -2,6 +2,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import React, { useEffect } from 'react';
 import type { SubmitHandler } from 'react-hook-form';
 import { Controller, useForm } from 'react-hook-form';
+import { LOG_FOOTER, LOG_HEADER } from 'src/shared/constants/logs';
 import type { OperationsFilterUI } from 'src/shared/store/useOperationsSearchStore';
 import { useOperationsSearchStore } from 'src/shared/store/useOperationsSearchStore';
 
@@ -57,18 +58,24 @@ export const OperationsForm = (): JSX.Element => {
 
     /**
      * Эффект необходим для скрытия не шифрованного номера карты
-     * путем установки значения поля 'cardNum' на основе данных из пропса 'data'.
-     * Если значение 'cardNum' не является числом и пропс 'data' содержит элементы,
-     * то устанавливает значение 'cardNum' равным dpan первого элемента массива items.
+     * путем установки значения поля номер карты на основе данных из пропса 'data'.
+     * Если значение поля не является числом и пропс 'data' содержит элементы,
+     * то устанавливает значение равным dpan первого элемента массива items.
      *
      * @param {Object} data - Объект с данными, содержащий массив items.
      * @param {Function} getValues - Функция для получения значений полей формы.
      * @param {Function} setValue - Функция для установки значения поля формы.
      */
     useEffect(() => {
+        console.log(`${LOG_HEADER}\nEnter useEffect\n${LOG_FOOTER}\n`);
         const pan = getValues('pan') ?? '';
+        console.log(`${LOG_HEADER}\nPAN: ${pan}\nITEMS: `, data?.items, `\n${LOG_FOOTER}\n`);
         if (pan.length > 0 && /^\d+$/.test(pan) && data && data.items.length > 0) {
-            if (data.items[0].dpan) setFilterField('pan', data.items[0].dpan);
+            console.log(`${LOG_HEADER}\nFirst IF\nPAN: ${pan}\nITEMS: `, data?.items, `\n${LOG_FOOTER}\n`);
+            if (data.items[0].dpan) {
+                console.log(`${LOG_HEADER}\nSecond IF\nPAN: ${pan}\nITEMS: `, data?.items, `\n${LOG_FOOTER}\n`);
+                setFilterField('pan', data.items[0].dpan);
+            }
             setValue('pan', data.items[0].dpan);
         }
     }, [data, getValues, setFilterField, setValue]);
@@ -237,6 +244,10 @@ export const OperationsForm = (): JSX.Element => {
                         rules={{
                             minLength: { value: 23, message: 'ARN - 23 символов' },
                             maxLength: { value: 23, message: 'ARN - 23 символов' },
+                            pattern: {
+                                value: /^\d+$/,
+                                message: 'Поле должно содержать только цифры',
+                            },
                         }}
                         render={({ field, fieldState }) => (
                             <WrInputField
