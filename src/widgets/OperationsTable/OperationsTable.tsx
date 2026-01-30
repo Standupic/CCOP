@@ -23,13 +23,13 @@ const columnList = (cardId?: string): WrColumnType[] => [
             if (cardId) {
                 return (
                     <WrLink to={routeUtils.createCardDetailsOperationDetailsRoute(cardId, row.operationId)}>
-                        {dpan ?? 'Карта отсутсвует'}
+                        {dpan ? dpan : 'Карта отсутсвует'}
                     </WrLink>
                 );
             }
             return (
                 <WrLink to={routeUtils.createOperationDetailsRoute(row.operationId)}>
-                    {dpan ?? 'Карта отсутсвует'}
+                    {dpan ? dpan : 'Карта отсутсвует'}
                 </WrLink>
             );
         },

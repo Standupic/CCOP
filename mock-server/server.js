@@ -65,8 +65,17 @@ server.post('/limits', (req, res) => {
 });
 
 server.post('/operations/search', (req, res) => {
+    const index = 10;
     const operation = router.db.get('operations').value();
-    const operations = Array.from({ length: 25 }, () => ({ ...operation, operationId: crypto.randomUUID() }));
+    const operations = Array.from({ length: 25 }, () => ({
+        ...operation,
+        operationId: crypto.randomUUID(),
+        dpan: req.body.filter.pan
+            ? req.body.filter.pan.substring(0, index) + 'A' + req.body.filter.pan.substring(index + 1)
+            : operation.dpan,
+    }));
+
+    // Pagination
     const pagination = req.body.pagination;
     const pageNumber = pagination.pageNumber || 1;
     const pageSize = pagination.pageSize || 10;
