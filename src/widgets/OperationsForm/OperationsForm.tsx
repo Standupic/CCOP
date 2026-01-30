@@ -2,7 +2,6 @@ import { useQueryClient } from '@tanstack/react-query';
 import React, { useEffect } from 'react';
 import type { SubmitHandler } from 'react-hook-form';
 import { Controller, useForm } from 'react-hook-form';
-import { LOG_FOOTER, LOG_HEADER } from 'src/shared/constants/logs';
 import type { OperationsFilterUI } from 'src/shared/store/useOperationsSearchStore';
 import { useOperationsSearchStore } from 'src/shared/store/useOperationsSearchStore';
 
@@ -21,6 +20,7 @@ export const OperationsForm = (): JSX.Element => {
         setFilterStore,
         resetPagination,
         setFilterField,
+        searchEnabled,
     ] = useOperationsSearchStore((state) => [
         state.filter,
         state.resetFilter,
@@ -28,6 +28,7 @@ export const OperationsForm = (): JSX.Element => {
         state.setFilter,
         state.resetPagination,
         state.setFilterField,
+        state.searchEnabled,
     ]);
 
     const queryClient = useQueryClient();
@@ -67,18 +68,14 @@ export const OperationsForm = (): JSX.Element => {
      * @param {Function} setValue - Функция для установки значения поля формы.
      */
     useEffect(() => {
-        console.log(`${LOG_HEADER}\nEnter useEffect\n${LOG_FOOTER}\n`);
         const pan = getValues('pan') ?? '';
-        console.log(`${LOG_HEADER}\nPAN: ${pan}\nITEMS: `, data?.items, `\n${LOG_FOOTER}\n`);
         if (pan.length > 0 && /^\d+$/.test(pan) && data && data.items.length > 0) {
-            console.log(`${LOG_HEADER}\nFirst IF\nPAN: ${pan}\nITEMS: `, data?.items, `\n${LOG_FOOTER}\n`);
             if (data.items[0].dpan) {
-                console.log(`${LOG_HEADER}\nSecond IF\nPAN: ${pan}\nITEMS: `, data?.items, `\n${LOG_FOOTER}\n`);
                 setFilterField('pan', data.items[0].dpan);
             }
             setValue('pan', data.items[0].dpan);
         }
-    }, [data, getValues, setFilterField, setValue]);
+    }, [data, getValues, setFilterField, setValue, searchEnabled]);
 
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
