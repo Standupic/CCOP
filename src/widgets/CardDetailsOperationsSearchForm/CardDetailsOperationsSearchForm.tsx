@@ -1,10 +1,12 @@
 import { SystemSearchOutline } from '@admiral-ds/icons';
 import { Button } from '@admiral-ds/react-ui';
+import { useQueryClient } from '@tanstack/react-query';
 import React from 'react';
 import type { SubmitHandler } from 'react-hook-form';
 import { Controller, useForm } from 'react-hook-form';
 import { useCardDetailsOperationsStore } from 'src/shared/store/useCardDetailsOperationsStore';
 
+import { QUERY_KEYS } from '~/shared/api/config';
 import { useGetOperationsCardDetails } from '~/shared/api/useGetOperationsCardDetails';
 import { WrButton, WrDateField } from '~/shared/ui/AdmiralWrappers';
 
@@ -20,11 +22,13 @@ export const CardDetailsOperationsSearchForm: React.FC = () => {
         defaultValues: { period },
         mode: 'onChange',
     });
+    const queryClient = useQueryClient();
     const { isFetching } = useGetOperationsCardDetails();
 
     const onReset = () => {
         setPeriod('');
         reset({ period: '' });
+        queryClient.removeQueries([QUERY_KEYS.OPERATIONS_CARD_DETAILS]);
     };
 
     const onSubmit: SubmitHandler<OperationsSearchInputs> = (data) => {

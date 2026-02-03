@@ -140,7 +140,7 @@ export const ReversalForm: FC<ReversalFormProps> = ({ operation, isFetching, clo
                                 label='Основание'
                                 required
                                 minLength={3}
-                                maxLength={1500}
+                                maxLength={40}
                                 status={fieldState.error ? 'error' : undefined}
                                 extraText={fieldState.error ? fieldState.error.message : undefined}
                             />
