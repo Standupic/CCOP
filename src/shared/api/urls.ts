@@ -24,7 +24,7 @@ const HOST_PREPROD_ERMO = 'epa-ig-rr-lb.test.vtb.ru';
 const BASE_MOCK_URL = 'http://localhost:3000';
 const BASE_TYK_DEV = `https://ms-ccop-m131-lan-hms-bff.ccop-akul-dev.innodev.local/api/front/v1`;
 const BASE_TYK_IFT = 'https://iftykc-gw-fapi-main-lb.test.vtb.ru/inside/public/main/frontapi/kib/ccop/akulBff/v1';
-const BASE_TYK_PREPROD = 'https://rrtykс-gw-fapi-main-lb.test.vtb.ru/inside/public/main/frontapi/kib/ccop/akulBff/v1';
+const BASE_TYK_PREPROD = 'https://rrtykc-gw-fapi-main-lb.test.vtb.ru/inside/public/main/frontapi/kib/ccop/akulBff/v1';
 const BASE_TYK_PROD = 'https://tyk-gw-fapi-main-lb.region.vtb.ru/inside/public/main/frontapi/kib/ccop/akulBff/v1';
 
 export const getStand = (): Stand => {
