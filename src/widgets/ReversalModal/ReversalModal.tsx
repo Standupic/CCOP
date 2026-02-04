@@ -6,8 +6,6 @@ import { useGetOperationById } from '~/shared/api/useGetOperationById';
 import { WrModal, WrModalTitle } from '~/shared/ui/AdmiralWrappers';
 import { ReversalForm } from '~/widgets/ReversalModal';
 
-import { ROUTES } from '../../shared/constants/routes';
-
 export const ReversalModal: FC = () => {
     const [searchParams] = useSearchParams();
     const operationId = searchParams.get('modal');
@@ -16,7 +14,11 @@ export const ReversalModal: FC = () => {
 
     const navigate = useNavigate();
 
-    const onClose = () => navigate(ROUTES.OPERATIONS);
+    const onClose = () => {
+        const newSearchParams = new URLSearchParams(searchParams);
+        newSearchParams.delete('modal');
+        navigate(`${location.pathname}?${newSearchParams.toString()}`, { replace: true });
+    };
 
     if (!operationId) {
         return null;

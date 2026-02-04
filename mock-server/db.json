@@ -185,7 +185,7 @@
             "value": "7000.00",
             "currency": "643"
         },
-        "transactionKind": "Goods",
+        "transactionKind": "Return",
         "isAdviceTransaction": false,
         "isReversalTransaction": false,
         "result": {
