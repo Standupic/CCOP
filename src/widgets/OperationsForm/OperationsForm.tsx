@@ -199,7 +199,6 @@ export const OperationsForm = (): JSX.Element => {
                                 }
                                 status={fieldState.error ? 'error' : undefined}
                                 extraText={fieldState.error ? fieldState.error.message : undefined}
-                                onEmptied={() => ''}
                                 displayClearIcon
                             />
                         )}

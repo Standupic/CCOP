@@ -9,6 +9,7 @@ import { useCardDetailsOperationsStore } from 'src/shared/store/useCardDetailsOp
 import { QUERY_KEYS } from '~/shared/api/config';
 import { useGetOperationsCardDetails } from '~/shared/api/useGetOperationsCardDetails';
 import { WrButton, WrDateField } from '~/shared/ui/AdmiralWrappers';
+import { dateRangeFieldValidators } from '~/shared/utils/validationUtils';
 
 import * as Styles from './CardDetailsOperationsSearchForm.styles';
 
@@ -51,12 +52,8 @@ export const CardDetailsOperationsSearchForm: React.FC = () => {
                                 message: 'Поле является обязательным',
                             },
                             validate: {
-                                dateComplete: (val) => {
-                                    if (val && /_/g.test(val)) {
-                                        return 'Некорректная дата';
-                                    }
-                                    return true;
-                                },
+                                dateComplete: dateRangeFieldValidators.underscoreValidator,
+                                dateRange: dateRangeFieldValidators.rangeValidator,
                             },
                         }}
                         render={({ field, fieldState }) => (
@@ -66,11 +63,18 @@ export const CardDetailsOperationsSearchForm: React.FC = () => {
                                 style={{ width: 320 }}
                                 dimension='s'
                                 {...field}
+                                onChange={(e) => {
+                                    if (e.target.value === '__.__.____ - __.__.____') {
+                                        e.target.value = '';
+                                    }
+                                    field.onChange(e);
+                                }}
                                 required
                                 status={fieldState.isTouched && fieldState.error ? 'error' : undefined}
                                 extraText={
                                     fieldState.isTouched && fieldState.error ? fieldState.error.message : undefined
                                 }
+                                displayClearIcon
                             />
                         )}
                     />
