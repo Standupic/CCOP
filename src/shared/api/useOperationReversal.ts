@@ -19,16 +19,20 @@ export const useOperationReversal = (): UseMutationResult<
         },
         onSuccess: () => {
             publish({
-                id: 'reversalSuccess',
+                id: `reversalSuccess ${crypto.randomUUID()}`,
                 message: `Запрос на отмену отправлен`,
                 type: 'SUCCESS',
+                closable: true,
+                duration: 5,
             });
         },
         onError: () => {
             publish({
-                id: 'reversalError',
+                id: `reversalError ${crypto.randomUUID()}`,
                 message: `Не удалось создать отмену`,
                 type: 'DANGER',
+                closable: true,
+                duration: 5,
             });
         },
         retry: false,

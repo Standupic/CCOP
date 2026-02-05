@@ -36,7 +36,8 @@ export const ReversalForm: FC<ReversalFormProps> = ({ operation, isFetching, clo
     const { mutate, isPending } = useOperationReversal();
     const message = useMemo(() => {
         const isRevers = operation.isReversalTransaction;
-        const isKind = operation.transactionKind in KIND_LIST;
+        const isKind = KIND_LIST.includes(operation.transactionKind);
+
         if (isRevers && isKind) {
             return CONFIRM_MESSAGES.BOTH;
         }

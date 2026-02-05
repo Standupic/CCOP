@@ -1,4 +1,4 @@
-import { format as dateFormat } from 'date-fns-tz';
+import { format as dateFormat } from 'date-fns';
 
 import { DATE_FORMATS } from '../constants/formats';
 
@@ -32,8 +32,11 @@ export const formatDate = (
         return '';
     }
 
+    // 'dd.MM.yyyy HH:mm:ss'
+    // "2023-10-05T14:48:00.000Z"
+
     if (typeof date === 'string') {
-        const newDate = new Date(date);
+        const newDate = new Date(date.replace('Z', ''));
         return dateFormat(newDate, DATE_FORMATS[format]);
     }
 
