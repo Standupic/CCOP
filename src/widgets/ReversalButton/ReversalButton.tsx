@@ -8,10 +8,10 @@ import type { IncomingMessageStatusEnum, MoneyDto } from 'src/shared/model';
 import { WrButton } from '~/shared/ui/AdmiralWrappers';
 
 enum DISABLED_KINDS {
-    GET_CONTRACT_INFO = 'GetContractInfo',
-    GET_TOKEN_INFO = 'GetTokenInfo',
-    PIN_CHANGE = 'PINChange',
-    CHECK_TOKEN = 'CheckToken',
+    GET_CONTRACT_INFO = 'GET_CONTRACT_INFO',
+    GET_TOKEN_INFO = 'GET_TOKEN_INFO',
+    PIN_CHANGE = 'PIN_CHANGE',
+    CHECK_TOKEN = 'CHECK_TOKEN',
 }
 
 interface ReversalButtonProps {

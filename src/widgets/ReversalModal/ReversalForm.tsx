@@ -30,7 +30,7 @@ enum CONFIRM_MESSAGES {
     BOTH = 'Подтвердите формирование отмены на Reversal. Тип транзакции Return/Deposit/PaymentCredit',
 }
 
-const KIND_LIST = ['Return', 'Deposit', 'PaymentCredit'];
+const KIND_LIST = ['RETURN', 'DEPOSIT', 'PAYMENT_CREDIT'];
 
 export const ReversalForm: FC<ReversalFormProps> = ({ operation, isFetching, closeModal }) => {
     const { mutate, isPending } = useOperationReversal();
