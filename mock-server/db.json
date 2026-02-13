@@ -98,12 +98,6 @@
     "limits": [
         {
             "limitId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
-            "clientId": "1238193",
-            "productInstanceId": "c712f9f9-9842-4f4e-8cb0-e885f2d61935",
-            "groupCode": "GROUP_CODE_1",
-            "holderId": "4986438",
-            "representativeId": "rep_id_1",
-            "cardId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
             "operationSelectionCode": "CODE_1",
             "operationSelection": {
                 "operationKind": ["KIND_1", "KIND_2"],
@@ -126,14 +120,46 @@
                 "utilizationCount": 50,
                 "dateModify": "2023-01-01T00:00:00Z"
             },
-            "currency": "RUB",
-            "dateModify": "2023-01-01T00:00:00Z",
-            "reverseType": "NO_RESTORE",
-            "limitTypeCode": "LIMIT_TYPE_1",
-            "limitPriorityInType": 1,
-            "comment": "COMMENT_1"
+            "currency": "RUB"
         }
     ],
+    "limitDetails": {
+        "limitId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
+        "clientId": "1238193",
+        "productInstanceId": "c712f9f9-9842-4f4e-8cb0-e885f2d61935",
+        "groupCode": "GROUP_CODE_1",
+        "holderId": "4986438",
+        "representativeId": "rep_id_1",
+        "cardId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
+        "operationSelectionCode": "CODE_1",
+        "operationSelection": {
+            "operationKind": ["KIND_1", "KIND_2"],
+            "terminalType": ["TYPE_1"],
+            "cardEntryMode": ["MODE_1"],
+            "authenticationMode": ["AUTH_MODE_1"],
+            "acquier": ["ACQUIER_1"],
+            "mcc": ["MCC_1"],
+            "area": ["AREA_1"],
+            "currency": ["RUB"]
+        },
+        "periodType": "FOREVER",
+        "periodLen": 0,
+        "status": "ACTIVE",
+        "sum": 1000000,
+        "count": 100,
+        "sourceInfo": "SOURCE_INFO_1",
+        "limitUtilization": {
+            "utilizationSum": 500000,
+            "utilizationCount": 50,
+            "dateModify": "2023-01-01T00:00:00Z"
+        },
+        "currency": "RUB",
+        "dateModify": "2023-01-01T00:00:00Z",
+        "reverseType": "NO_RESTORE",
+        "limitTypeCode": "LIMIT_TYPE_1",
+        "limitPriorityInType": 1,
+        "comment": "COMMENT_1"
+    },
     "operations": {
         "operationId": "operation-1",
         "dpan": "1234567890DPAN50",

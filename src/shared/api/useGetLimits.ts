@@ -1,22 +1,38 @@
 import type { UseQueryResult } from '@tanstack/react-query';
 import { useQuery } from '@tanstack/react-query';
 
-import type { LimitFilterDto, LimitSearchResultDto } from '../model';
+import type { LimitSearchResultDto } from '../model';
+import { useCardDetailsLimitsStore } from '../store/useCardDetailsLimitsStore';
 import { apiClient } from './client';
 import { QUERY_KEYS } from './config';
 
 interface UseGetLimitsProps {
-    filter: LimitFilterDto;
+    cardId?: string;
 }
 
-export const useGetLimits = ({ filter }: UseGetLimitsProps): UseQueryResult<LimitSearchResultDto, unknown> => {
+export const useGetLimits = ({ cardId }: UseGetLimitsProps): UseQueryResult<LimitSearchResultDto, unknown> => {
+    if (!cardId) {
+        throw new Error(`CARD_ID: ${cardId}`);
+    }
+    const [filter, pagination, searchEnabled, setSearchEnabled] = useCardDetailsLimitsStore((state) => [
+        state.filter,
+        state.pagination,
+        state.searchEnabled,
+        state.setSearchEnabled,
+    ]);
     const query = useQuery({
-        queryKey: [QUERY_KEYS.LIMITS, filter],
+        queryKey: [QUERY_KEYS.LIMITS, cardId],
         queryFn: async () => {
-            const response = apiClient.fetchLimits(filter);
+            const response = apiClient.fetchLimits({
+                filter: { ...filter, cardId },
+                pagination,
+            });
             return response;
         },
-        enabled: !!filter.cardId,
+        onSettled: () => {
+            setSearchEnabled(false);
+        },
+        enabled: searchEnabled,
         retry: false,
         refetchOnWindowFocus: false,
     });

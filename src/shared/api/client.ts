@@ -6,7 +6,7 @@ import type {
     CardSearchQueryDto,
     CardSearchResultDto,
     FormsConfigurationDto,
-    LimitFilterDto,
+    LimitDetailDto,
     LimitSearchQueryDto,
     LimitSearchResultDto,
     OperationDetailDto,
@@ -119,22 +119,26 @@ const reversalOperation = async ({ operationId, ...body }: ReversalRequestData):
     }
 };
 
-const fetchLimits = async (filter: LimitFilterDto): Promise<LimitSearchResultDto> => {
+const fetchLimits = async (query: LimitSearchQueryDto): Promise<LimitSearchResultDto> => {
     try {
         const response = await apiAxiosClient.post<LimitSearchQueryDto, AxiosResponse<LimitSearchResultDto>>(
             getApiUrl('LIMITS_SEARCH'),
-            {
-                filter: filter,
-                pagination: {
-                    pageNumber: 1,
-                    pageSize: 25,
-                },
-            }
+            query
         );
 
         return response.data;
     } catch (error) {
         throw new Error(`Ошибка во время запроса лимитов: ${error}`);
+    }
+};
+
+const fetchLimitById = async (limitId: string): Promise<LimitDetailDto> => {
+    try {
+        const response: AxiosResponse<LimitDetailDto> = await apiAxiosClient.get(getApiUrl('GET_LIMIT_BY_ID', limitId));
+
+        return response.data;
+    } catch (error) {
+        throw new Error(`Ошибка во время получения детальной информации по лимиту (ID: ${limitId}): ${error}`);
     }
 };
 
@@ -177,6 +181,7 @@ export const apiClient = {
     fetchOperationById,
     reversalOperation,
     fetchLimits,
+    fetchLimitById,
     fetchRoles,
     getTask,
     completeTask,

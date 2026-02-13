@@ -36,8 +36,8 @@ server.get('/cards/:cardId', (req, res) => {
 server.post('/limits/search', (req, res) => {
     const limits = router.db.get('limits').value();
     // Simple filtering by cardId for demonstration purposes
-    const filteredLimits = limits.filter((limit) => limit.cardId === req.body.filter.cardId);
-    res.json({ items: filteredLimits });
+    // const filteredLimits = limits.filter((limit) => limit.cardId === req.body.filter.cardId);
+    res.json({ items: limits });
 });
 
 server.get('/limits/:limitId', (req, res) => {

@@ -18,11 +18,19 @@ export const routeUtils = {
     createCardDetailsOperationDetailsRoute: function (cardId: string, operationId: string): string {
         return `${ROUTES.CARD_DETAILS_OPEARATIONS_DETAILS.replace(':cardId', cardId).replace(':operationId', operationId)}${window.location.search}`;
     },
-    createCardDetailsLimitsRoute: function (cardId: string): string {
-        return `${ROUTES.CARD_DETAILS_LIMITS.replace(':cardId', cardId)}${window.location.search}`;
+    createCardDetailsLimitsRoute: function (cardId?: string): string {
+        if (!cardId) {
+            throw new Error(`Не удалось сформировать роут для деталей лимита\nCARD_ID: ${cardId};`);
+        }
+        return `${ROUTES.CARD_DETAILS_LIMITS.replace(':cardId', cardId)}`;
     },
-    createLimitDetailsRoute: (limitId: string): string => {
-        return `${ROUTES.CARD_DETAILS_LIMITS_DETAILS.replace(':limitId', limitId)}${window.location.search}`;
+    createLimitDetailsRoute: (cardId?: string, limitId?: string): string => {
+        if (!cardId || !limitId) {
+            throw new Error(
+                `Не удалось сформировать роут для деталей лимита\nCARD_ID: ${cardId}; LIMIT_ID: ${limitId}`
+            );
+        }
+        return `${ROUTES.CARD_DETAILS_LIMITS_DETAILS.replace(':cardId', cardId).replace(':limitId', limitId)}`;
     },
     createOperationDetailsRoute: (operId: string): string => {
         return `${ROUTES.OPERATION_DETAILS.replace(':operationId', operId)}${window.location.search}`;
