@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import type { SubmitHandler } from 'react-hook-form';
 import { Controller, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
@@ -13,6 +13,7 @@ import type { LimitItemDto } from 'src/shared/model';
 import { type LimitsFilterUI, useCardDetailsLimitsStore } from 'src/shared/store/useCardDetailsLimitsStore';
 import { routeUtils } from 'src/shared/utils/routesUtils';
 
+import { useGetCardDetails } from '~/shared/api/useGetCardDetails';
 import { useGetLimits } from '~/shared/api/useGetLimits';
 import type { WrColumnType } from '~/shared/ui/AdmiralWrappers';
 import { WrButton, WrDrawer, WrLink, WrSelect, WrTable } from '~/shared/ui/AdmiralWrappers';
@@ -74,6 +75,12 @@ export const CardDetailsLimitsTable: React.FC = () => {
 
     const { cardId } = useParams();
 
+    const { data: cardData } = useGetCardDetails({ cardId });
+
+    const isDisabled = useMemo(() => {
+        return cardData?.gbl !== 'CIB';
+    }, [cardData]);
+
     // eslint-disable-next-line @typescript-eslint/no-unused-vars, sonarjs/no-dead-store, sonarjs/no-unused-vars
     const [filter, resetFilter, setSearchEnabled, setFilter, resetPagination, setFilterField, searchEnabled] =
         useCardDetailsLimitsStore((state) => [
@@ -86,7 +93,7 @@ export const CardDetailsLimitsTable: React.FC = () => {
             state.searchEnabled,
         ]);
 
-    const { handleSubmit, control } = useForm<LimitsFilterUI>({
+    const { handleSubmit, control, reset } = useForm<LimitsFilterUI>({
         mode: 'onBlur',
     });
 
@@ -94,6 +101,11 @@ export const CardDetailsLimitsTable: React.FC = () => {
 
     const onSubmit: SubmitHandler<LimitsFilterUI> = (data) => {
         console.log(data);
+    };
+
+    const onReset = () => {
+        resetFilter();
+        reset();
     };
 
     const FiltersDrawerContent = () => {
@@ -173,7 +185,7 @@ export const CardDetailsLimitsTable: React.FC = () => {
                         />
                     </Styles.FiltersFields>
                     <Styles.FiltersButtons>
-                        <WrButton dimension='s' appearance='secondary' onClick={() => null}>
+                        <WrButton dimension='s' appearance='secondary' onClick={onReset}>
                             Сбросить фильтры
                         </WrButton>
                         <Styles.CancelAndShowButtons>
@@ -199,7 +211,7 @@ export const CardDetailsLimitsTable: React.FC = () => {
                 <WrButton dimension='s' appearance='secondary' onClick={() => setOpened(true)}>
                     Фильтры
                 </WrButton>
-                <WrButton dimension='s' appearance='secondary'>
+                <WrButton disabled={isDisabled} dimension='s' appearance='secondary'>
                     Установить лимит
                 </WrButton>
             </Styles.Buttons>

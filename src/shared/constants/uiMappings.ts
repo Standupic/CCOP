@@ -33,7 +33,7 @@ export const ACCOUNT_STATUS_MAPPING: Record<string, string> = {
     '4': 'В процессе закрытия',
 };
 
-export const LIMIT_TYPE_MAPPING = {
+export const LIMIT_TYPE_MAPPING: Record<string, string> = {
     CASH: 'Снятие наличных средств с карты без ограничений',
     CASH_ATM_POS: 'Снятие через банкомат (АТМ) и кассу (ПВН) с использованием чиповой карты',
     CASH_POS_VTB: 'Снятие через кассу (ПВН) в сети ВТБ',
@@ -56,4 +56,31 @@ export const LIMIT_TYPE_MAPPING = {
     SUSPICIOUS_MCC: 'MCC, подозрительные на quasi cash, азартные игры',
     CASH_WITHDRAWAL_BY_CARD: 'Снятие наличных по карте с чипом в ATM, кассе (ПВН)',
     ADJUSTMENT: 'Возмещение по претензиям',
+};
+
+export const LIMIT_STATUS_MAPPING: Record<string, string> = {
+    ACTIVE: 'активный',
+    NOT_ACTIVE: 'неактивный',
+    DELETED: 'удаленный',
+};
+
+export const LIMIT_PERIOD_MAPPING: Record<string, string> = {
+    DAY: 'день (сутки с 0ч00мин до 0ч00мин следующего дня)',
+    WEEK: 'неделя с понедельника по воскресенье',
+    MONTH: 'месяц с 1 по последнее число',
+    YEAR: 'год с 1 января до 31 декабря',
+    SINGLE: 'на одну операцию',
+    SLIDING_DAYS: 'в течение последних суток',
+    SLIDING_HOURS: 'в течение последнего часа',
+    SLIDING_MINUTES: 'в течение последней минуты',
+    FOREVER: 'невозобновляемый лимит на весь срок действия',
+};
+
+export const LIMIT_LEVEL_MAPPING: Record<string, string> = {
+    CARD: 'на карту',
+    GROUP: 'на групповой контракт',
+    PRODUCT_INSTANCE: 'на карт-счет',
+    HOLDER: 'на держателя карты',
+    CLIENT: 'на клиента ЮЛ',
+    REPRESENTATIVE: 'на представителя ЮЛ',
 };

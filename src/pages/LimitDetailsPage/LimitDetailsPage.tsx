@@ -30,7 +30,7 @@ export const LimitDetailsPage: React.FC = () => {
                 <LinkBack href={routeUtils.createCardDetailsLimitsRoute(cardId)} text='Список лимитов' />
             </Styles.LinkBack>
             <Styles.LimitPills>
-                <LimitDetailsPills />
+                <LimitDetailsPills data={data} />
             </Styles.LimitPills>
             <Styles.LimitInfo>
                 <LimitDetailsInfo data={data} />
