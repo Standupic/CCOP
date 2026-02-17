@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import type { SubmitHandler } from 'react-hook-form';
+import React, { useCallback, useMemo } from 'react';
+import type { ControllerRenderProps, SubmitHandler } from 'react-hook-form';
 import { Controller, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 import {
@@ -16,7 +16,8 @@ import { routeUtils } from 'src/shared/utils/routesUtils';
 import { useGetCardDetails } from '~/shared/api/useGetCardDetails';
 import { useGetLimits } from '~/shared/api/useGetLimits';
 import type { WrColumnType } from '~/shared/ui/AdmiralWrappers';
-import { WrButton, WrDrawer, WrLink, WrSelect, WrTable } from '~/shared/ui/AdmiralWrappers';
+import { WrButton, WrDrawer, WrLink, WrPaginationOne, WrSelect, WrTable } from '~/shared/ui/AdmiralWrappers';
+import { ErrorScreen } from '~/shared/ui/ErrorScreen';
 
 import * as Styles from './CardDetailsLimitsTable.styles';
 
@@ -81,16 +82,15 @@ export const CardDetailsLimitsTable: React.FC = () => {
         return cardData?.gbl !== 'CIB';
     }, [cardData]);
 
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars, sonarjs/no-dead-store, sonarjs/no-unused-vars
-    const [filter, resetFilter, setSearchEnabled, setFilter, resetPagination, setFilterField, searchEnabled] =
+    const [resetFilter, setSearchEnabled, setFilter, resetPagination, pagination, setPage, setPageSize] =
         useCardDetailsLimitsStore((state) => [
-            state.filter,
             state.resetFilter,
             state.setSearchEnabled,
             state.setFilter,
             state.resetPagination,
-            state.setFilterField,
-            state.searchEnabled,
+            state.pagination,
+            state.setPage,
+            state.setPageSize,
         ]);
 
     const { handleSubmit, control, reset } = useForm<LimitsFilterUI>({
@@ -100,13 +100,37 @@ export const CardDetailsLimitsTable: React.FC = () => {
     const { data } = useGetLimits({ cardId });
 
     const onSubmit: SubmitHandler<LimitsFilterUI> = (data) => {
-        console.log(data);
+        setFilter(data);
+        resetPagination();
+        setSearchEnabled(true);
+        setOpened(false);
     };
 
     const onReset = () => {
         resetFilter();
         reset();
     };
+
+    const onMultiSelectChange = useCallback((field: ControllerRenderProps) => {
+        return (e: React.ChangeEvent<HTMLSelectElement>) => {
+            const newValues = Array.from(e.target.selectedOptions).map((option) => option.value);
+            field.value = newValues;
+            field.onChange(newValues);
+        };
+    }, []);
+
+    const handlePaginationChange = (event: { page: number; pageSize: number }) => {
+        if (pagination.pageNumber !== event.page) {
+            setPage(event.page);
+        } else if (pagination.pageSize !== event.pageSize) {
+            setPageSize(event.pageSize);
+        }
+        setSearchEnabled(true);
+    };
+
+    if (!data) {
+        return <ErrorScreen errorMessage='Ошибка во время получения информации о лимитах' />;
+    }
 
     const FiltersDrawerContent = () => {
         return (
@@ -124,6 +148,8 @@ export const CardDetailsLimitsTable: React.FC = () => {
                                     placeholder='Выберите значение'
                                     selectOptions={limitStatusesList}
                                     {...field}
+                                    multiple
+                                    onChange={onMultiSelectChange(field)}
                                 />
                             )}
                         />
@@ -138,6 +164,8 @@ export const CardDetailsLimitsTable: React.FC = () => {
                                     placeholder='Выберите значение'
                                     selectOptions={limitSourcelList}
                                     {...field}
+                                    multiple
+                                    onChange={onMultiSelectChange(field)}
                                 />
                             )}
                         />
@@ -152,6 +180,8 @@ export const CardDetailsLimitsTable: React.FC = () => {
                                     placeholder='Выберите значение'
                                     selectOptions={limitTypeList}
                                     {...field}
+                                    multiple
+                                    onChange={onMultiSelectChange(field)}
                                 />
                             )}
                         />
@@ -166,6 +196,8 @@ export const CardDetailsLimitsTable: React.FC = () => {
                                     placeholder='Выберите значение'
                                     selectOptions={limitPeriodList}
                                     {...field}
+                                    multiple
+                                    onChange={onMultiSelectChange(field)}
                                 />
                             )}
                         />
@@ -180,6 +212,8 @@ export const CardDetailsLimitsTable: React.FC = () => {
                                     placeholder='Выберите значение'
                                     selectOptions={limitLevelList}
                                     {...field}
+                                    multiple
+                                    onChange={onMultiSelectChange(field)}
                                 />
                             )}
                         />
@@ -217,6 +251,13 @@ export const CardDetailsLimitsTable: React.FC = () => {
             </Styles.Buttons>
 
             <WrTable columnList={columnList(cardId)} data={data?.items} idKey='limitId' />
+            <WrPaginationOne
+                onChange={handlePaginationChange}
+                page={pagination.pageNumber}
+                pageSize={pagination.pageSize}
+                pageSizes={[10, 20, 30]}
+                totalItems={pagination.totalItems ?? data.items.length}
+            />
         </Styles.Box>
     );
 };

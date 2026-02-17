@@ -4,7 +4,8 @@ import { defaultPagination } from '../constants/pagination';
 import type { LimitFilterDto, PaginationDto, SortingDto } from '../model';
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface LimitsFilterUI extends Omit<LimitFilterDto, 'cardId'> {}
+export interface LimitsFilterUI
+    extends Pick<LimitFilterDto, 'statuses' | 'sourcesInfo' | 'operationSelectionCodes' | 'periodTypes' | 'levels'> {}
 
 export interface CardDetailsLimitsStore {
     filter: LimitsFilterUI;

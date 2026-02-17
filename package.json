@@ -22,6 +22,12 @@
         "lint:strict": "npm run lint -- --config eslint.config.mjs",
         "prettify": "prettier --write \"src/**/*.(js|jsx|ts|tsx|json|md)\" \"./**/*.(js|md|json)\""
     },
+    "lint-staged": {
+        "*.{ts,tsx}": [
+            "npm run lint:fix",
+            "npm run prettify"
+        ]
+    },
     "repository": {
         "type": "git",
         "url": "ssh://git@bitbucket.region.vtb.ru:7999/ermo/ermo-starter-kit.git"
@@ -83,7 +89,7 @@
         "eslint-plugin-sonarjs": "3.0.5",
         "jsdom": "27.0.1",
         "json-server": "0.16.0",
-        "lint-staged": "^16.2.4",
+        "lint-staged": "16.2.7",
         "orval": "7.13.2",
         "prettier": "3.6.2",
         "sass-loader": "^16.0.5",
