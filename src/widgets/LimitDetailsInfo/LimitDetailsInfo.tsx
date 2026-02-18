@@ -1,72 +1,80 @@
 import React from 'react';
+import type { LimitDetailDto } from 'src/shared/model';
 
 import { WrT } from '~/shared/ui/AdmiralWrappers';
 import { DetailsField } from '~/shared/ui/DetailsField';
 
 import * as Styles from './LimitDetailsInfo.styles';
 
-export const LimitDetailsInfo = (): JSX.Element => {
+interface LimitDetailsInfoProps {
+    data: LimitDetailDto;
+}
+
+export const LimitDetailsInfo = ({ data }: LimitDetailsInfoProps): JSX.Element => {
     return (
         <Styles.Container>
             <Styles.Row>
-                <DetailsField label='Сумма лимита' value='10 000 000 руб.' />
-                <DetailsField label='Валюта лимита' value='Российский рубль' />
-                <DetailsField label='Дата начала действия лимита' value='01.01.2024' />
-                <DetailsField label='Дата окончания действия лимита' value='Дата последнего изменения лимита' />
-                <DetailsField label='Дата последнего изменения лимита' value='01.01.2027' />
+                <DetailsField label='Сумма лимита' value={data.sum} />
+                <DetailsField label='Валюта лимита' value={data.currency} />
+                <DetailsField label='Дата начала действия лимита' value={undefined} />
+                <DetailsField label='Дата окончания действия лимита' value={undefined} />
+                <DetailsField label='Дата последнего изменения лимита' value={data.dateModify} />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField label='Код группы лиимтов' value='[code]' />
-                <DetailsField label='Период расчета лимита' value='Месяц с 1 по последнее число' />
-                <DetailsField label='Продолжительность периода' value='—' />
+                <DetailsField label='Код группы лиимтов' value={data.groupCode} />
+                <DetailsField label='Период расчета лимита' value={data.periodType} />
+                <DetailsField label='Продолжительность периода' value={data.periodLen} />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField label='Количество операций' value='300' />
-                <DetailsField label='Израсходованный остаток количества операций' value='247' />
-                <DetailsField label='Израсходованная сумма лимита' value='4 000 000 руб.' />
-            </Styles.Row>
-            <Styles.Row>
-                <DetailsField label='Дата последнего изменения счетчика лимита' value='01.01.2025' />
+                <DetailsField label='Количество операций' value={data.count} />
                 <DetailsField
-                    label='Действия со счетчиками лимитов при возвратной операции'
-                    value='Восстановление счетчиков не производится'
+                    label='Израсходованный остаток количества операций'
+                    value={data.limitUtilization.utilizationCount}
                 />
+                <DetailsField label='Израсходованная сумма лимита' value={data.limitUtilization.utilizationSum} />
             </Styles.Row>
             <Styles.Row>
                 <DetailsField
-                    label='Основание изменения параметров'
-                    value='Комментарий который может написать сотрудник УСКО'
+                    label='Дата последнего изменения счетчика лимита'
+                    value={data.limitUtilization.dateModify}
                 />
+                <DetailsField label='Действия со счетчиками лимитов при возвратной операции' value={data.reverseType} />
+            </Styles.Row>
+            <Styles.Row>
+                <DetailsField label='Основание изменения параметров' value={data.comment} />
             </Styles.Row>
             <WrT font='Header/H6'>Иные параметры и ограничения</WrT>
             <Styles.Row>
-                <DetailsField label='Тип операции' value='Снятие средств с картыя' />
-                <DetailsField label='Тип терминала' value='Банкомат' />
-                <DetailsField label='Способ предъявления карты' value='ICC' />
-                <DetailsField label='Способ аутентификации' value='Операция без 3DS' />
-            </Styles.Row>
-            <Styles.Row>
+                <DetailsField label='Тип операции' value={data.operationSelection?.operationKind?.join(', ')} />
+                <DetailsField label='Тип терминала' value={data.operationSelection?.terminalType?.join(', ')} />
                 <DetailsField
-                    label='Эквайер'
-                    value='12444, 7272, 2727, 12444, 7272, 2727, 12444, 7272, 2727, 12444, 7272, 2727, 12444, 7272, 2727, 12444, 7272, 2727, 12444, 7272, 2727, 12444, 7272, 2727, 12444, 7272, 2727, 12444, 7272, 2727, 12444, 7272, 2727, '
+                    label='Способ предъявления карты'
+                    value={data.operationSelection?.cardEntryMode?.join(', ')}
+                />
+                <DetailsField
+                    label='Способ аутентификации'
+                    value={data.operationSelection?.authenticationMode?.join(', ')}
                 />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField
-                    label='Разрешенный код MCC'
-                    value='12444, 7272, 2727, 12444, 7272, 2727, 12444, 7272, 2727, 12444, 7272, 2727, 12444, 7272, 2727, 12444, 7272, 2727, 12444, 7272, 2727, 12444, 7272, 2727, 12444, 7272, 2727, 12444, 7272, 2727, 12444, 7272, 2727, '
-                />
+                <DetailsField label='Эквайер' value={data.operationSelection?.acquier?.join(', ')} />
+            </Styles.Row>
+            <Styles.Row>
+                <DetailsField label='Разрешенный код MCC' value={data.operationSelection?.mcc?.join(', ')} />
             </Styles.Row>
             <Styles.Row>
                 <DetailsField
                     label='Регион, в котором выполняется авторизация операции'
-                    value='[Наименование региона]'
+                    value={data.operationSelection?.area?.join(', ')}
                 />
-                <DetailsField label='Валюта транзакции' value='Российский рубль' />
+                <DetailsField label='Валюта транзакции' value={data.operationSelection?.currency?.join(', ')} />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField label='Приоритетность лимита в рамках кода типа лимита' value='[Приоритетность]' />
-                <DetailsField label='Код типа лимита для приоритезации' value='[Код]' />
+                <DetailsField
+                    label='Приоритетность лимита в рамках кода типа лимита'
+                    value={data.limitPriorityInType}
+                />
+                <DetailsField label='Код типа лимита для приоритезации' value={data.limitTypeCode} />
             </Styles.Row>
         </Styles.Container>
     );

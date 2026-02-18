@@ -4,6 +4,7 @@ import React from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ROUTES } from 'src/shared/constants/routes';
 
+import { CardDetailsLimits } from '~/features/CardDetailsLimits';
 import { CardDetailsMainInfoUI } from '~/features/CardDetailsMainInfoUI';
 import { CardDetailsOperationsUI } from '~/features/CardDetailsOperationsUI';
 import { CardsSearchUI } from '~/features/CardsSearchUI';
@@ -13,6 +14,7 @@ import { CardDetailsPage } from '~/pages/CardDetailsPage';
 import { HomePage } from '~/pages/HomePage';
 import { LimitDetailsPage } from '~/pages/LimitDetailsPage';
 import { OperationDetailsPage } from '~/pages/OperationDetailsPage';
+import { ErrorScreen } from '~/shared/ui/ErrorScreen';
 import { MainLayout } from '~/shared/ui/Layouts/MainLayout';
 
 // В данном случае показан пример использования baseURL СУБО, в которое будут встраиваться через библиотеку @vtb-ermo/contracts
@@ -42,6 +44,7 @@ export const AppRouter: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
                         }
                     >
                         <Route path={ROUTES.CARD_DETAILS} element={<CardDetailsMainInfoUI />} />
+                        <Route path={ROUTES.CARD_DETAILS_LIMITS} element={<CardDetailsLimits />} />
                         <Route path={ROUTES.CARD_DETAILS_OPEARATIONS} element={<CardDetailsOperationsUI />} />
                     </Route>
                     <Route
@@ -72,7 +75,7 @@ export const AppRouter: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
                         path='*'
                         element={
                             <MainLayout {...props}>
-                                <div>404</div>
+                                <ErrorScreen errorMessage='Страница не найдена' />
                             </MainLayout>
                         }
                     ></Route>

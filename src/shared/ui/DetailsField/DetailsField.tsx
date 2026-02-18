@@ -37,7 +37,7 @@ const CheckIconContainer = styled.div`
 
 interface DetailsFieldProps {
     label: string;
-    value?: string;
+    value?: string | number;
     icon?: IconType;
 }
 

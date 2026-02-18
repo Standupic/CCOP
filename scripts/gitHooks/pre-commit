@@ -1,8 +1,8 @@
 #!/bin/sh
 
-# Проверка кода с помощью ESLint
-echo "Запуск ESLint..."
-npm run lint:fix
+# Проверка кода с помощью ESLint + prettier
+echo "Запуск lint-staged..."
+npx lint-staged
 
 # Если ESLint нашел ошибки, прекращаем выполнение хука
 if [ $? -ne 0 ]; then
@@ -19,10 +19,6 @@ if [ $? -ne 0 ]; then
   echo "Билд завершился с ошибкой. Коммит отменен."
   exit 1
 fi
-
-# Запуск Prettier для форматирования кода
-echo "Запуск Prettier..."
-npm run prettify
 
 # Добавляем изменённые файлы обратно в коммит
 git add .

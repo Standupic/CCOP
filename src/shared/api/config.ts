@@ -63,6 +63,7 @@ export enum QUERY_KEYS {
     CARDS_SEARCH = 'cardsSearch',
     CARD_DETAILS = 'cardDetails',
     LIMITS = 'limits',
+    LIMIT_DETAILS = 'limitDetails',
     OPERATION_DETAILS = 'operationDetails',
     OPERATIONS = 'operations',
     OPERATIONS_CARD_DETAILS = 'operationsCardDetails',
