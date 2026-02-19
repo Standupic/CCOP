@@ -43,7 +43,6 @@ const FiltersDrawerContent: React.FC<FiltersDrawerContentProps> = ({ setOpened }
     const onMultiSelectChange = (field: ControllerRenderProps) => {
         return (e: React.ChangeEvent<HTMLSelectElement>) => {
             const newValues = Array.from(e.target.selectedOptions).map((option) => option.value);
-            field.value = newValues;
             field.onChange(newValues);
         };
     };

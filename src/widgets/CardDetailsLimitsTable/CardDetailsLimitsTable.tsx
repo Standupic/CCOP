@@ -66,7 +66,7 @@ export const CardDetailsLimitsTable: React.FC = () => {
                     Фильтры
                 </WrButton>
                 <WrButton
-                    disabled={!isDisabled}
+                    disabled={isDisabled}
                     dimension='s'
                     appearance='secondary'
                     onClick={() => {

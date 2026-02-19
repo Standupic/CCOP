@@ -27,7 +27,7 @@
             "maskedPan": "123456****1234",
             "dpan": "123456DPAN345678",
             "status": "ACTIVE",
-            "gbl": "SMB",
+            "gbl": "CIB",
             "accountNumber": "1234567890123456",
             "productCode": "SMB_UBC_MR_22002461_001",
             "client": {
