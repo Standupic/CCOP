@@ -33,7 +33,7 @@ export const ACCOUNT_STATUS_MAPPING: Record<string, string> = {
     '4': 'В процессе закрытия',
 };
 
-export const LIMIT_TYPE_MAPPING: Record<string, string> = {
+export const OPERATION_SELECTION_CODE_MAPPING: Record<string, string> = {
     CASH: 'Снятие наличных средств с карты без ограничений',
     CASH_ATM_POS: 'Снятие через банкомат (АТМ) и кассу (ПВН) с использованием чиповой карты',
     CASH_POS_VTB: 'Снятие через кассу (ПВН) в сети ВТБ',
@@ -83,4 +83,41 @@ export const LIMIT_LEVEL_MAPPING: Record<string, string> = {
     HOLDER: 'на держателя карты',
     CLIENT: 'на клиента ЮЛ',
     REPRESENTATIVE: 'на представителя ЮЛ',
+};
+
+export const TERMINAL_TYPE_MAPPING: Record<string, string> = {
+    Adm: 'депозитная машина',
+    Atm: 'банкомат',
+    Ecom: 'онлайн платежи',
+    Pos: 'ПОС-терминал',
+    Man: 'ручной',
+    Sst: 'самообслуживание',
+};
+
+export const CARD_ENTRY_MODE: Record<string, string> = {
+    BarCode: 'Bar Code',
+    ConsumerPresentedQrc: 'Consumer-Presented QR',
+    CredentialOnFile: 'Credential on File',
+    ECommerce: 'E-Commerce',
+    ECommerceIcc: 'E-Commerce with ICC',
+    Fallback: 'Fallback from ICC',
+    FallbackToManual: 'Fallback from ICC to Manual',
+    Icc: 'ICC',
+    IccContactless: 'ICC - Contactless',
+    IccTrackOnly: 'ICC - Track Only',
+    MagStripe: 'Magnetic Stripe',
+    MagStripeFull: 'Magnetic Stripe - Full',
+    MagStripeContactless: 'Magnetic Stripe - Contactless',
+    MailPhoneOrder: 'Mail/Phone Order',
+    Manual: 'Manual',
+    Ocr: 'OCR',
+    Server: 'Server',
+    Voice: 'Voice',
+};
+
+export const AUTHENTICATION_MODE = {
+    '3DS_w/o_CVV':
+        'Операция с 3ds, без cvv.В составе объекта  operationSelection {} всегда передается вместе с атрибутом "cardEntryMode" = ["ECommerceIcc", "ECommerce"] ',
+    'w/o_3DS':
+        'Операция без 3ds.В составе объекта  operationSelection {} всегда передается вместе с атрибутом "cardEntryMode" = ["ECommerceIcc", "ECommerce"]',
 };

@@ -1,6 +1,6 @@
 import React from 'react';
 import { LimitSourceEnum } from 'src/shared/constants/tempEnums';
-import { LIMIT_STATUS_MAPPING, LIMIT_TYPE_MAPPING } from 'src/shared/constants/uiMappings';
+import { LIMIT_STATUS_MAPPING, OPERATION_SELECTION_CODE_MAPPING } from 'src/shared/constants/uiMappings';
 import type { LimitDetailDto } from 'src/shared/model';
 
 import { WrPill, WrT } from '~/shared/ui/AdmiralWrappers';
@@ -12,7 +12,7 @@ interface LimitDetailsPillsProps {
 }
 
 export const LimitDetailsPills = ({ data }: LimitDetailsPillsProps): JSX.Element => {
-    const type = data.limitTypeCode ? LIMIT_TYPE_MAPPING[data.limitTypeCode] : undefined;
+    const type = data.limitTypeCode ? OPERATION_SELECTION_CODE_MAPPING[data.limitTypeCode] : undefined;
     const type_default = 'Неизвестный тип лимита';
     const status = LIMIT_STATUS_MAPPING[data.status];
     const source = data.sourceInfo === 'default' ? LimitSourceEnum.default : LimitSourceEnum.not_default;

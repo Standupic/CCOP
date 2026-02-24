@@ -1,7 +1,16 @@
 import React from 'react';
 import type { ControllerRenderProps, SubmitHandler } from 'react-hook-form';
 import { Controller, useForm } from 'react-hook-form';
-import { limitStatusesList } from 'src/shared/constants/enumLists';
+import {
+    authenticationModeList,
+    cardEntryModeList,
+    limitLevelList,
+    limitPeriodList,
+    limitReverseTypeList,
+    limitTypeList,
+    operationSelectionCodeList,
+    terminalTypeList,
+} from 'src/shared/constants/enumLists';
 import type { LimitDetailDto } from 'src/shared/model';
 
 import { WrButton, WrInputField, WrModalButtonPanel, WrModalContent, WrSelect, WrT } from '~/shared/ui/AdmiralWrappers';
@@ -51,7 +60,56 @@ export const AddLimitForm = (): JSX.Element => {
                             style={{ width: '100%' }}
                             title='Уровень применения лимита'
                             placeholder='Выберите значение'
-                            selectOptions={limitStatusesList}
+                            selectOptions={limitLevelList}
+                            {...field}
+                        />
+                    )}
+                />
+                <Controller
+                    control={control}
+                    name='sum'
+                    render={({ field }) => <WrInputField label='Сумма лимита' title='Сумма лимита' {...field} />}
+                />
+                <Controller
+                    control={control}
+                    name='count'
+                    render={({ field }) => (
+                        <WrInputField label='Количество операций' title='Количество операций' {...field} />
+                    )}
+                />
+                <Controller
+                    control={control}
+                    name='currency'
+                    render={({ field }) => <WrSelect title='Валюта лимита' selectOptions={[]} {...field} disabled />}
+                />
+                <Controller
+                    control={control}
+                    name='periodType'
+                    render={({ field }) => (
+                        <WrSelect title='Период расчета лимита' selectOptions={limitPeriodList} {...field} />
+                    )}
+                />
+                <Controller
+                    control={control}
+                    name='periodLen'
+                    render={({ field }) => (
+                        <WrInputField label='Продолжительность периода' title='Продолжительность периода' {...field} />
+                    )}
+                />
+                <Controller
+                    control={control}
+                    name='operationSelectionCode'
+                    render={({ field }) => <WrSelect title='Тип лимита' selectOptions={limitTypeList} {...field} />}
+                />
+
+                <WrT font='Header/H4'>Иные параметры и ограничения</WrT>
+                <Controller
+                    control={control}
+                    name='operationSelection.operationKind'
+                    render={({ field }) => (
+                        <WrSelect
+                            title='Тип операции'
+                            selectOptions={operationSelectionCodeList}
                             {...field}
                             multiple
                             //@ts-expect-error unknown-type-error
@@ -59,30 +117,129 @@ export const AddLimitForm = (): JSX.Element => {
                         />
                     )}
                 />
-                <WrInputField name='sum' placeholder='Сумма лимита' />
-                <WrInputField name='count' placeholder='Количество операций' />
-                <WrInputField name='currency' placeholder='Валюта лимита' />
-                <WrInputField name='periodType' placeholder='Период расчета лимита' />
-                <WrInputField name='periodLen' placeholder='Продолжительность периода' />
-                <WrInputField name='operationSelectionCode' placeholder='Тип лимита' />
-                <WrT font='Header/H4'>Иные параметры и ограничения</WrT>
-                <WrInputField name='operationSelection' placeholder='Тип операции' />
-                <WrInputField name='operationSelection' placeholder='Тип терминала' />
-                <WrInputField name='operationSelection' placeholder='Способ предъявления карты' />
-                <WrInputField name='operationSelection' placeholder='Способ аутентификации' />
-                <WrInputField name='operationSelection' placeholder='Разрешенный код MCC' />
-                <WrInputField
-                    name='operationSelection'
-                    placeholder='Регион, в котором выполняется авторизация операции'
+                <Controller
+                    control={control}
+                    name='operationSelection.terminalType'
+                    render={({ field }) => (
+                        <WrSelect
+                            title='Тип терминала'
+                            selectOptions={terminalTypeList}
+                            {...field}
+                            multiple
+                            //@ts-expect-error unknown-type-error
+                            onChange={onMultiSelectChange(field)}
+                        />
+                    )}
                 />
-                <WrInputField name='operationSelection' placeholder='Валюта транзакции' />
-                <WrInputField name='limitTypeCode' placeholder='Код типа лимита для приоритезации' />
-                <WrInputField
+                <Controller
+                    control={control}
+                    name='operationSelection.cardEntryMode'
+                    render={({ field }) => (
+                        <WrSelect
+                            title='Способ предъявления карты'
+                            selectOptions={cardEntryModeList}
+                            {...field}
+                            multiple
+                            //@ts-expect-error unknown-type-error
+                            onChange={onMultiSelectChange(field)}
+                        />
+                    )}
+                />
+                <Controller
+                    control={control}
+                    name='operationSelection.authenticationMode'
+                    render={({ field }) => (
+                        <WrSelect
+                            title='Способ аутентификации'
+                            selectOptions={authenticationModeList}
+                            {...field}
+                            multiple
+                            //@ts-expect-error unknown-type-error
+                            onChange={onMultiSelectChange(field)}
+                        />
+                    )}
+                />
+                <Controller
+                    control={control}
+                    name='operationSelection.mcc'
+                    render={({ field }) => (
+                        <WrSelect
+                            title='Разрешенный код MCC'
+                            selectOptions={[]}
+                            {...field}
+                            disabled
+                            multiple
+                            //@ts-expect-error unknown-type-error
+                            onChange={onMultiSelectChange(field)}
+                        />
+                    )}
+                />
+                <Controller
+                    control={control}
+                    name='operationSelection.area'
+                    render={({ field }) => (
+                        <WrSelect
+                            title='Регион, в котором выполняется авторизация операции'
+                            selectOptions={[]}
+                            {...field}
+                            disabled
+                            multiple
+                            //@ts-expect-error unknown-type-error
+                            onChange={onMultiSelectChange(field)}
+                        />
+                    )}
+                />
+                <Controller
+                    control={control}
+                    name='operationSelection.currency'
+                    render={({ field }) => (
+                        <WrSelect
+                            title='Валюта транзакции'
+                            selectOptions={[]}
+                            {...field}
+                            disabled
+                            multiple
+                            //@ts-expect-error unknown-type-error
+                            onChange={onMultiSelectChange(field)}
+                        />
+                    )}
+                />
+                <Controller
+                    control={control}
+                    name='limitTypeCode'
+                    render={({ field }) => (
+                        <WrSelect title='Код типа лимита для приоритезации' selectOptions={limitTypeList} {...field} />
+                    )}
+                />
+                <Controller
+                    control={control}
                     name='limitPriorityInType'
-                    placeholder='Приоритетность лимита в рамках кода типа лимита'
+                    render={({ field }) => (
+                        //@ts-expect-error unknown-type-error
+                        <WrSelect
+                            title='Приоритетность лимита в рамках кода типа лимита'
+                            selectOptions={[]}
+                            {...field}
+                            disabled
+                        />
+                    )}
                 />
-                <WrInputField name='reverseType' placeholder='Действия со счетчиками лимитов при возвратной операции' />
-                <WrInputField name='comment' placeholder='Основание' />
+                <Controller
+                    control={control}
+                    name='reverseType'
+                    render={({ field }) => (
+                        <WrSelect
+                            title='Действия со счетчиками лимитов при возвратной операции'
+                            selectOptions={limitReverseTypeList}
+                            {...field}
+                        />
+                    )}
+                />
+                <Controller
+                    control={control}
+                    name='comment'
+                    render={({ field }) => <WrInputField label='Основание' title='Основание' {...field} />}
+                />
             </WrModalContent>
             <WrModalButtonPanel>
                 <WrButton type='submit'>Установить Лимит</WrButton>
