@@ -16,6 +16,7 @@ import type {
     ReversalExecutResultDto,
     TaskDto,
 } from '../model';
+import type { AddLimitFormDto } from '../store/useAddLimitStore';
 import { getApiUrl } from './config';
 import { API_URL, getStand } from './urls';
 
@@ -142,6 +143,15 @@ const fetchLimitById = async (limitId: string): Promise<LimitDetailDto> => {
     }
 };
 
+const addLimit = async (body: AddLimitFormDto): Promise<LimitDetailDto> => {
+    try {
+        const response: AxiosResponse<LimitDetailDto> = await apiAxiosClient.post(getApiUrl('ADD_LIMIT'), body);
+        return response.data;
+    } catch (error) {
+        throw new Error(`Ошибка во время добавления лимита: ${error}`);
+    }
+};
+
 const fetchRoles = async (): Promise<FormsConfigurationDto> => {
     try {
         const response: AxiosResponse<FormsConfigurationDto> = await apiAxiosClient.get(getApiUrl('ROLES'));
@@ -185,4 +195,5 @@ export const apiClient = {
     fetchRoles,
     getTask,
     completeTask,
+    addLimit,
 };

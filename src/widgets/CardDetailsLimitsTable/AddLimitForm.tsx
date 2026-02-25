@@ -11,26 +11,38 @@ import {
     operationSelectionCodeList,
     terminalTypeList,
 } from 'src/shared/constants/enumLists';
-import type { LimitDetailDto } from 'src/shared/model';
+import type { AddLimitFormDto } from 'src/shared/store/useAddLimitStore';
+import styled from 'styled-components';
 
 import { WrButton, WrInputField, WrModalButtonPanel, WrModalContent, WrSelect, WrT } from '~/shared/ui/AdmiralWrappers';
 
-type AddLimitFormDto = Pick<
-    LimitDetailDto,
-    | 'sum'
-    | 'count'
-    | 'currency'
-    | 'periodType'
-    | 'periodLen'
-    | 'operationSelectionCode'
-    | 'operationSelection'
-    | 'limitTypeCode'
-    | 'limitPriorityInType'
-    | 'reverseType'
-    | 'comment'
-> & {
-    level?: string[];
-};
+const FieldsContainer = styled.div`
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+`;
+
+const FieldsRowGrid3c = styled.div`
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+`;
+
+const FieldsRowGrid2c = styled.div`
+    width: 100%;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+`;
+
+const FieldsRowGrid1c = styled.div`
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 24px;
+`;
 
 export const AddLimitForm = (): JSX.Element => {
     const { control, handleSubmit } = useForm<AddLimitFormDto>({
@@ -51,195 +63,294 @@ export const AddLimitForm = (): JSX.Element => {
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
             <WrModalContent>
-                <Controller
-                    control={control}
-                    name='level'
-                    render={({ field }) => (
-                        <WrSelect
-                            dimension='s'
-                            style={{ width: '100%' }}
-                            title='Уровень применения лимита'
-                            placeholder='Выберите значение'
-                            selectOptions={limitLevelList}
-                            {...field}
+                <FieldsContainer>
+                    <FieldsRowGrid3c>
+                        <Controller
+                            control={control}
+                            name='level'
+                            render={({ field }) => (
+                                <WrSelect
+                                    dimension='s'
+                                    label='Уровень применения лимита'
+                                    placeholder='Выберите значение'
+                                    selectOptions={limitLevelList}
+                                    {...field}
+                                />
+                            )}
                         />
-                    )}
-                />
-                <Controller
-                    control={control}
-                    name='sum'
-                    render={({ field }) => <WrInputField label='Сумма лимита' title='Сумма лимита' {...field} />}
-                />
-                <Controller
-                    control={control}
-                    name='count'
-                    render={({ field }) => (
-                        <WrInputField label='Количество операций' title='Количество операций' {...field} />
-                    )}
-                />
-                <Controller
-                    control={control}
-                    name='currency'
-                    render={({ field }) => <WrSelect title='Валюта лимита' selectOptions={[]} {...field} disabled />}
-                />
-                <Controller
-                    control={control}
-                    name='periodType'
-                    render={({ field }) => (
-                        <WrSelect title='Период расчета лимита' selectOptions={limitPeriodList} {...field} />
-                    )}
-                />
-                <Controller
-                    control={control}
-                    name='periodLen'
-                    render={({ field }) => (
-                        <WrInputField label='Продолжительность периода' title='Продолжительность периода' {...field} />
-                    )}
-                />
-                <Controller
-                    control={control}
-                    name='operationSelectionCode'
-                    render={({ field }) => <WrSelect title='Тип лимита' selectOptions={limitTypeList} {...field} />}
-                />
+                    </FieldsRowGrid3c>
+                    <FieldsRowGrid3c>
+                        <Controller
+                            control={control}
+                            name='sum'
+                            render={({ field }) => (
+                                <WrInputField
+                                    dimension='s'
+                                    label='Сумма лимита'
+                                    title='Сумма лимита'
+                                    placeholder='Введите сумму лиимта'
+                                    {...field}
+                                />
+                            )}
+                        />
 
-                <WrT font='Header/H4'>Иные параметры и ограничения</WrT>
-                <Controller
-                    control={control}
-                    name='operationSelection.operationKind'
-                    render={({ field }) => (
-                        <WrSelect
-                            title='Тип операции'
-                            selectOptions={operationSelectionCodeList}
-                            {...field}
-                            multiple
-                            //@ts-expect-error unknown-type-error
-                            onChange={onMultiSelectChange(field)}
+                        <Controller
+                            control={control}
+                            name='count'
+                            render={({ field }) => (
+                                <WrInputField
+                                    dimension='s'
+                                    label='Количество операций'
+                                    title='Количество операций'
+                                    placeholder='Введите кол-во операций'
+                                    {...field}
+                                />
+                            )}
                         />
-                    )}
-                />
-                <Controller
-                    control={control}
-                    name='operationSelection.terminalType'
-                    render={({ field }) => (
-                        <WrSelect
-                            title='Тип терминала'
-                            selectOptions={terminalTypeList}
-                            {...field}
-                            multiple
-                            //@ts-expect-error unknown-type-error
-                            onChange={onMultiSelectChange(field)}
+
+                        <Controller
+                            control={control}
+                            name='currency'
+                            render={({ field }) => (
+                                <WrSelect
+                                    dimension='s'
+                                    label='Валюта лимита'
+                                    placeholder='Выберите валюту'
+                                    selectOptions={[]}
+                                    {...field}
+                                    disabled
+                                />
+                            )}
                         />
-                    )}
-                />
-                <Controller
-                    control={control}
-                    name='operationSelection.cardEntryMode'
-                    render={({ field }) => (
-                        <WrSelect
-                            title='Способ предъявления карты'
-                            selectOptions={cardEntryModeList}
-                            {...field}
-                            multiple
-                            //@ts-expect-error unknown-type-error
-                            onChange={onMultiSelectChange(field)}
+                    </FieldsRowGrid3c>
+                    <FieldsRowGrid3c>
+                        <Controller
+                            control={control}
+                            name='periodType'
+                            render={({ field }) => (
+                                <WrSelect
+                                    dimension='s'
+                                    label='Период расчета лимита'
+                                    placeholder='Выберите период'
+                                    selectOptions={limitPeriodList}
+                                    {...field}
+                                />
+                            )}
                         />
-                    )}
-                />
-                <Controller
-                    control={control}
-                    name='operationSelection.authenticationMode'
-                    render={({ field }) => (
-                        <WrSelect
-                            title='Способ аутентификации'
-                            selectOptions={authenticationModeList}
-                            {...field}
-                            multiple
-                            //@ts-expect-error unknown-type-error
-                            onChange={onMultiSelectChange(field)}
+                        <Controller
+                            control={control}
+                            name='periodLen'
+                            render={({ field }) => (
+                                <WrInputField
+                                    dimension='s'
+                                    label='Продолжительность периода'
+                                    title='Продолжительность периода'
+                                    placeholder='Введите продолжительность'
+                                    {...field}
+                                />
+                            )}
                         />
-                    )}
-                />
-                <Controller
-                    control={control}
-                    name='operationSelection.mcc'
-                    render={({ field }) => (
-                        <WrSelect
-                            title='Разрешенный код MCC'
-                            selectOptions={[]}
-                            {...field}
-                            disabled
-                            multiple
-                            //@ts-expect-error unknown-type-error
-                            onChange={onMultiSelectChange(field)}
+                        <Controller
+                            control={control}
+                            name='operationSelectionCode'
+                            render={({ field }) => (
+                                <WrSelect
+                                    dimension='s'
+                                    label='Тип лимита'
+                                    placeholder='Выберите тип'
+                                    selectOptions={limitTypeList}
+                                    {...field}
+                                />
+                            )}
                         />
-                    )}
-                />
-                <Controller
-                    control={control}
-                    name='operationSelection.area'
-                    render={({ field }) => (
-                        <WrSelect
-                            title='Регион, в котором выполняется авторизация операции'
-                            selectOptions={[]}
-                            {...field}
-                            disabled
-                            multiple
-                            //@ts-expect-error unknown-type-error
-                            onChange={onMultiSelectChange(field)}
+                    </FieldsRowGrid3c>
+                    <FieldsRowGrid1c>
+                        <WrT font='Header/H6'>Иные параметры и ограничения</WrT>
+                    </FieldsRowGrid1c>
+                    <FieldsRowGrid3c>
+                        <Controller
+                            control={control}
+                            name='operationSelection.operationKind'
+                            render={({ field }) => (
+                                <WrSelect
+                                    label='Тип операции'
+                                    placeholder='Выберите значения'
+                                    dimension='s'
+                                    selectOptions={operationSelectionCodeList}
+                                    {...field}
+                                    multiple
+                                    //@ts-expect-error unknown-type-error
+                                    onChange={onMultiSelectChange(field)}
+                                />
+                            )}
                         />
-                    )}
-                />
-                <Controller
-                    control={control}
-                    name='operationSelection.currency'
-                    render={({ field }) => (
-                        <WrSelect
-                            title='Валюта транзакции'
-                            selectOptions={[]}
-                            {...field}
-                            disabled
-                            multiple
-                            //@ts-expect-error unknown-type-error
-                            onChange={onMultiSelectChange(field)}
+                        <Controller
+                            control={control}
+                            name='operationSelection.terminalType'
+                            render={({ field }) => (
+                                <WrSelect
+                                    label='Тип терминала'
+                                    placeholder='Выберите значения'
+                                    dimension='s'
+                                    selectOptions={terminalTypeList}
+                                    {...field}
+                                    multiple
+                                    //@ts-expect-error unknown-type-error
+                                    onChange={onMultiSelectChange(field)}
+                                />
+                            )}
                         />
-                    )}
-                />
-                <Controller
-                    control={control}
-                    name='limitTypeCode'
-                    render={({ field }) => (
-                        <WrSelect title='Код типа лимита для приоритезации' selectOptions={limitTypeList} {...field} />
-                    )}
-                />
-                <Controller
-                    control={control}
-                    name='limitPriorityInType'
-                    render={({ field }) => (
-                        //@ts-expect-error unknown-type-error
-                        <WrSelect
-                            title='Приоритетность лимита в рамках кода типа лимита'
-                            selectOptions={[]}
-                            {...field}
-                            disabled
+                        <Controller
+                            control={control}
+                            name='operationSelection.cardEntryMode'
+                            render={({ field }) => (
+                                <WrSelect
+                                    label='Способ предъявления карты'
+                                    placeholder='Выберите значения'
+                                    dimension='s'
+                                    selectOptions={cardEntryModeList}
+                                    {...field}
+                                    multiple
+                                    //@ts-expect-error unknown-type-error
+                                    onChange={onMultiSelectChange(field)}
+                                />
+                            )}
                         />
-                    )}
-                />
-                <Controller
-                    control={control}
-                    name='reverseType'
-                    render={({ field }) => (
-                        <WrSelect
-                            title='Действия со счетчиками лимитов при возвратной операции'
-                            selectOptions={limitReverseTypeList}
-                            {...field}
+                    </FieldsRowGrid3c>
+                    <FieldsRowGrid3c>
+                        <Controller
+                            control={control}
+                            name='operationSelection.authenticationMode'
+                            render={({ field }) => (
+                                <WrSelect
+                                    label='Способ аутентификации'
+                                    placeholder='Выберите значения'
+                                    dimension='s'
+                                    selectOptions={authenticationModeList}
+                                    {...field}
+                                    multiple
+                                    //@ts-expect-error unknown-type-error
+                                    onChange={onMultiSelectChange(field)}
+                                />
+                            )}
                         />
-                    )}
-                />
-                <Controller
-                    control={control}
-                    name='comment'
-                    render={({ field }) => <WrInputField label='Основание' title='Основание' {...field} />}
-                />
+                    </FieldsRowGrid3c>
+                    <FieldsRowGrid1c>
+                        <Controller
+                            control={control}
+                            name='operationSelection.mcc'
+                            render={({ field }) => (
+                                <WrSelect
+                                    label='Разрешенный код MCC'
+                                    placeholder='Выберите значения'
+                                    dimension='s'
+                                    selectOptions={[]}
+                                    {...field}
+                                    disabled
+                                    multiple
+                                    //@ts-expect-error unknown-type-error
+                                    onChange={onMultiSelectChange(field)}
+                                />
+                            )}
+                        />
+                    </FieldsRowGrid1c>
+                    <FieldsRowGrid2c>
+                        <Controller
+                            control={control}
+                            name='operationSelection.area'
+                            render={({ field }) => (
+                                <WrSelect
+                                    label='Регион, в котором выполняется авторизация операции'
+                                    placeholder='Выберите регион'
+                                    dimension='s'
+                                    selectOptions={[]}
+                                    {...field}
+                                    disabled
+                                    multiple
+                                    //@ts-expect-error unknown-type-error
+                                    onChange={onMultiSelectChange(field)}
+                                />
+                            )}
+                        />
+                        <Controller
+                            control={control}
+                            name='operationSelection.currency'
+                            render={({ field }) => (
+                                <WrSelect
+                                    label='Валюта транзакции'
+                                    placeholder='Выберите значения'
+                                    dimension='s'
+                                    selectOptions={[]}
+                                    {...field}
+                                    disabled
+                                    multiple
+                                    //@ts-expect-error unknown-type-error
+                                    onChange={onMultiSelectChange(field)}
+                                />
+                            )}
+                        />
+                    </FieldsRowGrid2c>
+                    <FieldsRowGrid3c>
+                        <Controller
+                            control={control}
+                            name='limitTypeCode'
+                            render={({ field }) => (
+                                <WrSelect
+                                    label='Код типа лимита для приоритезации'
+                                    placeholder='Выберите значение'
+                                    dimension='s'
+                                    selectOptions={limitTypeList}
+                                    {...field}
+                                />
+                            )}
+                        />
+                        <Controller
+                            control={control}
+                            name='limitPriorityInType'
+                            render={({ field }) => (
+                                //@ts-expect-error unknown-type-error
+                                <WrSelect
+                                    label='Приоритетность лимита в рамках кода типа лимита'
+                                    placeholder='Выберите значение'
+                                    dimension='s'
+                                    selectOptions={[]}
+                                    {...field}
+                                    disabled
+                                />
+                            )}
+                        />
+                    </FieldsRowGrid3c>
+                    <FieldsRowGrid1c>
+                        <Controller
+                            control={control}
+                            name='reverseType'
+                            render={({ field }) => (
+                                <WrSelect
+                                    label='Действия со счетчиками лимитов при возвратной операции'
+                                    placeholder='Выберите значение'
+                                    dimension='s'
+                                    selectOptions={limitReverseTypeList}
+                                    {...field}
+                                />
+                            )}
+                        />
+                    </FieldsRowGrid1c>
+                    <FieldsRowGrid1c>
+                        <Controller
+                            control={control}
+                            name='comment'
+                            render={({ field }) => (
+                                <WrInputField
+                                    dimension='s'
+                                    label='Основание'
+                                    placeholder='Введите основание'
+                                    title='Основание'
+                                    {...field}
+                                />
+                            )}
+                        />
+                    </FieldsRowGrid1c>
+                </FieldsContainer>
             </WrModalContent>
             <WrModalButtonPanel>
                 <WrButton type='submit'>Установить Лимит</WrButton>

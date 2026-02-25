@@ -24,7 +24,13 @@ export const LimitlModal: FC = () => {
     }
 
     return limitId ? (
-        <WrModal onClose={onClose} aria-labelledby='modal-title' closeOnOutsideClick closeOnEscapeKeyDown>
+        <WrModal
+            onClose={onClose}
+            aria-labelledby='modal-title'
+            closeOnOutsideClick
+            closeOnEscapeKeyDown
+            style={{ width: '80%' }}
+        >
             <WrModalTitle id='modal-title'>
                 {limitId === 'new' ? 'Установка лимита' : 'Редактировать лимит'}
             </WrModalTitle>
