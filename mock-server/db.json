@@ -294,6 +294,118 @@
         "id": "123",
         "status": "COMPLETED"
     },
+    "dictionaries": {
+        "mcc": [
+            {
+                "isActive": true,
+                "version": 1,
+                "upDate": "2025-03-25T14:30:00Z",
+                "value": "9390",
+                "codeVisa": "N",
+                "codeMC": "N",
+                "codeAE": "N",
+                "codeUp": "N",
+                "codeSbp": "Y",
+                "name": "Платежи на ЕКС в ГИС ЕПГУ",
+                "nameEng": "Payments to EKS in GIS EPGU",
+                "description": "Категория для оплаты услуг через Единую карту сотрудника (ЕКС) в рамках Государственной информационной системы Единого портала государственных услуг (ГИС ЕПГУ).",
+                "isMoto": "Y",
+                "isProductPos": "N",
+                "isIrfPos": "N",
+                "isHrPos": "N",
+                "isDobPos": "N",
+                "isLicencePos": "N",
+                "isProductEcom": "N",
+                "isIrfEcom": "N",
+                "isHrEcom": "N",
+                "isDobEcom": "N",
+                "isLicenceEcom": "N",
+                "isProductSbp": "Y",
+                "extIsActive": "Y"
+            },
+            {
+                "isActive": true,
+                "version": 1,
+                "upDate": "2025-03-25T14:30:00Z",
+                "value": "9391",
+                "codeVisa": "N",
+                "codeMC": "N",
+                "codeAE": "N",
+                "codeUp": "N",
+                "codeSbp": "Y",
+                "name": "Платежи на ЕКС в ГИС ЕПГУ",
+                "nameEng": "Payments to EKS in GIS EPGU",
+                "description": "Категория для оплаты услуг через Единую карту сотрудника (ЕКС) в рамках Государственной информационной системы Единого портала государственных услуг (ГИС ЕПГУ).",
+                "isMoto": "Y",
+                "isProductPos": "N",
+                "isIrfPos": "N",
+                "isHrPos": "N",
+                "isDobPos": "N",
+                "isLicencePos": "N",
+                "isProductEcom": "N",
+                "isIrfEcom": "N",
+                "isHrEcom": "N",
+                "isDobEcom": "N",
+                "isLicenceEcom": "N",
+                "isProductSbp": "Y",
+                "extIsActive": "Y"
+            }
+        ],
+        "okv": [
+            {
+                "isActive": true,
+                "version": 72,
+                "upDate": "2025-03-25T14:30:00Z",
+                "value": "932",
+                "id": "455",
+                "code": "310",
+                "isoLat3": "ZWL",
+                "nameRus": "ДОЛЛАР ЗИМБАБВЕ",
+                "nameCou": "ЗИМБАБВЕ",
+                "nameCou1": "",
+                "nameCou2": "",
+                "nameCou3": "",
+                "cbDate": "25.06.2024",
+                "ceDate": "31.12.2099"
+            },
+            {
+                "isActive": true,
+                "version": 72,
+                "upDate": "2025-03-25T14:30:00Z",
+                "value": "931",
+                "id": "455",
+                "code": "310",
+                "isoLat3": "ZWL",
+                "nameRus": "ДОЛЛАР ЗИМБАБВЕ",
+                "nameCou": "ЗИМБАБВЕ",
+                "nameCou1": "",
+                "nameCou2": "",
+                "nameCou3": "",
+                "cbDate": "25.06.2024",
+                "ceDate": "31.12.2099"
+            }
+        ],
+        "oksm": [
+            {
+                "isActive": true,
+                "version": 72,
+                "upDate": "2025-03-25T14:30:00Z",
+                "value": "643",
+                "name": "Российская Федерация",
+                "alphaTwo": "RU",
+                "alphaThree": "RUS"
+            },
+            {
+                "isActive": true,
+                "version": 72,
+                "upDate": "2025-03-25T14:30:00Z",
+                "value": "644",
+                "name": "Российская Федерация",
+                "alphaTwo": "RU",
+                "alphaThree": "RUS"
+            }
+        ]
+    },
     "error": [
         {
             "code": "ERR_001",

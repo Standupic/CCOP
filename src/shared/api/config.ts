@@ -16,6 +16,9 @@ export enum API_URLS {
     OPERATIONS_SEARCH = `/operations/search`,
     GET_OPERATION_BY_ID = `/operations/:operationId`,
     REVERSAL = `/operations/:operationId/reversal/execute`,
+    DICT_MCC = '/dictionaries/mcc',
+    DICT_OKV = '/dictionaries/okv',
+    DICT_OKSM = '/dictionaries/oksm',
 }
 
 type ApiUrlsNames = keyof typeof API_URLS;
@@ -54,6 +57,12 @@ export function getApiUrl(apiUrlName: ApiUrlsNames, id?: string): string {
         case 'REVERSAL':
             if (!id) throw new Error('ID is required for REVERSAL');
             return API_URLS.REVERSAL.replace(':operationId', id);
+        case 'DICT_MCC':
+            return API_URLS.DICT_MCC;
+        case 'DICT_OKV':
+            return API_URLS.DICT_OKV;
+        case 'DICT_OKSM':
+            return API_URLS.DICT_OKSM;
     }
 
     throw new Error(`Передан некорректный аргумент для формирования API URL ${apiUrlName}`);
@@ -69,4 +78,7 @@ export enum QUERY_KEYS {
     OPERATIONS_CARD_DETAILS = 'operationsCardDetails',
     TASK = 'task',
     ROLES = 'roles',
+    DICT_MCC = 'mcc',
+    DICT_OKV = 'okv',
+    DICT_OKSM = 'oksm',
 }

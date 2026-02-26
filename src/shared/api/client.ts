@@ -5,6 +5,9 @@ import type {
     CardDetailDto,
     CardSearchQueryDto,
     CardSearchResultDto,
+    DictionaryMccDto,
+    DictionaryOksmDto,
+    DictionaryOkvDto,
     FormsConfigurationDto,
     LimitDetailDto,
     LimitSearchQueryDto,
@@ -184,6 +187,33 @@ const completeTask = async (id: string): Promise<TaskDto> => {
     }
 };
 
+const getDictMcc = async (): Promise<DictionaryMccDto[]> => {
+    try {
+        const response: AxiosResponse<DictionaryMccDto[]> = await apiAxiosClient.get(getApiUrl('DICT_MCC'));
+        return response.data;
+    } catch (error) {
+        throw new Error(`Ошибка во время получения справочника MCC: ${error}`);
+    }
+};
+
+const getDictOkv = async (): Promise<DictionaryOkvDto[]> => {
+    try {
+        const response: AxiosResponse<DictionaryOkvDto[]> = await apiAxiosClient.get(getApiUrl('DICT_OKV'));
+        return response.data;
+    } catch (error) {
+        throw new Error(`Ошибка во время получения справочника валют: ${error}`);
+    }
+};
+
+const getDictOksm = async (): Promise<DictionaryOksmDto[]> => {
+    try {
+        const response: AxiosResponse<DictionaryOksmDto[]> = await apiAxiosClient.get(getApiUrl('DICT_OKSM'));
+        return response.data;
+    } catch (error) {
+        throw new Error(`Ошибка во время получения справочника стран: ${error}`);
+    }
+};
+
 export const apiClient = {
     searchCards,
     fetchCardDetailsById,
@@ -196,4 +226,7 @@ export const apiClient = {
     getTask,
     completeTask,
     addLimit,
+    getDictMcc,
+    getDictOkv,
+    getDictOksm,
 };
