@@ -15,6 +15,7 @@ export type AddLimitFormDto = Pick<
     | 'limitPriorityInType'
     | 'reverseType'
     | 'comment'
+    | 'cardId'
 > & {
     level?: string[];
 };

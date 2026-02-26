@@ -1,6 +1,8 @@
+import { useQueryClient } from '@tanstack/react-query';
 import React from 'react';
 import type { ControllerRenderProps, SubmitHandler } from 'react-hook-form';
 import { Controller, useForm } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
 import {
     authenticationModeList,
     cardEntryModeList,
@@ -11,9 +13,11 @@ import {
     operationSelectionCodeList,
     terminalTypeList,
 } from 'src/shared/constants/enumLists';
-import type { AddLimitFormDto } from 'src/shared/store/useAddLimitStore';
+import { type AddLimitFormDto, useAddLimitStore } from 'src/shared/store/useAddLimitStore';
 import styled from 'styled-components';
 
+import { QUERY_KEYS } from '~/shared/api/config';
+import useAddLimit from '~/shared/api/useAddLimit';
 import { WrButton, WrInputField, WrModalButtonPanel, WrModalContent, WrSelect, WrT } from '~/shared/ui/AdmiralWrappers';
 
 const FieldsContainer = styled.div`
@@ -44,13 +48,26 @@ const FieldsRowGrid1c = styled.div`
     gap: 24px;
 `;
 
-export const AddLimitForm = (): JSX.Element => {
+interface AddLimitFormProps {
+    onClose: () => void;
+}
+
+export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
+    const { cardId } = useParams();
     const { control, handleSubmit } = useForm<AddLimitFormDto>({
         mode: 'onBlur',
+        defaultValues: { cardId },
     });
 
+    const [setFilter] = useAddLimitStore((state) => [state.setFilter]);
+    const { mutate } = useAddLimit();
+    const queryClient = useQueryClient();
+
     const onSubmit: SubmitHandler<AddLimitFormDto> = (data) => {
-        console.log(data);
+        setFilter(data);
+        mutate();
+        onClose();
+        queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.LIMITS] });
     };
 
     const onMultiSelectChange = (field: ControllerRenderProps) => {
@@ -68,13 +85,17 @@ export const AddLimitForm = (): JSX.Element => {
                         <Controller
                             control={control}
                             name='level'
-                            render={({ field }) => (
+                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
+                            render={({ field, fieldState }) => (
                                 <WrSelect
                                     dimension='s'
                                     label='Уровень применения лимита'
                                     placeholder='Выберите значение'
                                     selectOptions={limitLevelList}
+                                    required
                                     {...field}
+                                    status={fieldState.error ? 'error' : undefined}
+                                    extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
                             )}
                         />
@@ -83,13 +104,17 @@ export const AddLimitForm = (): JSX.Element => {
                         <Controller
                             control={control}
                             name='sum'
-                            render={({ field }) => (
+                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
+                            render={({ field, fieldState }) => (
                                 <WrInputField
                                     dimension='s'
                                     label='Сумма лимита'
                                     title='Сумма лимита'
                                     placeholder='Введите сумму лиимта'
+                                    required
                                     {...field}
+                                    status={fieldState.error ? 'error' : undefined}
+                                    extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
                             )}
                         />
@@ -97,13 +122,17 @@ export const AddLimitForm = (): JSX.Element => {
                         <Controller
                             control={control}
                             name='count'
-                            render={({ field }) => (
+                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
+                            render={({ field, fieldState }) => (
                                 <WrInputField
                                     dimension='s'
                                     label='Количество операций'
                                     title='Количество операций'
                                     placeholder='Введите кол-во операций'
+                                    required
                                     {...field}
+                                    status={fieldState.error ? 'error' : undefined}
+                                    extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
                             )}
                         />
@@ -111,14 +140,18 @@ export const AddLimitForm = (): JSX.Element => {
                         <Controller
                             control={control}
                             name='currency'
-                            render={({ field }) => (
+                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
+                            render={({ field, fieldState }) => (
                                 <WrSelect
                                     dimension='s'
                                     label='Валюта лимита'
                                     placeholder='Выберите валюту'
                                     selectOptions={[]}
+                                    required
                                     {...field}
                                     disabled
+                                    status={fieldState.error ? 'error' : undefined}
+                                    extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
                             )}
                         />
@@ -127,39 +160,51 @@ export const AddLimitForm = (): JSX.Element => {
                         <Controller
                             control={control}
                             name='periodType'
-                            render={({ field }) => (
+                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
+                            render={({ field, fieldState }) => (
                                 <WrSelect
                                     dimension='s'
                                     label='Период расчета лимита'
                                     placeholder='Выберите период'
                                     selectOptions={limitPeriodList}
+                                    required
                                     {...field}
+                                    status={fieldState.error ? 'error' : undefined}
+                                    extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
                             )}
                         />
                         <Controller
                             control={control}
                             name='periodLen'
-                            render={({ field }) => (
+                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
+                            render={({ field, fieldState }) => (
                                 <WrInputField
                                     dimension='s'
                                     label='Продолжительность периода'
                                     title='Продолжительность периода'
                                     placeholder='Введите продолжительность'
+                                    required
                                     {...field}
+                                    status={fieldState.error ? 'error' : undefined}
+                                    extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
                             )}
                         />
                         <Controller
                             control={control}
                             name='operationSelectionCode'
-                            render={({ field }) => (
+                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
+                            render={({ field, fieldState }) => (
                                 <WrSelect
                                     dimension='s'
                                     label='Тип лимита'
                                     placeholder='Выберите тип'
                                     selectOptions={limitTypeList}
+                                    required
                                     {...field}
+                                    status={fieldState.error ? 'error' : undefined}
+                                    extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
                             )}
                         />
@@ -171,48 +216,60 @@ export const AddLimitForm = (): JSX.Element => {
                         <Controller
                             control={control}
                             name='operationSelection.operationKind'
-                            render={({ field }) => (
+                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
+                            render={({ field, fieldState }) => (
                                 <WrSelect
                                     label='Тип операции'
                                     placeholder='Выберите значения'
                                     dimension='s'
                                     selectOptions={operationSelectionCodeList}
+                                    required
                                     {...field}
                                     multiple
                                     //@ts-expect-error unknown-type-error
                                     onChange={onMultiSelectChange(field)}
+                                    status={fieldState.error ? 'error' : undefined}
+                                    extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
                             )}
                         />
                         <Controller
                             control={control}
                             name='operationSelection.terminalType'
-                            render={({ field }) => (
+                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
+                            render={({ field, fieldState }) => (
                                 <WrSelect
                                     label='Тип терминала'
                                     placeholder='Выберите значения'
                                     dimension='s'
                                     selectOptions={terminalTypeList}
+                                    required
                                     {...field}
                                     multiple
                                     //@ts-expect-error unknown-type-error
                                     onChange={onMultiSelectChange(field)}
+                                    status={fieldState.error ? 'error' : undefined}
+                                    extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
                             )}
                         />
                         <Controller
                             control={control}
                             name='operationSelection.cardEntryMode'
-                            render={({ field }) => (
+                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
+                            render={({ field, fieldState }) => (
                                 <WrSelect
                                     label='Способ предъявления карты'
                                     placeholder='Выберите значения'
                                     dimension='s'
                                     selectOptions={cardEntryModeList}
+                                    required
                                     {...field}
                                     multiple
                                     //@ts-expect-error unknown-type-error
                                     onChange={onMultiSelectChange(field)}
+                                    status={fieldState.error ? 'error' : undefined}
+                                    extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
                             )}
                         />
@@ -221,16 +278,20 @@ export const AddLimitForm = (): JSX.Element => {
                         <Controller
                             control={control}
                             name='operationSelection.authenticationMode'
-                            render={({ field }) => (
+                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
+                            render={({ field, fieldState }) => (
                                 <WrSelect
                                     label='Способ аутентификации'
                                     placeholder='Выберите значения'
                                     dimension='s'
                                     selectOptions={authenticationModeList}
+                                    required
                                     {...field}
                                     multiple
                                     //@ts-expect-error unknown-type-error
                                     onChange={onMultiSelectChange(field)}
+                                    status={fieldState.error ? 'error' : undefined}
+                                    extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
                             )}
                         />
@@ -239,17 +300,21 @@ export const AddLimitForm = (): JSX.Element => {
                         <Controller
                             control={control}
                             name='operationSelection.mcc'
-                            render={({ field }) => (
+                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
+                            render={({ field, fieldState }) => (
                                 <WrSelect
                                     label='Разрешенный код MCC'
                                     placeholder='Выберите значения'
                                     dimension='s'
                                     selectOptions={[]}
+                                    required
                                     {...field}
                                     disabled
                                     multiple
                                     //@ts-expect-error unknown-type-error
                                     onChange={onMultiSelectChange(field)}
+                                    status={fieldState.error ? 'error' : undefined}
+                                    extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
                             )}
                         />
@@ -258,34 +323,42 @@ export const AddLimitForm = (): JSX.Element => {
                         <Controller
                             control={control}
                             name='operationSelection.area'
-                            render={({ field }) => (
+                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
+                            render={({ field, fieldState }) => (
                                 <WrSelect
                                     label='Регион, в котором выполняется авторизация операции'
                                     placeholder='Выберите регион'
                                     dimension='s'
                                     selectOptions={[]}
+                                    required
                                     {...field}
                                     disabled
                                     multiple
                                     //@ts-expect-error unknown-type-error
                                     onChange={onMultiSelectChange(field)}
+                                    status={fieldState.error ? 'error' : undefined}
+                                    extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
                             )}
                         />
                         <Controller
                             control={control}
                             name='operationSelection.currency'
-                            render={({ field }) => (
+                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
+                            render={({ field, fieldState }) => (
                                 <WrSelect
                                     label='Валюта транзакции'
                                     placeholder='Выберите значения'
                                     dimension='s'
                                     selectOptions={[]}
+                                    required
                                     {...field}
                                     disabled
                                     multiple
                                     //@ts-expect-error unknown-type-error
                                     onChange={onMultiSelectChange(field)}
+                                    status={fieldState.error ? 'error' : undefined}
+                                    extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
                             )}
                         />
@@ -345,6 +418,7 @@ export const AddLimitForm = (): JSX.Element => {
                                     label='Основание'
                                     placeholder='Введите основание'
                                     title='Основание'
+                                    required
                                     {...field}
                                 />
                             )}
@@ -353,7 +427,9 @@ export const AddLimitForm = (): JSX.Element => {
                 </FieldsContainer>
             </WrModalContent>
             <WrModalButtonPanel>
-                <WrButton type='submit'>Установить Лимит</WrButton>
+                <WrButton dimension='s' type='submit'>
+                    Установить Лимит
+                </WrButton>
             </WrModalButtonPanel>
         </form>
     );

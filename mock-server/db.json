@@ -121,6 +121,77 @@
                 "dateModify": "2023-01-01T00:00:00Z"
             },
             "currency": "RUB"
+        },
+        {
+            "level": "PRODUCT_INSTANCE",
+            "sum": "123",
+            "count": "123",
+            "periodType": "YEAR",
+            "periodLen": "2",
+            "operationSelectionCode": "CASH_POS_VTB",
+            "operationSelection": {
+                "operationKind": ["CASH_POS_VTB", "RETAIL_POS"],
+                "terminalType": ["Ecom", "Man"],
+                "cardEntryMode": ["ECommerce", "ECommerceIcc"],
+                "authenticationMode": ["3DS_w/o_CVV", "w/o_3DS"]
+            },
+            "limitTypeCode": "CASH_POS_VTB",
+            "reverseType": "SUM_RESTORE_COUNT_RESTORE",
+            "comment": "qweqweqew",
+            "limitId": "1azt4mvxp"
+        },
+        {
+            "level": "PRODUCT_INSTANCE",
+            "sum": "123",
+            "count": "123",
+            "periodType": "YEAR",
+            "periodLen": "2",
+            "operationSelectionCode": "CASH_POS_VTB",
+            "operationSelection": {
+                "operationKind": ["CASH_POS_VTB", "RETAIL_POS"],
+                "terminalType": ["Ecom", "Man"],
+                "cardEntryMode": ["ECommerce", "ECommerceIcc"],
+                "authenticationMode": ["3DS_w/o_CVV", "w/o_3DS"]
+            },
+            "limitTypeCode": "CASH_POS_VTB",
+            "reverseType": "SUM_RESTORE_COUNT_RESTORE",
+            "comment": "qweqweqew",
+            "limitId": "3xw1disae"
+        },
+        {
+            "cardId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
+            "level": "PRODUCT_INSTANCE",
+            "sum": "123",
+            "operationSelectionCode": "CASH",
+            "operationSelection": {
+                "terminalType": ["Ecom", "Pos"],
+                "cardEntryMode": ["ECommerceIcc", "Fallback"],
+                "authenticationMode": ["3DS_w/o_CVV", "w/o_3DS"]
+            },
+            "limitTypeCode": "CASH_POS_VTB",
+            "comment": "tre",
+            "limitId": "jc5hwpngn"
+        },
+        {
+            "cardId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
+            "level": "CLIENT",
+            "sum": "123123",
+            "count": "12123",
+            "periodType": "SINGLE",
+            "operationSelection": {
+                "operationKind": ["RETAIL_ECOM"],
+                "terminalType": ["Pos"],
+                "cardEntryMode": ["ECommerceIcc", "Fallback"],
+                "authenticationMode": ["w/o_3DS"]
+            },
+            "limitTypeCode": "RETAIL_POS",
+            "limitId": "f2n4ztwo2"
+        },
+        {
+            "cardId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
+            "level": "GROUP",
+            "operationSelection": {},
+            "limitId": "wfxbsk86d"
         }
     ],
     "limitDetails": {

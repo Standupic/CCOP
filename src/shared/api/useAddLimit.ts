@@ -3,6 +3,7 @@ import { useMutation } from '@tanstack/react-query';
 
 import type { LimitDetailDto } from '../model';
 import { useAddLimitStore } from '../store/useAddLimitStore';
+import { filterUndefined } from '../utils/dataUtils';
 import { apiClient } from './client';
 
 const useAddLimit = (): UseMutationResult<LimitDetailDto, unknown, void, unknown> => {
@@ -13,7 +14,7 @@ const useAddLimit = (): UseMutationResult<LimitDetailDto, unknown, void, unknown
             if (!filter) {
                 throw new Error('');
             }
-            return apiClient.addLimit(filter);
+            return apiClient.addLimit(filterUndefined(filter));
         },
         cacheTime: Infinity,
         retry: false,
