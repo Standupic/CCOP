@@ -111,6 +111,43 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorList'
 
+  # Смена статуса карты (блокировка карты)
+  /cards/{cardId}/status:
+    post:
+      tags:
+        - ccop-m131-lan-hms-bff
+      summary: Изменение статуса карты
+      operationId: setCardStatus
+      parameters:
+        - $ref: '#/components/parameters/cardId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SetCardStatusQueryDto'
+      responses:
+        '200':
+          description: Результат публикации нового статуса карты
+        '400':
+          description: Ошибка форматно-логического контроля
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorList'
+        '404':
+          description: Карта не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorList'
+        '500':
+          description: Серверная ошибка
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorList'
+
   /limits/search:
     post:
       tags:
@@ -314,6 +351,7 @@ paths:
       tags:
         - ccop-m131-lan-hms-bff
       summary: Отмена операции
+      operationId: operationReversalExecute
       parameters:
         - $ref: '#/components/parameters/operationId'
       requestBody:
@@ -328,7 +366,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ReversalExecutResultDto'
+                $ref: '#/components/schemas/ReversalExecuteResultDto'
         '400':
           description: Ошибка форматно-логического контроля
           content:
@@ -336,6 +374,97 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorList'
         '404':
+          description: Операция не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorList'
+        '500':
+          description: Серверная ошибка
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorList'
+
+  # Справочники
+  /dictionaries/mcc:
+    get:
+      summary: Получить список всех записей справочника 084 - MCC (Коды видов деятельности торговых точек на территории РФ)
+      description: Возвращает массив объектов MCC с детальной информацией по каждому коду.
+      operationId: getMccDictionary
+      tags:
+        - ccop-m131-lan-hms-bff
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: array
+                maxItems: 100000
+                items:
+                  $ref: '#/components/schemas/DictionaryMccDto'
+        '400':
+          description: Операция не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorList'
+        '500':
+          description: Серверная ошибка
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorList'
+
+  /dictionaries/okv:
+    get:
+      summary: Получить список записей справочника 012 - OKV (Общероссийский классификатор валют)
+      description: Возвращает массив объектов валют с детальной информацией.
+      operationId: getOkvDictionary
+      tags:
+        - ccop-m131-lan-hms-bff
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: array
+                maxItems: 100000
+                items:
+                  $ref: '#/components/schemas/DictionaryOkvDto'
+        '400':
+          description: Операция не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorList'
+        '500':
+          description: Серверная ошибка
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorList'
+
+  /dictionaries/oksm:
+    get:
+      summary: Получить список записей справочника 014 (Общероссийский классификатор стран мира (ОКСМ))
+      description: Возвращает массив объектов стран с детальной информацией.
+      operationId: getOksmDictionary
+      tags:
+         - ccop-m131-lan-hms-bff
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: array
+                maxItems: 100000
+                items:
+                  $ref: '#/components/schemas/DictionaryOksmDto'
+        '400':
           description: Операция не найдена
           content:
             application/json:
@@ -518,6 +647,10 @@ components:
           example: "01/39"
         status:
           $ref: '#/components/schemas/CardStatusEnum'
+        comment:
+          type: string
+          maxLength: 255
+          description: Основание изменения параметров (заполняется сотрудником вручную)
         openingDate:
           type: string
           format: date
@@ -808,6 +941,19 @@ components:
         - BY_ACTION_OR_REQUEST  # активация при совершении операции с пин-кодом в банкомате или по запросу
       example: IMMEDIATELY
 
+    # Управление параметрами карты
+    SetCardStatusQueryDto:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          $ref: '#/components/schemas/CardStatusEnum'
+        comment:
+          type: string
+          maxLength: 255
+          description: Основание изменения параметров (заполняется сотрудником вручную)
+
     # Лимиты по карте
     LimitSearchQueryDto:
       type: object
@@ -1042,7 +1188,7 @@ components:
           maxLength: 5
           description: Валюта лимита
         dateModify:
-          type: date-time
+          type: string
           description: Дата изменений
         reverseType:
           $ref: '#/components/schemas/LimitReverseTypeEnum'
@@ -1124,7 +1270,7 @@ components:
           maximum: 2147483000
           description: Израсходованное количество операций
         dateModify:
-          type: date-time
+          type: string
           description: Дата последнего изменения счетчика лимитов
 
     LimitOperationSelectionDto:
@@ -1209,7 +1355,7 @@ components:
           $ref: '#/components/schemas/PaginationDto'
 
     OperationFilterDto:
-      type: objectSortingDto
+      type: object
       additionalProperties: false
       properties:
         cardId:
@@ -1324,6 +1470,7 @@ components:
           example: "APPROVED"
         transactionKind:
           type: string
+          maxLength: 255
           description: Тип транзакции
           example: "Cash"
         isReversalTransaction:
@@ -1331,10 +1478,8 @@ components:
           description: Транзакция является реверсом (реверсирует другую транзакцию)
           example: true
         transactionAmount:
-          description: Исходная сумма транзакции в валюте обслуживания
           $ref: '#/components/schemas/MoneyDto'
         transactionClearingAmount:
-          description: Сумма транзакции в валюте обработки
           $ref: '#/components/schemas/MoneyDto'
 
     OperationDetailDto:
@@ -1342,7 +1487,6 @@ components:
       additionalProperties: false
       required:
         - operationId
-        - financialInstructionStatus
         - tokenKind
         - transactionKind
       properties:
@@ -1604,11 +1748,11 @@ components:
       type: string
       description: Статус входящего финансового сообщения карточной операции клиента ЮЛ
       enum:
-        - APPROVED
+        - EXECUTED
         - PROCESSING
-        - RECEIVED
+        - NEW
         - REJECTED
-        - SYSTEM_ERROR
+        - ERROR
       example: APPROVED
 
     FinancialInstructionStatusEnum:
@@ -1632,6 +1776,7 @@ components:
           $ref: '#/components/schemas/TransactionAmountDto'
         reversalReasonDescription:
           type: string
+          maxLength: 255
           description: Обоснование реверсала
           example: В рамках задачи
 
@@ -1640,22 +1785,279 @@ components:
       properties:
         value:
           type: string
+          maxLength: 255
           description: Сумма оригинальной транзакции/Сумма реверсала
           example: 500000.00
         currency:
           type: string
+          maxLength: 5
           description: Валюта оригинальной транзакции/Валюта реверсала
           example: RUB
 
-    #ReversalExecutResult
-    ReversalExecutResultDto:
+    ReversalExecuteResultDto:
       type: object
       description: Успешный ответ
       properties:
         operationId:
           type: string
+          maxLength: 255
           description: Идентификатор операции, к которой добавили Комментарий
           example: 22ad7fa9-9a60-4f45-8df3-aa8b885f7880
+
+    # Справочники
+    DictionaryMccDto:
+      type: object
+      description: Элемент справочника MCC
+      required:
+        - isActive
+        - version
+        - upDate
+        - value
+      properties:
+        isActive:
+          type: boolean
+          description: Статус актуальности данной записи
+          example: true
+        version:
+          type: integer
+          description: Версия данной записи
+          example: 1
+        upDate:
+          type: string
+          format: date-time
+          description: Дата и время изменения записи (в UTC, формат ISO 8601)
+          example: "2025-03-25T14:30:00Z"
+        value:
+          type: string
+          maxLength: 255
+          description: Код MCC (основной)
+          example: "9390"
+        codeVisa:
+          type: string
+          maxLength: 255
+          description: Код Visa
+          example: "N"
+        codeMC:
+          type: string
+          maxLength: 255
+          description: Код MasterCard
+          example: "N"
+        codeAE:
+          type: string
+          maxLength: 255
+          description: Код American Express
+          example: "N"
+        codeUp:
+          type: string
+          maxLength: 255
+          description: Код UnionPay
+          example: "N"
+        codeSbp:
+          type: string
+          maxLength: 255
+          description: Код СБП
+          example: "N"
+        name:
+          type: string
+          maxLength: 255
+          description: Наименование на русском языке
+          example: "Платежи на ЕКС в ГИС ЕПГУ"
+        nameEng:
+          type: string
+          maxLength: 255
+          description: Наименование на английском языке
+          example: "N"
+        description:
+          type: string
+          maxLength: 5000
+          description: Описание категории
+          example: "Eating places and restaurants"
+        isMoto:
+          type: string
+          maxLength: 255
+          description: Признак MOTO (Mail Order/Telephone Order)
+          example: "Y"
+        isProductPos:
+          type: string
+          maxLength: 255
+          description: Признак Product POS
+          example: "N"
+        isIrfPos:
+          type: string
+          maxLength: 255
+          description: Признак IRF POS
+          example: "N"
+        isHrPos:
+          type: string
+          maxLength: 255
+          description: Признак HR POS
+          example: "N"
+        isDobPos:
+          type: string
+          maxLength: 255
+          description: Признак DOB POS
+          example: "N"
+        isLicencePos:
+          type: string
+          maxLength: 255
+          description: Признак Licence POS
+          example: "N"
+        isProductEcom:
+          type: string
+          maxLength: 255
+          description: Признак Product Ecom
+          example: "N"
+        isIrfEcom:
+          type: string
+          maxLength: 255
+          description: Признак IRF Ecom
+          example: "N"
+        isHrEcom:
+          type: string
+          maxLength: 255
+          description: Признак HR Ecom
+          example: "N"
+        isDobEcom:
+          type: string
+          maxLength: 255
+          description: Признак DOB Ecom
+          example: "N"
+        isLicenceEcom:
+          type: string
+          maxLength: 255
+          description: Признак Licence Ecom
+          example: "N"
+        isProductSbp:
+          type: string
+          maxLength: 255
+          description: Признак Product SBP
+          example: "N"
+        extIsActive:
+          type: string
+          maxLength: 255
+          description: Признак активности (из внешней системы)
+          example: "Y"
+
+    DictionaryOkvDto:
+      type: object
+      description: Элемент справочника валют (OKV)
+      required:
+        - isActive
+        - version
+        - upDate
+        - value
+      properties:
+        isActive:
+          type: boolean
+          description: Статус актуальности данной записи
+          example: true
+        version:
+          type: integer
+          description: Версия данной записи
+          example: 72
+        upDate:
+          type: string
+          format: date-time
+          description: Дата и время изменения записи (в UTC, формат ISO 8601)
+          example: "2025-03-25T14:30:00Z"
+        value:
+          type: string
+          maxLength: 255
+          description: Код валюты (основной)
+          example: "932"
+        id:
+          type: string
+          maxLength: 255
+          description: Внутренний уникальный код записи (строковый идентификатор)
+          example: "455"
+        code:
+          type: string
+          maxLength: 255
+          description: Внутренний код - уникальный номер позиции классификатора
+          example: "310"
+        isoLat3:
+          type: string
+          maxLength: 255
+          description: Буквенный код валюты (трехбуквенный)
+          example: "ZWL"
+        nameRus:
+          type: string
+          maxLength: 255
+          description: Наименование валюты на русском языке
+          example: "ДОЛЛАР ЗИМБАБВЕ"
+        nameCou:
+          type: string
+          maxLength: 255
+          description: Краткое наименование стран и территорий
+          example: "ЗИМБАБВЕ"
+        nameCou1:
+          type: string
+          maxLength: 255
+          description: Краткое наименование стран и территорий (продолжение)
+          example: ""
+        nameCou2:
+          type: string
+          maxLength: 255
+          description: Краткое наименование стран и территорий (продолжение)
+          example: ""
+        nameCou3:
+          type: string
+          maxLength: 255
+          description: Краткое наименование стран и территорий (продолжение)
+          example: ""
+        cbDate:
+          type: string
+          maxLength: 255
+          description: Дата начала действия валюты
+          example: "25.06.2024"
+        ceDate:
+          type: string
+          maxLength: 255
+          description: Дата окончания действия валюты
+          example: "31.12.2099"
+
+    DictionaryOksmDto:
+      type: object
+      description: Элемент справочника стран мира (OKSM)
+      required:
+        - isActive
+        - version
+        - upDate
+        - value
+      properties:
+        isActive:
+          type: boolean
+          description: Статус актуальности данной записи
+          example: true
+        version:
+          type: integer
+          description: Версия данной записи
+          example: 72
+        upDate:
+          type: string
+          format: date-time
+          description: Дата и время изменения записи (в UTC, формат ISO 8601)
+          example: "2025-03-25T14:30:00Z"
+        value:
+          type: string
+          maxLength: 255
+          description: Код страны
+          example: "643"
+        name:
+          type: string
+          maxLength: 255
+          description: Наименование страны
+          example: "Российская Федерация"
+        alphaTwo:
+          type: string
+          maxLength: 255
+          description: Двухбуквенный код страны (alpha-2)
+          example: "RU"
+        alphaThree:
+          type: string
+          maxLength: 255
+          description: Трехбуквенный код страны (alpha-3)
+          example: "RUS"
 
     # Задание
     TaskDto:

@@ -49,12 +49,13 @@ export interface OperationItemDto {
      */
     paymentSystem?: string;
     operationStatus?: IncomingMessageStatusEnum;
-    /** Тип транзакции */
+    /**
+     * Тип транзакции
+     * @maxLength 255
+     */
     transactionKind?: string;
     /** Транзакция является реверсом (реверсирует другую транзакцию) */
     isReversalTransaction?: boolean;
-    /** Исходная сумма транзакции в валюте обслуживания */
     transactionAmount?: MoneyDto;
-    /** Сумма транзакции в валюте обработки */
     transactionClearingAmount?: MoneyDto;
 }

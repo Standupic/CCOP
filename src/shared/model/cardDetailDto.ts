@@ -37,6 +37,11 @@ export interface CardDetailDto {
      */
     expiryDate: string;
     status: CardStatusEnum;
+    /**
+     * Основание изменения параметров (заполняется сотрудником вручную)
+     * @maxLength 255
+     */
+    comment?: string;
     /** Дата открытия карты */
     openingDate?: string;
     /** Дата закрытия карты */
