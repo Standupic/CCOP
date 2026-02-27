@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-import type { LimitDetailDto } from '../model';
+import type { LimitDetailDto, LimitLevelEnum } from '../model';
 
 export type AddLimitFormDto = Pick<
     LimitDetailDto,
@@ -16,8 +16,13 @@ export type AddLimitFormDto = Pick<
     | 'reverseType'
     | 'comment'
     | 'cardId'
+    | 'clientId'
+    | 'productInstanceId'
+    | 'groupCode'
+    | 'holderId'
+    | 'representativeId'
 > & {
-    level?: string[];
+    level?: LimitLevelEnum;
 };
 
 export interface AddLimitStore {

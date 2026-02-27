@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
-import React from 'react';
+import React, { useMemo } from 'react';
 import type { ControllerRenderProps, SubmitHandler } from 'react-hook-form';
 import { Controller, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
@@ -13,12 +13,17 @@ import {
     operationSelectionCodeList,
     terminalTypeList,
 } from 'src/shared/constants/enumLists';
+import { LimitLevelEnum } from 'src/shared/model';
 import { type AddLimitFormDto, useAddLimitStore } from 'src/shared/store/useAddLimitStore';
 import styled from 'styled-components';
 
 import { QUERY_KEYS } from '~/shared/api/config';
 import useAddLimit from '~/shared/api/useAddLimit';
+import { useGetCardDetails } from '~/shared/api/useGetCardDetails';
+import { useGetDictMcc, useGetDictOksm, useGetDictOkv } from '~/shared/api/useGetDictionaries';
 import { WrButton, WrInputField, WrModalButtonPanel, WrModalContent, WrSelect, WrT } from '~/shared/ui/AdmiralWrappers';
+import { ErrorScreen } from '~/shared/ui/ErrorScreen';
+import { LoadingScreen } from '~/shared/ui/LoadingScreen/LoadingScreen';
 
 const FieldsContainer = styled.div`
     width: 100%;
@@ -53,17 +58,43 @@ interface AddLimitFormProps {
 }
 
 export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
+    const { data: dataMcc, isLoading: isLoadingMcc, isError: isErrorMcc } = useGetDictMcc();
+    const { data: dataOkv, isLoading: isLoadingOkv, isError: isErrorOkv } = useGetDictOkv();
+    const { data: dataOksm, isLoading: isLoadingOksm, isError: isErrorOksm } = useGetDictOksm();
+
     const { cardId } = useParams();
-    const { control, handleSubmit } = useForm<AddLimitFormDto>({
+    const { control, handleSubmit, getValues, setValue } = useForm<AddLimitFormDto>({
         mode: 'onBlur',
-        defaultValues: { cardId },
     });
+    const { data: cardData } = useGetCardDetails({ cardId });
 
     const [setFilter] = useAddLimitStore((state) => [state.setFilter]);
     const { mutate } = useAddLimit();
     const queryClient = useQueryClient();
 
     const onSubmit: SubmitHandler<AddLimitFormDto> = (data) => {
+        const level = getValues('level');
+        switch (level) {
+            case LimitLevelEnum.CARD:
+                setValue('cardId', cardData?.cardId);
+                break;
+            case LimitLevelEnum.CLIENT:
+                setValue('clientId', cardData?.client?.clientId);
+                break;
+            case LimitLevelEnum.GROUP:
+                setValue('groupCode', cardData?.groupCode);
+                break;
+            case LimitLevelEnum.HOLDER:
+                setValue('holderId', cardData?.holder?.holderId);
+                break;
+            case LimitLevelEnum.PRODUCT_INSTANCE:
+                setValue('productInstanceId', cardData?.productInstance?.productInstanceId);
+                break;
+            case LimitLevelEnum.REPRESENTATIVE:
+                setValue('productInstanceId', cardData?.representativeId);
+                break;
+        }
+
         setFilter(data);
         mutate();
         onClose();
@@ -76,6 +107,29 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
             field.onChange(newValues);
         };
     };
+
+    const mccList = useMemo(() => {
+        if (!dataMcc) return [];
+        return dataMcc.map((mcc) => mcc.value);
+    }, [dataMcc]);
+
+    const okvList = useMemo(() => {
+        if (!dataOkv) return [];
+        return dataOkv.map((okv) => okv.value);
+    }, [dataOkv]);
+
+    const oksmList = useMemo(() => {
+        if (!dataOksm) return [];
+        return dataOksm.map((oksm) => oksm.value);
+    }, [dataOksm]);
+
+    if (isLoadingMcc || isLoadingOkv || isLoadingOksm) {
+        return <LoadingScreen />;
+    }
+
+    if (isErrorMcc || isErrorOkv || isErrorOksm) {
+        return <ErrorScreen errorMessage='Не удалось получить справочную информацию.' />;
+    }
 
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
@@ -146,10 +200,9 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                                     dimension='s'
                                     label='Валюта лимита'
                                     placeholder='Выберите валюту'
-                                    selectOptions={[]}
+                                    selectOptions={okvList}
                                     required
                                     {...field}
-                                    disabled
                                     status={fieldState.error ? 'error' : undefined}
                                     extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
@@ -306,10 +359,9 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                                     label='Разрешенный код MCC'
                                     placeholder='Выберите значения'
                                     dimension='s'
-                                    selectOptions={[]}
+                                    selectOptions={mccList}
                                     required
                                     {...field}
-                                    disabled
                                     multiple
                                     //@ts-expect-error unknown-type-error
                                     onChange={onMultiSelectChange(field)}
@@ -329,10 +381,9 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                                     label='Регион, в котором выполняется авторизация операции'
                                     placeholder='Выберите регион'
                                     dimension='s'
-                                    selectOptions={[]}
+                                    selectOptions={oksmList}
                                     required
                                     {...field}
-                                    disabled
                                     multiple
                                     //@ts-expect-error unknown-type-error
                                     onChange={onMultiSelectChange(field)}
@@ -350,10 +401,9 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                                     label='Валюта транзакции'
                                     placeholder='Выберите значения'
                                     dimension='s'
-                                    selectOptions={[]}
+                                    selectOptions={okvList}
                                     required
                                     {...field}
-                                    disabled
                                     multiple
                                     //@ts-expect-error unknown-type-error
                                     onChange={onMultiSelectChange(field)}

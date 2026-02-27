@@ -192,6 +192,69 @@
             "level": "GROUP",
             "operationSelection": {},
             "limitId": "wfxbsk86d"
+        },
+        {
+            "cardId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
+            "level": "GROUP",
+            "sum": "123",
+            "count": "123",
+            "currency": "931",
+            "periodType": "MONTH",
+            "periodLen": "123",
+            "operationSelectionCode": "CASH_POS_VTB",
+            "operationSelection": {
+                "operationKind": ["CASH", "CASH_POS_VTB"],
+                "terminalType": ["Adm", "Atm"],
+                "cardEntryMode": ["BarCode", "ConsumerPresentedQrc"],
+                "authenticationMode": ["3DS_w/o_CVV"],
+                "mcc": ["9390"],
+                "area": ["643"],
+                "currency": ["932"]
+            },
+            "comment": "ewqewq",
+            "limitId": "2y1289s6e"
+        },
+        {
+            "cardId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
+            "level": "GROUP",
+            "sum": "123",
+            "count": "132",
+            "currency": "931",
+            "periodType": "WEEK",
+            "periodLen": "123",
+            "operationSelectionCode": "CASH_ATM_POS",
+            "operationSelection": {
+                "operationKind": ["CASH"],
+                "terminalType": ["Adm"],
+                "cardEntryMode": ["BarCode"],
+                "authenticationMode": ["3DS_w/o_CVV"],
+                "mcc": ["9390"],
+                "area": ["643"],
+                "currency": ["932"]
+            },
+            "comment": "31321",
+            "limitId": "gu1gy5zsg"
+        },
+        {
+            "cardId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
+            "level": "GROUP",
+            "sum": "123",
+            "count": "123",
+            "currency": "932",
+            "periodType": "DAY",
+            "periodLen": "123",
+            "operationSelectionCode": "CASH",
+            "operationSelection": {
+                "operationKind": ["CASH_ATM_POS"],
+                "terminalType": ["Adm"],
+                "cardEntryMode": ["BarCode"],
+                "authenticationMode": ["3DS_w/o_CVV"],
+                "mcc": ["9390"],
+                "area": ["643"],
+                "currency": ["932"]
+            },
+            "comment": "31231312",
+            "limitId": "6jjudexzn"
         }
     ],
     "limitDetails": {
