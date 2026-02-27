@@ -27,7 +27,7 @@
             "maskedPan": "123456****1234",
             "dpan": "123456DPAN345678",
             "status": "ACTIVE",
-            "gbl": "SMB",
+            "gbl": "CIB",
             "accountNumber": "1234567890123456",
             "productCode": "SMB_UBC_MR_22002461_001",
             "client": {
@@ -121,6 +121,140 @@
                 "dateModify": "2023-01-01T00:00:00Z"
             },
             "currency": "RUB"
+        },
+        {
+            "level": "PRODUCT_INSTANCE",
+            "sum": "123",
+            "count": "123",
+            "periodType": "YEAR",
+            "periodLen": "2",
+            "operationSelectionCode": "CASH_POS_VTB",
+            "operationSelection": {
+                "operationKind": ["CASH_POS_VTB", "RETAIL_POS"],
+                "terminalType": ["Ecom", "Man"],
+                "cardEntryMode": ["ECommerce", "ECommerceIcc"],
+                "authenticationMode": ["3DS_w/o_CVV", "w/o_3DS"]
+            },
+            "limitTypeCode": "CASH_POS_VTB",
+            "reverseType": "SUM_RESTORE_COUNT_RESTORE",
+            "comment": "qweqweqew",
+            "limitId": "1azt4mvxp"
+        },
+        {
+            "level": "PRODUCT_INSTANCE",
+            "sum": "123",
+            "count": "123",
+            "periodType": "YEAR",
+            "periodLen": "2",
+            "operationSelectionCode": "CASH_POS_VTB",
+            "operationSelection": {
+                "operationKind": ["CASH_POS_VTB", "RETAIL_POS"],
+                "terminalType": ["Ecom", "Man"],
+                "cardEntryMode": ["ECommerce", "ECommerceIcc"],
+                "authenticationMode": ["3DS_w/o_CVV", "w/o_3DS"]
+            },
+            "limitTypeCode": "CASH_POS_VTB",
+            "reverseType": "SUM_RESTORE_COUNT_RESTORE",
+            "comment": "qweqweqew",
+            "limitId": "3xw1disae"
+        },
+        {
+            "cardId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
+            "level": "PRODUCT_INSTANCE",
+            "sum": "123",
+            "operationSelectionCode": "CASH",
+            "operationSelection": {
+                "terminalType": ["Ecom", "Pos"],
+                "cardEntryMode": ["ECommerceIcc", "Fallback"],
+                "authenticationMode": ["3DS_w/o_CVV", "w/o_3DS"]
+            },
+            "limitTypeCode": "CASH_POS_VTB",
+            "comment": "tre",
+            "limitId": "jc5hwpngn"
+        },
+        {
+            "cardId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
+            "level": "CLIENT",
+            "sum": "123123",
+            "count": "12123",
+            "periodType": "SINGLE",
+            "operationSelection": {
+                "operationKind": ["RETAIL_ECOM"],
+                "terminalType": ["Pos"],
+                "cardEntryMode": ["ECommerceIcc", "Fallback"],
+                "authenticationMode": ["w/o_3DS"]
+            },
+            "limitTypeCode": "RETAIL_POS",
+            "limitId": "f2n4ztwo2"
+        },
+        {
+            "cardId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
+            "level": "GROUP",
+            "operationSelection": {},
+            "limitId": "wfxbsk86d"
+        },
+        {
+            "cardId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
+            "level": "GROUP",
+            "sum": "123",
+            "count": "123",
+            "currency": "931",
+            "periodType": "MONTH",
+            "periodLen": "123",
+            "operationSelectionCode": "CASH_POS_VTB",
+            "operationSelection": {
+                "operationKind": ["CASH", "CASH_POS_VTB"],
+                "terminalType": ["Adm", "Atm"],
+                "cardEntryMode": ["BarCode", "ConsumerPresentedQrc"],
+                "authenticationMode": ["3DS_w/o_CVV"],
+                "mcc": ["9390"],
+                "area": ["643"],
+                "currency": ["932"]
+            },
+            "comment": "ewqewq",
+            "limitId": "2y1289s6e"
+        },
+        {
+            "cardId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
+            "level": "GROUP",
+            "sum": "123",
+            "count": "132",
+            "currency": "931",
+            "periodType": "WEEK",
+            "periodLen": "123",
+            "operationSelectionCode": "CASH_ATM_POS",
+            "operationSelection": {
+                "operationKind": ["CASH"],
+                "terminalType": ["Adm"],
+                "cardEntryMode": ["BarCode"],
+                "authenticationMode": ["3DS_w/o_CVV"],
+                "mcc": ["9390"],
+                "area": ["643"],
+                "currency": ["932"]
+            },
+            "comment": "31321",
+            "limitId": "gu1gy5zsg"
+        },
+        {
+            "cardId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
+            "level": "GROUP",
+            "sum": "123",
+            "count": "123",
+            "currency": "932",
+            "periodType": "DAY",
+            "periodLen": "123",
+            "operationSelectionCode": "CASH",
+            "operationSelection": {
+                "operationKind": ["CASH_ATM_POS"],
+                "terminalType": ["Adm"],
+                "cardEntryMode": ["BarCode"],
+                "authenticationMode": ["3DS_w/o_CVV"],
+                "mcc": ["9390"],
+                "area": ["643"],
+                "currency": ["932"]
+            },
+            "comment": "31231312",
+            "limitId": "6jjudexzn"
         }
     ],
     "limitDetails": {
@@ -222,6 +356,118 @@
     "tasks": {
         "id": "123",
         "status": "COMPLETED"
+    },
+    "dictionaries": {
+        "mcc": [
+            {
+                "isActive": true,
+                "version": 1,
+                "upDate": "2025-03-25T14:30:00Z",
+                "value": "9390",
+                "codeVisa": "N",
+                "codeMC": "N",
+                "codeAE": "N",
+                "codeUp": "N",
+                "codeSbp": "Y",
+                "name": "Платежи на ЕКС в ГИС ЕПГУ",
+                "nameEng": "Payments to EKS in GIS EPGU",
+                "description": "Категория для оплаты услуг через Единую карту сотрудника (ЕКС) в рамках Государственной информационной системы Единого портала государственных услуг (ГИС ЕПГУ).",
+                "isMoto": "Y",
+                "isProductPos": "N",
+                "isIrfPos": "N",
+                "isHrPos": "N",
+                "isDobPos": "N",
+                "isLicencePos": "N",
+                "isProductEcom": "N",
+                "isIrfEcom": "N",
+                "isHrEcom": "N",
+                "isDobEcom": "N",
+                "isLicenceEcom": "N",
+                "isProductSbp": "Y",
+                "extIsActive": "Y"
+            },
+            {
+                "isActive": true,
+                "version": 1,
+                "upDate": "2025-03-25T14:30:00Z",
+                "value": "9391",
+                "codeVisa": "N",
+                "codeMC": "N",
+                "codeAE": "N",
+                "codeUp": "N",
+                "codeSbp": "Y",
+                "name": "Платежи на ЕКС в ГИС ЕПГУ",
+                "nameEng": "Payments to EKS in GIS EPGU",
+                "description": "Категория для оплаты услуг через Единую карту сотрудника (ЕКС) в рамках Государственной информационной системы Единого портала государственных услуг (ГИС ЕПГУ).",
+                "isMoto": "Y",
+                "isProductPos": "N",
+                "isIrfPos": "N",
+                "isHrPos": "N",
+                "isDobPos": "N",
+                "isLicencePos": "N",
+                "isProductEcom": "N",
+                "isIrfEcom": "N",
+                "isHrEcom": "N",
+                "isDobEcom": "N",
+                "isLicenceEcom": "N",
+                "isProductSbp": "Y",
+                "extIsActive": "Y"
+            }
+        ],
+        "okv": [
+            {
+                "isActive": true,
+                "version": 72,
+                "upDate": "2025-03-25T14:30:00Z",
+                "value": "932",
+                "id": "455",
+                "code": "310",
+                "isoLat3": "ZWL",
+                "nameRus": "ДОЛЛАР ЗИМБАБВЕ",
+                "nameCou": "ЗИМБАБВЕ",
+                "nameCou1": "",
+                "nameCou2": "",
+                "nameCou3": "",
+                "cbDate": "25.06.2024",
+                "ceDate": "31.12.2099"
+            },
+            {
+                "isActive": true,
+                "version": 72,
+                "upDate": "2025-03-25T14:30:00Z",
+                "value": "931",
+                "id": "455",
+                "code": "310",
+                "isoLat3": "ZWL",
+                "nameRus": "ДОЛЛАР ЗИМБАБВЕ",
+                "nameCou": "ЗИМБАБВЕ",
+                "nameCou1": "",
+                "nameCou2": "",
+                "nameCou3": "",
+                "cbDate": "25.06.2024",
+                "ceDate": "31.12.2099"
+            }
+        ],
+        "oksm": [
+            {
+                "isActive": true,
+                "version": 72,
+                "upDate": "2025-03-25T14:30:00Z",
+                "value": "643",
+                "name": "Российская Федерация",
+                "alphaTwo": "RU",
+                "alphaThree": "RUS"
+            },
+            {
+                "isActive": true,
+                "version": 72,
+                "upDate": "2025-03-25T14:30:00Z",
+                "value": "644",
+                "name": "Российская Федерация",
+                "alphaTwo": "RU",
+                "alphaThree": "RUS"
+            }
+        ]
     },
     "error": [
         {

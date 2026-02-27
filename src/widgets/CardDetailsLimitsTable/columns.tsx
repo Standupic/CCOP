@@ -1,0 +1,69 @@
+import { SystemEditOutline } from '@admiral-ds/icons';
+import type { TableRow } from '@admiral-ds/react-ui';
+import React from 'react';
+import type { LimitItemDto } from 'src/shared/model';
+
+import type { WrColumnType } from '~/shared/ui/AdmiralWrappers';
+import { WrButton, WrLink } from '~/shared/ui/AdmiralWrappers';
+import { routeUtils } from '~/shared/utils/routesUtils';
+
+interface LimitsTableColumnType extends WrColumnType {
+    name: keyof LimitItemDto | 'action';
+}
+
+export const columnList: (
+    cardId: string | undefined,
+    setQueryParams: (param: string, value: string) => void
+) => LimitsTableColumnType[] = (cardId, setQueryParams) => [
+    {
+        name: 'limitId',
+        title: 'ID лимита',
+        width: 160,
+        renderCell: (id) => <WrLink to={routeUtils.createLimitDetailsRoute(cardId, id)}>{id}</WrLink>,
+    },
+    {
+        name: 'operationSelectionCode',
+        title: 'Тип лимита ',
+        width: 160,
+    },
+    {
+        name: 'periodType',
+        title: 'Период расчета',
+    },
+    {
+        name: 'periodLen',
+        title: 'Продолжительность',
+        width: 160,
+    },
+    {
+        name: 'sum',
+        title: 'Сумма лимита',
+        width: 160,
+    },
+    {
+        name: 'count',
+        title: 'Израсходованная сумма',
+        width: 160,
+    },
+    {
+        name: 'sourceInfo',
+        title: 'Источник данных',
+        width: 140,
+    },
+    {
+        name: 'status',
+        title: 'Статус',
+    },
+    {
+        name: 'action',
+        title: 'Ред-ть',
+        renderCell: (_, row: TableRow & LimitItemDto) => (
+            <WrButton
+                appearance='ghost'
+                dimension='s'
+                iconStart={<SystemEditOutline />}
+                onClick={() => setQueryParams('limitModal', row.limitId)}
+            />
+        ),
+    },
+];

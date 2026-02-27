@@ -5,6 +5,9 @@ import type {
     CardDetailDto,
     CardSearchQueryDto,
     CardSearchResultDto,
+    DictionaryMccDto,
+    DictionaryOksmDto,
+    DictionaryOkvDto,
     FormsConfigurationDto,
     LimitDetailDto,
     LimitSearchQueryDto,
@@ -16,6 +19,7 @@ import type {
     ReversalExecutResultDto,
     TaskDto,
 } from '../model';
+import type { AddLimitFormDto } from '../store/useAddLimitStore';
 import { getApiUrl } from './config';
 import { API_URL, getStand } from './urls';
 
@@ -142,6 +146,15 @@ const fetchLimitById = async (limitId: string): Promise<LimitDetailDto> => {
     }
 };
 
+const addLimit = async (body: AddLimitFormDto): Promise<LimitDetailDto> => {
+    try {
+        const response: AxiosResponse<LimitDetailDto> = await apiAxiosClient.post(getApiUrl('ADD_LIMIT'), body);
+        return response.data;
+    } catch (error) {
+        throw new Error(`Ошибка во время добавления лимита: ${error}`);
+    }
+};
+
 const fetchRoles = async (): Promise<FormsConfigurationDto> => {
     try {
         const response: AxiosResponse<FormsConfigurationDto> = await apiAxiosClient.get(getApiUrl('ROLES'));
@@ -174,6 +187,33 @@ const completeTask = async (id: string): Promise<TaskDto> => {
     }
 };
 
+const getDictMcc = async (): Promise<DictionaryMccDto[]> => {
+    try {
+        const response: AxiosResponse<DictionaryMccDto[]> = await apiAxiosClient.get(getApiUrl('DICT_MCC'));
+        return response.data;
+    } catch (error) {
+        throw new Error(`Ошибка во время получения справочника MCC: ${error}`);
+    }
+};
+
+const getDictOkv = async (): Promise<DictionaryOkvDto[]> => {
+    try {
+        const response: AxiosResponse<DictionaryOkvDto[]> = await apiAxiosClient.get(getApiUrl('DICT_OKV'));
+        return response.data;
+    } catch (error) {
+        throw new Error(`Ошибка во время получения справочника валют: ${error}`);
+    }
+};
+
+const getDictOksm = async (): Promise<DictionaryOksmDto[]> => {
+    try {
+        const response: AxiosResponse<DictionaryOksmDto[]> = await apiAxiosClient.get(getApiUrl('DICT_OKSM'));
+        return response.data;
+    } catch (error) {
+        throw new Error(`Ошибка во время получения справочника стран: ${error}`);
+    }
+};
+
 export const apiClient = {
     searchCards,
     fetchCardDetailsById,
@@ -185,4 +225,8 @@ export const apiClient = {
     fetchRoles,
     getTask,
     completeTask,
+    addLimit,
+    getDictMcc,
+    getDictOkv,
+    getDictOksm,
 };

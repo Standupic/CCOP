@@ -114,6 +114,30 @@ server.post('/tasks', (req, res) => {
     res.status(200).json(newTask);
 });
 
+server.get('/dictionaries/mcc', (req, res) => {
+    const dict = router.db.get('dictionaries').get('mcc').value();
+    if (!dict) {
+        return res.status(404).json({ code: 'NOT_FOUND', message: 'Dict mcc not found' });
+    }
+    res.json(dict);
+});
+
+server.get('/dictionaries/okv', (req, res) => {
+    const dict = router.db.get('dictionaries').get('okv').value();
+    if (!dict) {
+        return res.status(404).json({ code: 'NOT_FOUND', message: 'Dict okv not found' });
+    }
+    res.json(dict);
+});
+
+server.get('/dictionaries/oksm', (req, res) => {
+    const dict = router.db.get('dictionaries').get('oksm').value();
+    if (!dict) {
+        return res.status(404).json({ code: 'NOT_FOUND', message: 'Dict oksm not found' });
+    }
+    res.json(dict);
+});
+
 // Use default router
 server.use(router);
 server.listen(3000, () => {

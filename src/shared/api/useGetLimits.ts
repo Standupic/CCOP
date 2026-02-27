@@ -36,14 +36,10 @@ export const useGetLimits = ({ cardId }: UseGetLimitsProps): UseQueryResult<Limi
     if (!cardId) {
         throw new Error(`CARD_ID: ${cardId}`);
     }
-    const [filter, pagination, searchEnabled, setSearchEnabled] = useCardDetailsLimitsStore((state) => [
-        state.filter,
-        state.pagination,
-        state.searchEnabled,
-        state.setSearchEnabled,
-    ]);
+    const [filter, pagination] = useCardDetailsLimitsStore((state) => [state.filter, state.pagination]);
+
     const query = useQuery({
-        queryKey: [QUERY_KEYS.LIMITS, cardId],
+        queryKey: [QUERY_KEYS.LIMITS, cardId, filter],
         queryFn: async () => {
             const response = apiClient.fetchLimits({
                 filter: { ...filterLimitFilter(filter), cardId },
@@ -51,12 +47,9 @@ export const useGetLimits = ({ cardId }: UseGetLimitsProps): UseQueryResult<Limi
             });
             return response;
         },
-        onSettled: () => {
-            setSearchEnabled(false);
-        },
-        enabled: searchEnabled,
         retry: false,
         refetchOnWindowFocus: false,
+        refetchOnMount: false,
     });
 
     return query;

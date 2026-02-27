@@ -38,7 +38,7 @@ export interface OperationDetailDto {
     /** Дата и время операции */
     transactionLocalDateTime?: string;
     operationStatus?: IncomingMessageStatusEnum;
-    financialInstructionStatus: FinancialInstructionStatusEnum;
+    financialInstructionStatus?: FinancialInstructionStatusEnum;
     /**
      * Номер документа для платежных систем (RRN)
      * @maxLength 255
