@@ -8,7 +8,7 @@ import { routeUtils } from '~/shared/utils/routesUtils';
 import { AddLimitForm } from './AddLimitForm';
 import { EditLimitForm } from './EditLimitForm';
 
-export const LimitlModal: FC = () => {
+export const LimitModal: FC = () => {
     const [searchParams] = useSearchParams();
     const limitId = searchParams.get('limitModal');
     const { cardId } = useParams();

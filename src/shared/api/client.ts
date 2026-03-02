@@ -17,6 +17,7 @@ import type {
     OperationSearchResultDto,
     ReversalExecuteDto,
     ReversalExecutResultDto,
+    SetCardStatusQueryDto,
     TaskDto,
 } from '../model';
 import type { AddLimitFormDto } from '../store/useAddLimitStore';
@@ -82,6 +83,15 @@ const fetchCardDetailsById = async (cardId?: string): Promise<CardDetailDto> => 
         return response.data;
     } catch (error) {
         throw new Error(`Ошибка во время запроса детальной информации по карте: ${error}`);
+    }
+};
+
+const changeCardStatus = async (cardId?: string, body?: SetCardStatusQueryDto): Promise<null> => {
+    try {
+        const response: AxiosResponse<null> = await apiAxiosClient.post(getApiUrl('CHANGE_CARD_STATUS', cardId), body);
+        return response.data;
+    } catch (error) {
+        throw new Error(`Ошибка во время изменения статуса карты: ${error}`);
     }
 };
 
@@ -217,6 +227,7 @@ const getDictOksm = async (): Promise<DictionaryOksmDto[]> => {
 export const apiClient = {
     searchCards,
     fetchCardDetailsById,
+    changeCardStatus,
     fetchOperationsByFilter,
     fetchOperationById,
     reversalOperation,

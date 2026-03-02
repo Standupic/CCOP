@@ -7,10 +7,9 @@ import { useGetLimits } from '~/shared/api/useGetLimits';
 import { WrButton, WrDrawer, WrPaginationOne, WrTable } from '~/shared/ui/AdmiralWrappers';
 import { ErrorScreen } from '~/shared/ui/ErrorScreen';
 
+import { LimitlModal } from '../LimitModal';
 import * as Styles from './CardDetailsLimitsTable.styles';
-import { columnList } from './columns';
-import FiltersDrawerContent from './FiltersDrawerContent';
-import { LimitlModal } from './LimitModal';
+import { columnList, FiltersDrawerContent } from './components';
 
 export const CardDetailsLimitsTable: React.FC = () => {
     const [filterOpened, setFilterOpened] = React.useState(false);
