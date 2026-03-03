@@ -2,15 +2,32 @@ import React, { useMemo } from 'react';
 import type { SubmitHandler } from 'react-hook-form';
 import { Controller, useForm } from 'react-hook-form';
 import { useSearchParams } from 'react-router-dom';
-import type { SetCardStatusQueryDto } from 'src/shared/model';
+import { cardStatusRusList, cardStatusRusListOnlyClosed } from 'src/shared/constants/enumLists';
+import { CARD_STATUS_MAPPING } from 'src/shared/constants/uiMappings';
+import type { CardStatusEnum, SetCardStatusQueryDto } from 'src/shared/model';
 
 import { useCardsSearch } from '~/shared/api/useCardsSearch';
+import useChangeCardStatus from '~/shared/api/useChangeCardStatus';
 import { WrButton, WrModalButtonPanel, WrModalContent, WrSelect } from '~/shared/ui/AdmiralWrappers';
 import { WrTextField } from '~/shared/ui/AdmiralWrappers/WrTextField';
+import { getKeyByValue } from '~/shared/utils/dataUtils';
 
 interface CardStatusFormProps {
     closeModal: () => void;
 }
+
+const statusList: Record<CardStatusEnum, string[]> = {
+    ACTIVE: cardStatusRusList,
+    BLOCKED: cardStatusRusList,
+    DEACTIVATED: cardStatusRusList,
+    LOCKED: cardStatusRusList,
+    LOST: cardStatusRusList,
+    NEW: cardStatusRusList,
+    STOLEN: cardStatusRusListOnlyClosed,
+    DAMAGED: cardStatusRusListOnlyClosed,
+    COMPROMISED: cardStatusRusListOnlyClosed,
+    CLOSED: [],
+};
 
 export const CardStatusForm = ({ closeModal }: CardStatusFormProps): JSX.Element => {
     const { handleSubmit, control } = useForm<SetCardStatusQueryDto>({
@@ -20,19 +37,21 @@ export const CardStatusForm = ({ closeModal }: CardStatusFormProps): JSX.Element
     const [searchParams] = useSearchParams();
     const cardId = searchParams.get('cardStatusModal');
     const { data } = useCardsSearch();
+    const { mutate } = useChangeCardStatus({ callbackFn: closeModal });
 
     const currentStatus = useMemo(() => {
-        console.log(data);
         const indx = data?.items.findIndex((card) => card.cardId == cardId);
-        console.log(indx);
         if (indx === -1 || indx === undefined) return undefined;
         return data?.items[indx].status;
     }, [cardId, data?.items]);
 
     const onSubmit: SubmitHandler<SetCardStatusQueryDto> = async (data) => {
-        console.log(data);
-        closeModal();
+        if (!cardId) throw new Error(`Отсутствует кард айди: ${cardId}`);
+        const status = getKeyByValue(CARD_STATUS_MAPPING, data.status);
+        if (!status) throw new Error(`Не удалось прочитать статус: ${status}`);
+        mutate({ cardId: cardId, body: { status: status, comment: data.comment } });
     };
+
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
             <WrModalContent>
@@ -44,8 +63,8 @@ export const CardStatusForm = ({ closeModal }: CardStatusFormProps): JSX.Element
                         <WrSelect
                             dimension='s'
                             label='Статус карты'
-                            placeholder={`Текущий статус ${currentStatus}`}
-                            selectOptions={['1']}
+                            placeholder={`Текущий статус: ${currentStatus}`}
+                            selectOptions={statusList[currentStatus ?? 'CLOSED']}
                             required
                             displayClearIcon
                             {...field}
@@ -57,6 +76,7 @@ export const CardStatusForm = ({ closeModal }: CardStatusFormProps): JSX.Element
                 <Controller
                     control={control}
                     name='comment'
+                    rules={{ required: { value: true, message: 'Обязательное поле' } }}
                     render={({ field, fieldState }) => (
                         <WrTextField
                             dimension='m'

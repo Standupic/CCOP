@@ -33,6 +33,10 @@ server.get('/cards/:cardId', (req, res) => {
     res.json(card);
 });
 
+server.post('/cards/:cardId/status', (req, res) => {
+    res.status(200).send();
+});
+
 server.post('/limits/search', (req, res) => {
     const limits = router.db.get('limits').value();
     // Simple filtering by cardId for demonstration purposes
