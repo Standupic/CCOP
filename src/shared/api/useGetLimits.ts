@@ -36,7 +36,11 @@ export const useGetLimits = ({ cardId }: UseGetLimitsProps): UseQueryResult<Limi
     if (!cardId) {
         throw new Error(`CARD_ID: ${cardId}`);
     }
-    const [filter, pagination] = useCardDetailsLimitsStore((state) => [state.filter, state.pagination]);
+    const [filter, pagination, setPagination] = useCardDetailsLimitsStore((state) => [
+        state.filter,
+        state.pagination,
+        state.setPagination,
+    ]);
 
     const query = useQuery({
         queryKey: [QUERY_KEYS.LIMITS, cardId, filter],
@@ -46,6 +50,11 @@ export const useGetLimits = ({ cardId }: UseGetLimitsProps): UseQueryResult<Limi
                 pagination,
             });
             return response;
+        },
+        onSettled: (data) => {
+            if (data?.pagination) {
+                setPagination(data.pagination);
+            }
         },
         retry: false,
         refetchOnWindowFocus: false,

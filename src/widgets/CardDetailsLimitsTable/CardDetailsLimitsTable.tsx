@@ -6,6 +6,7 @@ import { useGetCardDetails } from '~/shared/api/useGetCardDetails';
 import { useGetLimits } from '~/shared/api/useGetLimits';
 import { WrButton, WrDrawer, WrPaginationOne, WrTable } from '~/shared/ui/AdmiralWrappers';
 import { ErrorScreen } from '~/shared/ui/ErrorScreen';
+import { LoadingScreen } from '~/shared/ui/LoadingScreen/LoadingScreen';
 
 import { LimitlModal } from '../LimitModal';
 import * as Styles from './CardDetailsLimitsTable.styles';
@@ -31,7 +32,7 @@ export const CardDetailsLimitsTable: React.FC = () => {
         state.setPageSize,
     ]);
 
-    const { data } = useGetLimits({ cardId });
+    const { data, isError, isLoading } = useGetLimits({ cardId });
 
     const setQueryParams = useCallback(
         (param: string, value: string) => {
@@ -50,8 +51,16 @@ export const CardDetailsLimitsTable: React.FC = () => {
         setSearchEnabled(true);
     };
 
-    if (!data) {
+    if (isLoading) {
+        return <LoadingScreen />;
+    }
+
+    if (isError) {
         return <ErrorScreen errorMessage='Ошибка во время получения информации о лимитах' />;
+    }
+
+    if (!data) {
+        return null;
     }
 
     return (
@@ -82,7 +91,7 @@ export const CardDetailsLimitsTable: React.FC = () => {
                 page={pagination.pageNumber}
                 pageSize={pagination.pageSize}
                 pageSizes={[10, 20, 30]}
-                totalItems={pagination.totalItems ?? data.items.length}
+                totalItems={pagination.totalItems ?? data?.items.length}
             />
         </Styles.Box>
     );
