@@ -1,10 +1,13 @@
+import { SystemArrowsHorizontalOutline } from '@admiral-ds/icons';
 import React from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { CARD_PRODUCT_MAPPING } from 'src/shared/constants/uiMappings';
 import type { CardItemDto } from 'src/shared/model';
 import { routeUtils } from 'src/shared/utils/routesUtils';
 
 import { useCardsSearch } from '~/shared/api/useCardsSearch';
 import {
+    WrButton,
     type WrColumnType,
     WrLink,
     WrNotificationItem,
@@ -14,9 +17,10 @@ import {
     type WrTableRowType,
 } from '~/shared/ui/AdmiralWrappers';
 
+import { CardStatusModal } from '../CardStatusModal';
 import * as Styles from './CardsTable.styles';
 
-const columnList: WrColumnType[] = [
+const columnList: (setParam: (cardId: string) => void) => WrColumnType[] = (setParam) => [
     {
         name: 'dpan',
         title: 'DPAN',
@@ -61,10 +65,34 @@ const columnList: WrColumnType[] = [
             return row.client && row.client.clientId ? row.client.clientId : '-';
         },
     },
+    {
+        name: 'action',
+        title: 'Действие',
+        width: 200,
+        renderCell(_: string, row: WrTableRowType & CardItemDto) {
+            return (
+                <WrButton
+                    onClick={() => setParam(row.cardId)}
+                    iconStart={<SystemArrowsHorizontalOutline />}
+                    appearance='ghost'
+                    dimension='s'
+                >
+                    Сменить статус
+                </WrButton>
+            );
+        },
+    },
 ];
 
 export const CardsTable = (): JSX.Element => {
     const { data, isFetching } = useCardsSearch();
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    const setParam = (id: string) => {
+        searchParams.set('cardStatusModal', id);
+        setSearchParams(searchParams);
+    };
+
     if (isFetching) {
         return (
             <Styles.Loader>
@@ -89,7 +117,8 @@ export const CardsTable = (): JSX.Element => {
             ) : (
                 ''
             )}
-            <WrTable columnList={columnList} data={data.items} idKey='cardId' />
+            <WrTable columnList={columnList(setParam)} data={data.items} idKey='cardId' />
+            <CardStatusModal />
         </>
     );
 };

@@ -1,3 +1,5 @@
+import type { CardStatusEnum } from '../model';
+
 export const CARD_PRODUCT_MAPPING: Record<string, string> = {
     SMB_UBC_MR_22002461_001: 'Виртуальная универсальная бизнес-карта',
     SMB_UBC_MR_22002461_002: 'Именная универсальная бизнес-карта',
@@ -94,7 +96,7 @@ export const TERMINAL_TYPE_MAPPING: Record<string, string> = {
     Sst: 'самообслуживание',
 };
 
-export const CARD_ENTRY_MODE: Record<string, string> = {
+export const CARD_ENTRY_MODE_MAPPING: Record<string, string> = {
     BarCode: 'Bar Code',
     ConsumerPresentedQrc: 'Consumer-Presented QR',
     CredentialOnFile: 'Credential on File',
@@ -115,9 +117,22 @@ export const CARD_ENTRY_MODE: Record<string, string> = {
     Voice: 'Voice',
 };
 
-export const AUTHENTICATION_MODE = {
+export const AUTHENTICATION_MODE_MAPPING = {
     '3DS_w/o_CVV':
         'Операция с 3ds, без cvv.В составе объекта  operationSelection {} всегда передается вместе с атрибутом "cardEntryMode" = ["ECommerceIcc", "ECommerce"] ',
     'w/o_3DS':
         'Операция без 3ds.В составе объекта  operationSelection {} всегда передается вместе с атрибутом "cardEntryMode" = ["ECommerceIcc", "ECommerce"]',
 };
+
+export const CARD_STATUS_MAPPING: Record<CardStatusEnum, string> = {
+    NEW: 'Новая',
+    LOCKED: 'Не активирована',
+    ACTIVE: 'Активная',
+    BLOCKED: 'Заблокирована банком',
+    LOST: 'Потеряна',
+    STOLEN: 'Украдена',
+    DEACTIVATED: 'Заблокирована клиентом',
+    DAMAGED: 'Испорчена',
+    COMPROMISED: 'Скомпрометирована',
+    CLOSED: 'Закрыта',
+} as const;

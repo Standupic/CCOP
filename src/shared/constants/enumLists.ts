@@ -1,8 +1,9 @@
-import { LimitLevelEnum, LimitPeriodTypeEnum, LimitReverseTypeEnum, LimitStatusEnum } from '../model';
+import { CardStatusEnum, LimitLevelEnum, LimitPeriodTypeEnum, LimitReverseTypeEnum, LimitStatusEnum } from '../model';
 import { LimitSourceEnum } from './tempEnums';
 import {
-    AUTHENTICATION_MODE,
-    CARD_ENTRY_MODE,
+    AUTHENTICATION_MODE_MAPPING,
+    CARD_ENTRY_MODE_MAPPING,
+    CARD_STATUS_MAPPING,
     OPERATION_SELECTION_CODE_MAPPING,
     TERMINAL_TYPE_MAPPING,
 } from './uiMappings';
@@ -15,5 +16,8 @@ export const operationSelectionCodeList = Object.keys(OPERATION_SELECTION_CODE_M
 export const limitTypeList = operationSelectionCodeList;
 export const limitReverseTypeList = Object.values(LimitReverseTypeEnum);
 export const terminalTypeList = Object.keys(TERMINAL_TYPE_MAPPING);
-export const cardEntryModeList = Object.keys(CARD_ENTRY_MODE);
-export const authenticationModeList = Object.keys(AUTHENTICATION_MODE);
+export const cardEntryModeList = Object.keys(CARD_ENTRY_MODE_MAPPING);
+export const authenticationModeList = Object.keys(AUTHENTICATION_MODE_MAPPING);
+export const cardStatusList = Object.values(CardStatusEnum);
+export const cardStatusRusList = Object.values(CARD_STATUS_MAPPING);
+export const cardStatusRusListOnlyClosed = [CARD_STATUS_MAPPING.CLOSED];

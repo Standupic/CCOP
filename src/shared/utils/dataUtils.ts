@@ -27,3 +27,13 @@ export function filterUndefined<T extends object>(obj: T): T {
 
     return result as T;
 }
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function getKeyByValue<T extends Record<string, any>>(obj: T, value: T[keyof T]): keyof T | undefined {
+    for (const key in obj) {
+        if (Object.prototype.hasOwnProperty.call(obj, key) && obj[key] === value) {
+            return key as keyof T;
+        }
+    }
+    return undefined;
+}

@@ -2,7 +2,7 @@ import { ROUTES } from '../constants/routes';
 
 export const routeUtils = {
     createRootRoute: function (): string {
-        return ROUTES.ROOT + window.location.search;
+        return ROUTES.ROOT;
     },
     createOperationsRoute: (): string => {
         return ROUTES.OPERATIONS;

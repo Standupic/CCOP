@@ -8,6 +8,7 @@ export const ENV = {
 export enum API_URLS {
     CARDS_SEARCH = '/cards/search',
     GET_CARD_BY_ID = '/cards/:cardId',
+    CHANGE_CARD_STATUS = '/cards/:cardId/status',
     LIMITS_SEARCH = '/limits/search',
     GET_LIMIT_BY_ID = '/limits/:limitId',
     ADD_LIMIT = '/limits',
@@ -24,11 +25,14 @@ export enum API_URLS {
 type ApiUrlsNames = keyof typeof API_URLS;
 
 export function getApiUrl(
-    apiUrlName: 'GET_CARD_BY_ID' | 'GET_LIMIT_BY_ID' | 'GET_OPERATION_BY_ID' | 'REVERSAL',
+    apiUrlName: 'GET_CARD_BY_ID' | 'GET_LIMIT_BY_ID' | 'GET_OPERATION_BY_ID' | 'REVERSAL' | 'CHANGE_CARD_STATUS',
     id?: string
 ): string;
 export function getApiUrl(
-    apiUrlName: Exclude<ApiUrlsNames, 'GET_CARD_BY_ID' | 'GET_LIMIT_BY_ID' | 'GET_OPERATION_BY_ID' | 'REVERSAL'>
+    apiUrlName: Exclude<
+        ApiUrlsNames,
+        'GET_CARD_BY_ID' | 'GET_LIMIT_BY_ID' | 'GET_OPERATION_BY_ID' | 'REVERSAL' | 'CHANGE_CARD_STATUS'
+    >
 ): string;
 
 export function getApiUrl(apiUrlName: ApiUrlsNames, id?: string): string {
@@ -38,6 +42,9 @@ export function getApiUrl(apiUrlName: ApiUrlsNames, id?: string): string {
         case 'GET_CARD_BY_ID':
             if (!id) throw new Error('ID is required for GET_CARD_BY_ID');
             return API_URLS.GET_CARD_BY_ID.replace(':cardId', id);
+        case 'CHANGE_CARD_STATUS':
+            if (!id) throw new Error('ID is required for GET_CARD_BY_ID');
+            return API_URLS.CHANGE_CARD_STATUS.replace(':cardId', id);
         case 'LIMITS_SEARCH':
             return API_URLS.LIMITS_SEARCH;
         case 'GET_LIMIT_BY_ID':

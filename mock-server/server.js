@@ -33,6 +33,10 @@ server.get('/cards/:cardId', (req, res) => {
     res.json(card);
 });
 
+server.post('/cards/:cardId/status', (req, res) => {
+    res.status(200).send();
+});
+
 server.post('/limits/search', (req, res) => {
     const limits = router.db.get('limits').value();
     // Simple filtering by cardId for demonstration purposes
@@ -58,9 +62,9 @@ server.delete('/limits/:limitId', (req, res) => {
 });
 
 server.post('/limits', (req, res) => {
-    const newLimit = req.body;
-    newLimit.limitId = Math.random().toString(36).substr(2, 9); // Generate a random ID
-    router.db.get('limits').push(newLimit).write();
+    // const newLimit = req.body;
+    // newLimit.limitId = Math.random().toString(36).substr(2, 9); // Generate a random ID
+    // router.db.get('limits').push(newLimit).write();
     res.status(200).json(newLimit);
 });
 

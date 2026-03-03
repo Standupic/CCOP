@@ -12,13 +12,13 @@ import { type LimitsFilterUI, useCardDetailsLimitsStore } from 'src/shared/store
 
 import { WrButton, WrSelect } from '~/shared/ui/AdmiralWrappers';
 
-import * as Styles from './CardDetailsLimitsTable.styles';
+import * as Styles from '../CardDetailsLimitsTable.styles';
 
 interface FiltersDrawerContentProps {
     setOpened: (value: boolean) => void;
 }
 
-const FiltersDrawerContent: React.FC<FiltersDrawerContentProps> = ({ setOpened }) => {
+export const FiltersDrawerContent: React.FC<FiltersDrawerContentProps> = ({ setOpened }) => {
     const [setFilter, resetFilter, resetPagination, setSearchEnabled] = useCardDetailsLimitsStore((state) => [
         state.setFilter,
         state.resetFilter,
@@ -149,5 +149,3 @@ const FiltersDrawerContent: React.FC<FiltersDrawerContentProps> = ({ setOpened }
         </form>
     );
 };
-
-export default FiltersDrawerContent;
