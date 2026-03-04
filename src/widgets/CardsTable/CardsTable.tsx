@@ -76,6 +76,7 @@ const columnList: (setParam: (cardId: string) => void) => WrColumnType[] = (setP
                     iconStart={<SystemArrowsHorizontalOutline />}
                     appearance='ghost'
                     dimension='s'
+                    disabled={row.status === 'CLOSED'}
                 >
                     Сменить статус
                 </WrButton>
