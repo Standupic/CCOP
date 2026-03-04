@@ -16,7 +16,7 @@ export const MainLayout: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
     const [searchParams] = useSearchParams();
 
     const taskId = searchParams.get('task-id');
-    const { data: taskData } = useGetTask();
+    const { data: taskData } = useGetTask('MainLayout');
 
     const completeTaskHandler = () => {
         if (taskId) {

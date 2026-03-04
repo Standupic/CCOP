@@ -22,7 +22,7 @@ export const CardDetailsPage: React.FC = () => {
 
     const tabs: WrHorizontalTabProps[] = [
         { text: 'Основная информация', tabId: routeUtils.createCardDetailsRoute(cardId, false) },
-        { text: 'Лимиты', tabId: routeUtils.createCardDetailsLimitsRoute(cardId) },
+        { text: 'Лимиты', tabId: routeUtils.createCardDetailsLimitsRoute(cardId), disabled: true },
         { text: 'Операции', tabId: routeUtils.createCardDetailsOperationsRoute(cardId, false) },
     ];
 

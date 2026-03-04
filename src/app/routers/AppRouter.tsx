@@ -4,7 +4,6 @@ import React from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ROUTES } from 'src/shared/constants/routes';
 
-import { CardDetailsLimits } from '~/features/CardDetailsLimits';
 import { CardDetailsMainInfoUI } from '~/features/CardDetailsMainInfoUI';
 import { CardDetailsOperationsUI } from '~/features/CardDetailsOperationsUI';
 import { CardsSearchUI } from '~/features/CardsSearchUI';
@@ -44,7 +43,7 @@ export const AppRouter: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
                         }
                     >
                         <Route path={ROUTES.CARD_DETAILS} element={<CardDetailsMainInfoUI />} />
-                        <Route path={ROUTES.CARD_DETAILS_LIMITS} element={<CardDetailsLimits />} />
+                        {/* <Route path={ROUTES.CARD_DETAILS_LIMITS} element={<CardDetailsLimits />} /> */}
                         <Route path={ROUTES.CARD_DETAILS_OPEARATIONS} element={<CardDetailsOperationsUI />} />
                     </Route>
                     <Route
