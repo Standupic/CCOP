@@ -4,8 +4,8 @@ info:
   description: Спецификация API для взаимодействия с СУБО Администрирования карточных операций ЮЛ
   version: 1.2.0
   contact:
-      name: Чижков Виталий Алексеевич (4033050)
-      email: vchizhkov@vtb.ru
+    name: Чижков Виталий Алексеевич (4033050)
+    email: vchizhkov@vtb.ru
 servers:
   -
     url: https://ms-ccop-m131-lan-hms-bff.ccop-akul-ift.test.vtb.ru/api/front/v1
@@ -453,7 +453,7 @@ paths:
       description: Возвращает массив объектов стран с детальной информацией.
       operationId: getOksmDictionary
       tags:
-         - ccop-m131-lan-hms-bff
+        - ccop-m131-lan-hms-bff
       responses:
         '200':
           description: Успешный ответ
@@ -749,9 +749,9 @@ components:
       type: object
       additionalProperties: false
       required:
-       - holderId
-       - firstName
-       - lastName
+        - holderId
+        - firstName
+        - lastName
       description: Данные о держателе карты (физическом лице, владельце пластика)
       properties:
         holderId:
@@ -789,10 +789,10 @@ components:
       type: object
       additionalProperties: false
       required:
-       - number
-       - series
-       - issueName
-       - issueDate
+        - number
+        - series
+        - issueName
+        - issueDate
       description: Данные о документе держателя карты
       properties:
         expirationDate:
@@ -876,8 +876,8 @@ components:
       type: object
       additionalProperties: false
       required:
-       - accountNumber
-       - isoCurrencyCode
+        - accountNumber
+        - isoCurrencyCode
       description: Данные о счете
       properties:
         accountNumber:
@@ -1189,6 +1189,7 @@ components:
           description: Валюта лимита
         dateModify:
           type: string
+          format: date-time
           description: Дата изменений
         reverseType:
           $ref: '#/components/schemas/LimitReverseTypeEnum'
@@ -1257,7 +1258,7 @@ components:
       additionalProperties: false
       description: Данные по расходованию лимита
       required:
-       - dateModify
+        - dateModify
       properties:
         utilizationSum:
           type: number
@@ -1271,6 +1272,7 @@ components:
           description: Израсходованное количество операций
         dateModify:
           type: string
+          format: date-time
           description: Дата последнего изменения счетчика лимитов
 
     LimitOperationSelectionDto:
@@ -1306,7 +1308,7 @@ components:
             type: string
             maxLength: 255
           description: Способ аутентификации
-        acquier:
+        acquirer:
           type: array
           maxItems: 1000
           items:
@@ -1469,7 +1471,7 @@ components:
           $ref: '#/components/schemas/IncomingMessageStatusEnum'
           example: "APPROVED"
         transactionKind:
-          type: string
+          $ref: '#/components/schemas/TransactionKind'
           maxLength: 255
           description: Тип транзакции
           example: "Cash"
@@ -1547,7 +1549,7 @@ components:
         transactionClearingAmount:
           $ref: '#/components/schemas/MoneyDto'
         transactionKind:
-          type: string
+          $ref: '#/components/schemas/TransactionKind'
           maxLength: 255
           description: Тип транзакции
           example: "Cash"
@@ -1748,11 +1750,11 @@ components:
       type: string
       description: Статус входящего финансового сообщения карточной операции клиента ЮЛ
       enum:
-        - EXECUTED
+        - APPROVED
         - PROCESSING
-        - NEW
+        - RECEIVED
         - REJECTED
-        - ERROR
+        - SYSTEM_ERROR
       example: APPROVED
 
     FinancialInstructionStatusEnum:
@@ -1765,6 +1767,24 @@ components:
         - PROCESSING
         - REJECTED
       example: COMPLETED
+
+    TransactionKind:
+      type: string
+      description: Тип транзакции
+      enum:
+        - GOODS
+        - CASH
+        - GET_CONTRACT_INFO
+        - DEPOSIT
+        - RETURN
+        - QUASI_CASH
+        - GET_TOKEN_INFO
+        - GOODS_WITH_CASHBACK
+        - PAYMENT_DEBIT
+        - PAYMENT_CREDIT
+        - PIN_CHANGE
+        - CHECK_TOKEN
+        - UNKNOWN_VALUE
 
     # ReversalExecute
     ReversalExecuteDto:

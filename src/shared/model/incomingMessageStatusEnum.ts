@@ -12,9 +12,9 @@
 export type IncomingMessageStatusEnum = (typeof IncomingMessageStatusEnum)[keyof typeof IncomingMessageStatusEnum];
 
 export const IncomingMessageStatusEnum = {
-    EXECUTED: 'EXECUTED',
+    APPROVED: 'APPROVED',
     PROCESSING: 'PROCESSING',
-    NEW: 'NEW',
+    RECEIVED: 'RECEIVED',
     REJECTED: 'REJECTED',
-    ERROR: 'ERROR',
+    SYSTEM_ERROR: 'SYSTEM_ERROR',
 } as const;

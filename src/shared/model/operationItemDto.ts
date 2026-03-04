@@ -7,6 +7,7 @@
  */
 import type { IncomingMessageStatusEnum } from './incomingMessageStatusEnum';
 import type { MoneyDto } from './moneyDto';
+import type { TransactionKind } from './transactionKind';
 import type { TransactionLifePhaseEnum } from './transactionLifePhaseEnum';
 
 export interface OperationItemDto {
@@ -53,7 +54,7 @@ export interface OperationItemDto {
      * Тип транзакции
      * @maxLength 255
      */
-    transactionKind?: string;
+    transactionKind?: TransactionKind;
     /** Транзакция является реверсом (реверсирует другую транзакцию) */
     isReversalTransaction?: boolean;
     transactionAmount?: MoneyDto;
