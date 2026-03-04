@@ -4,6 +4,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { useSearchParams } from 'react-router-dom';
 import { cardStatusRusList, cardStatusRusListOnlyClosed } from 'src/shared/constants/enumLists';
 import { CARD_STATUS_MAPPING } from 'src/shared/constants/uiMappings';
+import { useConfirm } from 'src/shared/hooks/useConfirm';
 import type { CardStatusEnum, SetCardStatusQueryDto } from 'src/shared/model';
 
 import { useCardsSearch } from '~/shared/api/useCardsSearch';
@@ -29,6 +30,8 @@ const statusList: Record<CardStatusEnum, string[]> = {
     CLOSED: [],
 };
 
+const message = (dpan?: string) => `Действительно ли вы хотите сменить сатутс у карты ${dpan ?? ''}?`;
+
 export const CardStatusForm = ({ closeModal }: CardStatusFormProps): JSX.Element => {
     const { handleSubmit, control } = useForm<SetCardStatusQueryDto>({
         mode: 'onChange',
@@ -39,13 +42,17 @@ export const CardStatusForm = ({ closeModal }: CardStatusFormProps): JSX.Element
     const { data } = useCardsSearch();
     const { mutate } = useChangeCardStatus({ callbackFn: closeModal });
 
-    const currentStatus = useMemo(() => {
+    const currentCard = useMemo(() => {
         const indx = data?.items.findIndex((card) => card.cardId == cardId);
         if (indx === -1 || indx === undefined) return undefined;
-        return data?.items[indx].status;
+        return data?.items[indx];
     }, [cardId, data?.items]);
 
+    const [ConfirmDialog, confirm] = useConfirm(message(currentCard?.dpan));
+
     const onSubmit: SubmitHandler<SetCardStatusQueryDto> = async (data) => {
+        const ok = await confirm();
+        if (!ok) return;
         if (!cardId) throw new Error(`Отсутствует кард айди: ${cardId}`);
         const status = getKeyByValue(CARD_STATUS_MAPPING, data.status);
         if (!status) throw new Error(`Не удалось прочитать статус: ${status}`);
@@ -53,49 +60,53 @@ export const CardStatusForm = ({ closeModal }: CardStatusFormProps): JSX.Element
     };
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)}>
-            <WrModalContent>
-                <Controller
-                    control={control}
-                    name='status'
-                    rules={{ required: { value: true, message: 'Обязательное поле' } }}
-                    render={({ field, fieldState }) => (
-                        <WrSelect
-                            dimension='s'
-                            label='Статус карты'
-                            placeholder={`Текущий статус: ${currentStatus}`}
-                            selectOptions={statusList[currentStatus ?? 'CLOSED']}
-                            required
-                            displayClearIcon
-                            {...field}
-                            status={fieldState.error ? 'error' : undefined}
-                            extraText={fieldState.error ? fieldState.error.message : undefined}
-                        />
-                    )}
-                />
-                <Controller
-                    control={control}
-                    name='comment'
-                    rules={{ required: { value: true, message: 'Обязательное поле' } }}
-                    render={({ field, fieldState }) => (
-                        <WrTextField
-                            dimension='m'
-                            label='Основание'
-                            title='Основание'
-                            placeholder='Укажите причину'
-                            required
-                            {...field}
-                            status={fieldState.error ? 'error' : undefined}
-                            extraText={fieldState.error ? fieldState.error.message : undefined}
-                        />
-                    )}
-                />
-            </WrModalContent>
-            <WrModalButtonPanel>
-                <WrButton type='submit' dimension='s'>
-                    Сменить статус
-                </WrButton>
-            </WrModalButtonPanel>
-        </form>
+        <>
+            <form onSubmit={handleSubmit(onSubmit)}>
+                <WrModalContent>
+                    <Controller
+                        control={control}
+                        name='status'
+                        rules={{ required: { value: true, message: 'Обязательное поле' } }}
+                        render={({ field, fieldState }) => (
+                            <WrSelect
+                                dimension='s'
+                                label='Статус карты'
+                                placeholder={`Текущий статус: ${currentCard?.status}`}
+                                selectOptions={statusList[currentCard?.status ?? 'CLOSED']}
+                                required
+                                displayClearIcon
+                                {...field}
+                                status={fieldState.error ? 'error' : undefined}
+                                extraText={fieldState.error ? fieldState.error.message : undefined}
+                            />
+                        )}
+                    />
+                    <Controller
+                        control={control}
+                        name='comment'
+                        rules={{ required: { value: true, message: 'Обязательное поле' } }}
+                        render={({ field, fieldState }) => (
+                            <WrTextField
+                                dimension='m'
+                                label='Основание'
+                                title='Основание'
+                                placeholder='Укажите причину'
+                                required
+                                {...field}
+                                maxLength={100}
+                                status={fieldState.error ? 'error' : undefined}
+                                extraText={fieldState.error ? fieldState.error.message : undefined}
+                            />
+                        )}
+                    />
+                </WrModalContent>
+                <WrModalButtonPanel>
+                    <WrButton type='submit' dimension='s'>
+                        Сменить статус
+                    </WrButton>
+                </WrModalButtonPanel>
+            </form>
+            <ConfirmDialog />
+        </>
     );
 };

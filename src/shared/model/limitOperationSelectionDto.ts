@@ -34,7 +34,7 @@ export interface LimitOperationSelectionDto {
      * Эквайер
      * @maxItems 1000
      */
-    acquier?: string[];
+    acquirer?: string[];
     /**
      * Разрешенный код MCC
      * @maxItems 1000

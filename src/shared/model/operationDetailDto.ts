@@ -14,6 +14,7 @@ import type { IncomingMessageTerminalDto } from './incomingMessageTerminalDto';
 import type { MoneyDto } from './moneyDto';
 import type { PurposeDto } from './purposeDto';
 import type { TokenKindEnum } from './tokenKindEnum';
+import type { TransactionKind } from './transactionKind';
 import type { TransactionLifePhaseEnum } from './transactionLifePhaseEnum';
 import type { TransactionUndoStateEnum } from './transactionUndoStateEnum';
 
@@ -68,7 +69,7 @@ export interface OperationDetailDto {
      * Тип транзакции
      * @maxLength 255
      */
-    transactionKind: string;
+    transactionKind: TransactionKind;
     /** Признак того, что транзакция является извещением (Advice) */
     isAdviceTransaction?: boolean;
     /** Транзакция является реверсом (реверсирует другую транзакцию) */

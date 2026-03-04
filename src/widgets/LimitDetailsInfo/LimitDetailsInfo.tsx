@@ -57,7 +57,7 @@ export const LimitDetailsInfo = ({ data }: LimitDetailsInfoProps): JSX.Element =
                 />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField label='Эквайер' value={data.operationSelection?.acquier?.join(', ')} />
+                <DetailsField label='Эквайер' value={data.operationSelection?.acquirer?.join(', ')} />
             </Styles.Row>
             <Styles.Row>
                 <DetailsField label='Разрешенный код MCC' value={data.operationSelection?.mcc?.join(', ')} />

@@ -63,5 +63,6 @@ export * from './sortingDto';
 export * from './taskDto';
 export * from './tokenKindEnum';
 export * from './transactionAmountDto';
+export * from './transactionKind';
 export * from './transactionLifePhaseEnum';
 export * from './transactionUndoStateEnum';
