@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 import type {
     ErmoFederatedComponentProps,
     ModuleOrchestrationApi,
@@ -13,12 +14,10 @@ import App from '~/app';
 const orchestrationApiMock: ModuleOrchestrationApi = {
     invokeBySystemCode: (...args) => Promise.resolve({ result: OperationResult.SUCCESS, ...args }),
     invoke: (...args) => {
-        // eslint-disable-next-line no-console
         console.log('invoke', ...args);
         return Promise.resolve({ result: OperationResult.SUCCESS, ...args });
     },
     finish: (...args) => {
-        // eslint-disable-next-line no-console
         console.log('finish', ...args);
         return Promise.resolve();
     },
@@ -44,13 +43,13 @@ const getOperationCodeBySystemCode: ErmoFederatedComponentProps['getOperationCod
     return Promise.resolve(code);
 };
 
-const navigateToScreen: ErmoFederatedComponentProps['navigateToScreen'] = () => {
+const navigateToScreen: ErmoFederatedComponentProps['navigateToScreen'] = (screenName) => {
+    console.log(`NAVIGATE TO: ${screenName}`);
     return Promise.resolve();
 };
 
 const startTask = (taskId: number) => {
-    // eslint-disable-next-line no-console
-    return Promise.resolve(console.log(`Start task: ${taskId}`));
+    return Promise.resolve(console.log(`STARTING TASK: ${taskId}`));
 };
 
 ReactDOM.render(

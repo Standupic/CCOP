@@ -1,4 +1,4 @@
-import type { CardStatusEnum } from '../model';
+import { CardStatusEnum } from '../model';
 
 export const CARD_PRODUCT_MAPPING: Record<string, string> = {
     SMB_UBC_MR_22002461_001: 'Виртуальная универсальная бизнес-карта',
@@ -125,14 +125,14 @@ export const AUTHENTICATION_MODE_MAPPING = {
 };
 
 export const CARD_STATUS_MAPPING: Record<CardStatusEnum, string> = {
-    NEW: 'Новая',
-    LOCKED: 'Не активирована',
-    ACTIVE: 'Активная',
-    BLOCKED: 'Заблокирована банком',
-    LOST: 'Потеряна',
-    STOLEN: 'Украдена',
-    DEACTIVATED: 'Заблокирована клиентом',
-    DAMAGED: 'Испорчена',
-    COMPROMISED: 'Скомпрометирована',
-    CLOSED: 'Закрыта',
+    NEW: `Новая (${CardStatusEnum.NEW})`,
+    LOCKED: `Не активирована (${CardStatusEnum.LOCKED})`,
+    ACTIVE: `Активная (${CardStatusEnum.ACTIVE})`,
+    BLOCKED: `Заблокирована банком (${CardStatusEnum.BLOCKED})`,
+    LOST: `Потеряна (${CardStatusEnum.LOST})`,
+    STOLEN: `Украдена (${CardStatusEnum.STOLEN})`,
+    DEACTIVATED: `Заблокирована клиентом (${CardStatusEnum.DEACTIVATED})`,
+    DAMAGED: `Испорчена (${CardStatusEnum.DAMAGED})`,
+    COMPROMISED: `Скомпрометирована (${CardStatusEnum.COMPROMISED})`,
+    CLOSED: `Закрыта (${CardStatusEnum.CLOSED})`,
 } as const;

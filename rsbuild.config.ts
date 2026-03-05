@@ -64,7 +64,7 @@ export default defineConfig((env): RsbuildConfig => {
                 },
                 output: {
                     publicPath: 'auto',
-                    chunkFilename: pkg.name + (isDevMode ? '[name].js' : '[name].[contenthash].js'),
+                    chunkFilename: `${pkg.name}_` + (isDevMode ? '[name].js' : '[name].[contenthash].js'),
                     globalObject: 'self',
                 },
             },
@@ -84,7 +84,7 @@ export default defineConfig((env): RsbuildConfig => {
             strictPort: true,
         },
         html: {
-            title: 'ms-akoul-m001-lan-ui',
+            title: 'ms-akoul-m030-lan-ui',
             template: './public/index.html',
             inject: false,
         },
@@ -112,10 +112,12 @@ export default defineConfig((env): RsbuildConfig => {
                       shared: {
                           react: {
                               requiredVersion: deps['react'],
+                              //   requiredVersion: '17.0.2',
                               singleton: true,
                           },
                           'react-dom': {
                               requiredVersion: deps['react-dom'],
+                              //   requiredVersion: '17.0.2',
                               singleton: true,
                           },
                           '@vtb-ermo/router': {

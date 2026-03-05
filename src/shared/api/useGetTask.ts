@@ -8,26 +8,31 @@ import { QUERY_KEYS } from './config';
 
 export const useGetTask = (logInfo: string): UseQueryResult<TaskDto, unknown> => {
     const taskId = new URLSearchParams(window.location.search).get('task-id');
-    const ermoProps = useErmoStore((state) => state.ermoProps);
+    const [ermoProps, getTaskEnabled, setGetTaskEnabled] = useErmoStore((state) => [
+        state.ermoProps,
+        state.getTaskEnabled,
+        state.setGetTaskEnabled,
+    ]);
 
     const query = useQuery({
         queryKey: [QUERY_KEYS.TASK],
         queryFn: async () => {
             console.log(
-                `GET TASK CALL\nDATE: ${new Date()}\nSCREEN: ${logInfo}\nTASK_ID: ${taskId}\nERMO_PROPS: `,
+                `GET TASK CALL\nDATE: ${new Date()}\nSCREEN: ${logInfo}\nTASK_ID_PARAM: ${taskId}\nERMO_PROPS: `,
                 ermoProps
             );
             const response = await apiClient.getTask();
             return response;
         },
         onSuccess: (data) => {
+            setGetTaskEnabled(false);
             ermoProps?.startTask(Number(data.id));
         },
-        enabled: taskId === null,
+        enabled: taskId === null && getTaskEnabled,
         retry: false,
         refetchOnWindowFocus: false,
         cacheTime: Infinity,
-        staleTime: 1000,
+        staleTime: Infinity,
         refetchOnMount: true,
     });
 

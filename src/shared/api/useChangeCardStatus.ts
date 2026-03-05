@@ -1,8 +1,9 @@
 import type { UseMutationResult } from '@tanstack/react-query';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import type { SetCardStatusQueryDto } from '../model';
 import { apiClient } from './client';
+import { QUERY_KEYS } from './config';
 
 interface MutationFnProps {
     cardId?: string | undefined;
@@ -16,11 +17,15 @@ interface UseChangeCardStatusProps {
 const useChangeCardStatus = ({
     callbackFn,
 }: UseChangeCardStatusProps): UseMutationResult<null, unknown, MutationFnProps, unknown> => {
+    const queryClient = useQueryClient();
     const query = useMutation({
         mutationFn: ({ cardId, body }: MutationFnProps) => {
             return apiClient.changeCardStatus(cardId, body);
         },
-        onSettled: callbackFn,
+        onSettled: () => {
+            queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.CARDS_SEARCH] });
+            callbackFn();
+        },
         cacheTime: Infinity,
         retry: false,
     });
