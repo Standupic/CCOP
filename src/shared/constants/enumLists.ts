@@ -19,5 +19,5 @@ export const terminalTypeList = Object.keys(TERMINAL_TYPE_MAPPING);
 export const cardEntryModeList = Object.keys(CARD_ENTRY_MODE_MAPPING);
 export const authenticationModeList = Object.keys(AUTHENTICATION_MODE_MAPPING);
 export const cardStatusList = Object.values(CardStatusEnum);
-export const cardStatusRusList = Object.values(CARD_STATUS_MAPPING);
+export const cardStatusRusList = Object.values(CARD_STATUS_MAPPING).filter((val) => val !== CARD_STATUS_MAPPING.NEW);
 export const cardStatusRusListOnlyClosed = [CARD_STATUS_MAPPING.CLOSED];

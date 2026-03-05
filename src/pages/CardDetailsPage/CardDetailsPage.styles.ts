@@ -10,7 +10,12 @@ export const Box = styled.div`
     gap: 14px;
 `;
 
-export const BackLink = styled.div``;
+export const BackLink = styled.div`
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+`;
 
 export const CardNumberWithBadges = styled.div``;
 

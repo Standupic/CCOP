@@ -107,10 +107,5 @@
     },
     "overrides": {
         "acorn": "8.11.2"
-    },
-    "msw": {
-        "workerDirectory": [
-            "public"
-        ]
     }
 }

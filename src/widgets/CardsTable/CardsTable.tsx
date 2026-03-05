@@ -67,7 +67,7 @@ const columnList: (setParam: (cardId: string) => void) => WrColumnType[] = (setP
     },
     {
         name: 'action',
-        title: 'Действие',
+        title: 'Действия',
         width: 200,
         renderCell(_: string, row: WrTableRowType & CardItemDto) {
             return (
