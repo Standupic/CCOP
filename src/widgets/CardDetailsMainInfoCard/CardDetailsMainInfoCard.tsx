@@ -16,6 +16,10 @@ export const CardDetailsMainInfoCard = ({ data }: CardDetailsMainInfoCardProps):
     return (
         <Styles.Container>
             <Styles.Row>
+                <DetailsField label='Основание последней смены статуса' value={data.comment} />
+                <DetailsField label='Дата и время смены статуса' value={undefined} />
+            </Styles.Row>
+            <Styles.Row>
                 <DetailsField label='Наименование продукта' value={CARD_PRODUCT_MAPPING[data.productCode]} />
                 <DetailsField label='Платежная система' value={data.paymentSystem} />
             </Styles.Row>
