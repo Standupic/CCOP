@@ -13,7 +13,7 @@ export const useGetOperationById = (operationId?: string): UseQueryResult<Operat
         queryFn: async () => await apiClient.fetchOperationById(operationId as string),
         onError: () => {
             publish({
-                id: 'reversalError',
+                id: `reversalError ${crypto.randomUUID()}`,
                 message: `Не удалось получить информацию по операции`,
                 type: 'DANGER',
             });

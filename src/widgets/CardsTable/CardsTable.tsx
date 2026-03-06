@@ -9,6 +9,7 @@ import { useCardsSearch } from '~/shared/api/useCardsSearch';
 import {
     WrButton,
     type WrColumnType,
+    WrHint,
     WrLink,
     WrNotificationItem,
     WrPill,
@@ -70,7 +71,7 @@ const columnList: (setParam: (cardId: string) => void) => WrColumnType[] = (setP
         title: 'Действия',
         width: 200,
         renderCell(_: string, row: WrTableRowType & CardItemDto) {
-            return (
+            const Btn = () => (
                 <WrButton
                     onClick={() => setParam(row.cardId)}
                     iconStart={<SystemArrowsHorizontalOutline />}
@@ -80,6 +81,13 @@ const columnList: (setParam: (cardId: string) => void) => WrColumnType[] = (setP
                 >
                     Сменить статус
                 </WrButton>
+            );
+            return row.status === 'CLOSED' ? (
+                <WrHint text='Cтатус карты окончательный и не подлежит смене'>
+                    <Btn />
+                </WrHint>
+            ) : (
+                <Btn />
             );
         },
     },

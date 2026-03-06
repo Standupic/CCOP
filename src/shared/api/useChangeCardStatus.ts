@@ -1,5 +1,6 @@
 import type { UseMutationResult } from '@tanstack/react-query';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useNotifications } from '@vtb-ermo/notifications';
 
 import type { SetCardStatusQueryDto } from '../model';
 import { apiClient } from './client';
@@ -18,13 +19,26 @@ const useChangeCardStatus = ({
     callbackFn,
 }: UseChangeCardStatusProps): UseMutationResult<null, unknown, MutationFnProps, unknown> => {
     const queryClient = useQueryClient();
+    const { publish } = useNotifications();
     const query = useMutation({
         mutationFn: ({ cardId, body }: MutationFnProps) => {
             return apiClient.changeCardStatus(cardId, body);
         },
-        onSettled: () => {
-            queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.CARDS_SEARCH] });
+        onSuccess: () => {
+            publish({
+                id: `changeStatusSuccess ${crypto.randomUUID()}`,
+                message: `Статус карты успешно изменен`,
+                type: 'SUCCESS',
+            });
+            queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.CARDS_SEARCH, QUERY_KEYS.CARD_DETAILS] });
             callbackFn();
+        },
+        onError: () => {
+            publish({
+                id: `changeStatusError ${crypto.randomUUID()}`,
+                message: `Не удалось изменить статус карты`,
+                type: 'DANGER',
+            });
         },
         cacheTime: Infinity,
         retry: false,

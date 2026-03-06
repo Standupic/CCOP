@@ -11,7 +11,7 @@ import { WrButton, WrT } from '../AdmiralWrappers';
 import * as Styles from './MainLayout.styles';
 
 export const MainLayout: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
-    const { mutate } = useCompleteTask();
+    const { mutate } = useCompleteTask(() => props.navigateToScreen('UPZP::UPZP::TaskQueue::taskQueue'));
     const { publish } = useNotifications();
     const [searchParams] = useSearchParams();
 
@@ -21,13 +21,11 @@ export const MainLayout: FC<ErmoFederatedMenuHandlerProps> = ({ ...props }) => {
     const completeTaskHandler = () => {
         if (taskId) {
             mutate(taskId);
-            props.navigateToScreen('UPZP::UPZP::TaskQueue::taskQueue');
         } else if (taskData && taskData.id) {
             mutate(taskData?.id);
-            props.navigateToScreen('UPZP::UPZP::TaskQueue::taskQueue');
         } else {
             publish({
-                id: 'taskCompletionError',
+                id: `taskCompletionError ${crypto.randomUUID()}`,
                 message: `Некорректный айди задачи:  ${taskData?.id}`,
                 type: 'DANGER',
             });

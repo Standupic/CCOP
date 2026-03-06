@@ -6,7 +6,7 @@ import { useErmoStore } from '../store/useErmoStore';
 import { apiClient } from './client';
 import { QUERY_KEYS } from './config';
 
-const useCompleteTask = (): UseMutationResult<TaskDto, unknown, string, unknown> => {
+const useCompleteTask = (callback: () => void): UseMutationResult<TaskDto, unknown, string, unknown> => {
     const [setGetTaskEnabled] = useErmoStore((state) => [state.setGetTaskEnabled]);
     const queryClient = useQueryClient();
     const query = useMutation({
@@ -14,6 +14,7 @@ const useCompleteTask = (): UseMutationResult<TaskDto, unknown, string, unknown>
         onSuccess: () => {
             setGetTaskEnabled(true);
             queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.TASK] });
+            callback();
         },
         cacheTime: Infinity,
         retry: false,
