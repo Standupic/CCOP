@@ -35,7 +35,7 @@ export const LimitModal: FC = () => {
                 {limitId === 'new' ? 'Установка лимита' : 'Редактировать лимит'}
             </WrModalTitle>
 
-            {limitId === 'new' ? <AddLimitForm onClose={onClose} /> : <EditLimitForm />}
+            {limitId === 'new' ? <AddLimitForm onClose={onClose} /> : <EditLimitForm onClose={onClose} />}
         </WrModal>
     ) : null;
 };

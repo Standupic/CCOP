@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect, useMemo } from 'react';
 import type { SubmitHandler } from 'react-hook-form';
 import { Controller, useForm } from 'react-hook-form';
 import type { OperationsFilterUI } from 'src/shared/store/useOperationsSearchStore';
@@ -46,16 +46,38 @@ export const OperationsForm = (): JSX.Element => {
         queryClient.removeQueries([QUERY_KEYS.OPERATIONS]);
     };
 
-    const watchWrapper = (fieldName: keyof OperationsFilterUI) => {
-        const val = watch(fieldName);
-        return val ?? '';
-    };
+    const watchWrapper = useCallback(
+        (fieldName: keyof OperationsFilterUI) => {
+            const val = watch(fieldName);
+            return val ?? '';
+        },
+        [watch]
+    );
 
     const onSubmit: SubmitHandler<OperationsFilterUI> = (data) => {
         setFilterStore(data);
         resetPagination();
         setSearchEnabled(true);
     };
+
+    const bottomFieldsNotFilled = useMemo(() => {
+        return (
+            watchWrapper('rrn').length === 0 &&
+            watchWrapper('arn').length === 0 &&
+            watchWrapper('authorizationCode').length === 0
+        );
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [watchWrapper('rrn'), watchWrapper('arn'), watchWrapper('authorizationCode')]);
+
+    const isCardNumRequired = useMemo(() => {
+        return watchWrapper('accountNumber').length === 0 && bottomFieldsNotFilled;
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [watchWrapper('accountNumber'), bottomFieldsNotFilled]);
+
+    const isAccNumRequired = useMemo(() => {
+        return watchWrapper('pan').length === 0 && bottomFieldsNotFilled;
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [watchWrapper('pan'), bottomFieldsNotFilled]);
 
     /**
      * Эффект необходим для скрытия не шифрованного номера карты
@@ -90,7 +112,7 @@ export const OperationsForm = (): JSX.Element => {
                             minLength: { value: 16, message: 'Номер карты - 16 символов' },
                             maxLength: { value: 16, message: 'Номер карты - 16 символов' },
                             required: {
-                                value: watchWrapper('accountNumber').length === 0,
+                                value: isCardNumRequired,
                                 message: 'Поле является обязательным',
                             },
                             pattern: { value: /^[a-zA-Z0-9]{16}$/, message: 'Использованы некорректные символы' },
@@ -111,7 +133,7 @@ export const OperationsForm = (): JSX.Element => {
                                 label='Номер карты'
                                 style={{ width: 320 }}
                                 dimension='s'
-                                required={watchWrapper('accountNumber').length === 0}
+                                required={isCardNumRequired}
                                 {...field}
                                 status={
                                     fieldState.isTouched && fieldState.error && !field.disabled ? 'error' : undefined
@@ -134,7 +156,7 @@ export const OperationsForm = (): JSX.Element => {
                             minLength: { value: 20, message: 'Номер счета - 20 символов' },
                             maxLength: { value: 20, message: 'Номер счета - 20 символов' },
                             required: {
-                                value: watchWrapper('pan').length === 0,
+                                value: isAccNumRequired,
                                 message: 'Поле является обязательным',
                             },
                             pattern: {
@@ -147,7 +169,7 @@ export const OperationsForm = (): JSX.Element => {
                                 label='Номер счета'
                                 style={{ width: 320 }}
                                 dimension='s'
-                                required={watchWrapper('pan').length === 0}
+                                required={isAccNumRequired}
                                 {...field}
                                 status={
                                     fieldState.isTouched && fieldState.error && !field.disabled ? 'error' : undefined
@@ -168,10 +190,7 @@ export const OperationsForm = (): JSX.Element => {
                         defaultValue={operationsFilterStore.period}
                         rules={{
                             required: {
-                                value:
-                                    watchWrapper('rrn').length === 0 &&
-                                    watchWrapper('arn').length === 0 &&
-                                    watchWrapper('authorizationCode').length === 0,
+                                value: bottomFieldsNotFilled,
                                 message: 'Поле является обязательным',
                             },
                             validate: {
@@ -192,11 +211,7 @@ export const OperationsForm = (): JSX.Element => {
                                     }
                                     field.onChange(e);
                                 }}
-                                required={
-                                    watchWrapper('rrn').length === 0 &&
-                                    watchWrapper('arn').length === 0 &&
-                                    watchWrapper('authorizationCode').length === 0
-                                }
+                                required={bottomFieldsNotFilled}
                                 status={fieldState.error ? 'error' : undefined}
                                 extraText={fieldState.error ? fieldState.error.message : undefined}
                                 displayClearIcon
