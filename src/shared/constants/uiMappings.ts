@@ -1,3 +1,4 @@
+import type { TransactionKind, TransactionLifePhaseEnum } from '../model';
 import { CardStatusEnum } from '../model';
 
 export const CARD_PRODUCT_MAPPING: Record<string, string> = {
@@ -60,6 +61,45 @@ export const OPERATION_SELECTION_CODE_MAPPING: Record<string, string> = {
     ADJUSTMENT: 'Возмещение по претензиям',
 };
 
+export const OPERATION_LIFE_PHASE_MAPPING: Record<TransactionLifePhaseEnum, string> = {
+    AUTH: 'Авторизация',
+    CHARGEBACK: 'Спор (банк-эмитент списывает сумму с банка-эквайера)',
+    CHARGEBACK2: 'Второй этап спора',
+    CHARGEBACK2NOTIFY: 'Уведомление о втором Chargeback',
+    CHARGEBACK_NOTIFY: 'Уведомление о получении Chargeback',
+    PRESENTMENT: 'Клиринг',
+    PRESENTMENT_NOTIFY: 'Уведомление о клиринговой операции',
+    PRESENTMENT_RS: 'Ответ на Клиринг',
+    REPRESENTMENT: 'Оспаривание Chargeback',
+    REPRESENTMENT_NOTIFY: 'Уведомление о создании Representment',
+    RETRIEVAL: 'Запрос документов',
+    RETRIEVAL_NOTIFY: 'Уведомление о создании Retrieval',
+    RETRIEVAL_RS: 'Ответ на запрос документов',
+    RETRIEVAL_RS_NOTIFY: 'Уведомление, что ответ на Retrieval отправлен',
+    SINGLE: 'Авторизация и финансовое списание происходят одновременно',
+    SINGLE_NOTIFY: 'Уведомление о Single-операции',
+    SINGLE_RS: 'Ответ на Single-запрос',
+    TERMINAL_COMPLETION: 'Финализация операции со стороны терминала',
+    WRITEOFF_DEFERRED_NOTIFY: 'Уведомление об отложенном списании',
+    WRITEOFF_DEFERRED: 'Отложенное списание',
+};
+
+export const TRANSACTION_KIND_MAPPING: Record<TransactionKind, string> = {
+    GOODS: 'Покупка',
+    CASH: 'Выдача наличных',
+    GOODS_WITH_CASHBACK: 'Покупка со сдачей',
+    QUASI_CASH: 'Квази-кеш (ставки, тотализаторы и др.)',
+    GET_CONTRACT_INFO: 'Запрос баланса',
+    GET_TOKEN_INFO: 'Запрос мини-выписки',
+    DEPOSIT: 'Внесение наличных',
+    RETURN: 'Возврат',
+    PAYMENT_DEBIT: 'P2P дебетовая, переводы',
+    PAYMENT_CREDIT: 'P2P кредитовая, переводы',
+    CHECK_TOKEN: '',
+    PIN_CHANGE: '',
+    UNKNOWN_VALUE: '',
+};
+
 export const LIMIT_STATUS_MAPPING: Record<string, string> = {
     ACTIVE: 'активный',
     NOT_ACTIVE: 'неактивный',
@@ -88,12 +128,21 @@ export const LIMIT_LEVEL_MAPPING: Record<string, string> = {
 };
 
 export const TERMINAL_TYPE_MAPPING: Record<string, string> = {
-    Adm: 'депозитная машина',
-    Atm: 'банкомат',
-    Ecom: 'онлайн платежи',
-    Pos: 'ПОС-терминал',
-    Man: 'ручной',
-    Sst: 'самообслуживание',
+    ADM: 'депозитная машина',
+    ATM: 'банкомат',
+    ECOM: 'онлайн платежи',
+    POS: 'ПОС-терминал',
+    MAN: 'ручной',
+    SST: 'самообслуживание',
+};
+
+export const TERMINAL_TYPE_MAPPING_BADGES: Record<string, string> = {
+    POS: `(Point of Sale)\nТерминал, расположенный на точке продаж`,
+    ATM: `(Automated Teller Machine)\nБанкомат`,
+    ECOM: `(E-commerce)\nОнлайн платежи через интернет`,
+    MAN: `(Manual)\nРучная обработка операции без онлайн-связи`,
+    ADM: `(Automated Deposit Machine)\nДепозитный банкомат. Для приёма наличных денежных средств.`,
+    SAT: `(Self-Service Automated Terminal)\nТерминал самообслуживания`,
 };
 
 export const CARD_ENTRY_MODE_MAPPING: Record<string, string> = {

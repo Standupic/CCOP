@@ -24,13 +24,16 @@ const useChangeCardStatus = ({
         mutationFn: ({ cardId, body }: MutationFnProps) => {
             return apiClient.changeCardStatus(cardId, body);
         },
-        onSuccess: () => {
+        onSuccess: async () => {
             publish({
                 id: `changeStatusSuccess ${crypto.randomUUID()}`,
                 message: `Статус карты успешно изменен`,
                 type: 'SUCCESS',
             });
-            queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.CARDS_SEARCH, QUERY_KEYS.CARD_DETAILS] });
+            await Promise.all([
+                queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.CARDS_SEARCH] }),
+                queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.CARD_DETAILS] }),
+            ]);
             callbackFn();
         },
         onError: () => {
