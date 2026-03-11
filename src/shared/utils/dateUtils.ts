@@ -32,6 +32,10 @@ export const formatDate = (
         return '';
     }
 
+    if (date === 'null' || date === null) {
+        return date;
+    }
+
     // 'dd.MM.yyyy HH:mm:ss'
     // "2023-10-05T14:48:00.000Z"
 
