@@ -36,7 +36,7 @@ export const ReversalButton: FC<ReversalButtonProps> = ({
     const isDisabledStatus =
         operationStatus === 'REJECTED' ||
         operationStatus === 'PROCESSING' ||
-        operationStatus === 'APPROVED' ||
+        operationStatus === 'RECEIVED' ||
         operationStatus === 'SYSTEM_ERROR';
 
     const isDisabledKind =
