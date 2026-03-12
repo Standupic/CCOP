@@ -128,21 +128,21 @@ export const LIMIT_LEVEL_MAPPING: Record<string, string> = {
 };
 
 export const TERMINAL_TYPE_MAPPING: Record<string, string> = {
-    ADM: 'депозитная машина',
-    ATM: 'банкомат',
-    ECOM: 'онлайн платежи',
-    POS: 'ПОС-терминал',
-    MAN: 'ручной',
-    SST: 'самообслуживание',
+    Adm: 'депозитная машина',
+    Atm: 'банкомат',
+    Ecom: 'онлайн платежи',
+    Pos: 'ПОС-терминал',
+    Man: 'ручной',
+    Sst: 'самообслуживание',
 };
 
 export const TERMINAL_TYPE_MAPPING_BADGES: Record<string, string> = {
-    POS: `(Point of Sale)\nТерминал, расположенный на точке продаж`,
-    ATM: `(Automated Teller Machine)\nБанкомат`,
-    ECOM: `(E-commerce)\nОнлайн платежи через интернет`,
-    MAN: `(Manual)\nРучная обработка операции без онлайн-связи`,
-    ADM: `(Automated Deposit Machine)\nДепозитный банкомат. Для приёма наличных денежных средств.`,
-    SAT: `(Self-Service Automated Terminal)\nТерминал самообслуживания`,
+    Pos: `(Point of Sale)\nТерминал, расположенный на точке продаж`,
+    Atm: `(Automated Teller Machine)\nБанкомат`,
+    Ecom: `(E-commerce)\nОнлайн платежи через интернет`,
+    Man: `(Manual)\nРучная обработка операции без онлайн-связи`,
+    Adm: `(Automated Deposit Machine)\nДепозитный банкомат. Для приёма наличных денежных средств.`,
+    Sat: `(Self-Service Automated Terminal)\nТерминал самообслуживания`,
 };
 
 export const CARD_ENTRY_MODE_MAPPING: Record<string, string> = {
