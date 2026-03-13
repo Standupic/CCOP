@@ -1,4 +1,5 @@
 import type { AxiosResponse } from 'axios';
+import { AxiosError } from 'axios';
 import axios from 'axios';
 
 import type {
@@ -8,6 +9,7 @@ import type {
     DictionaryMccDto,
     DictionaryOksmDto,
     DictionaryOkvDto,
+    ErrorList,
     FormsConfigurationDto,
     LimitDetailDto,
     LimitSearchQueryDto,
@@ -30,6 +32,20 @@ export enum TaskStatus {
     PROCESS = 'PROCESS',
     COMPLETED = 'COMPLETED',
 }
+
+const handleError = (error: AxiosError<ErrorList> | unknown, defaultMsg: string) => {
+    if (error instanceof AxiosError) {
+        const responseData = error.response?.data;
+        const status = error.response?.status;
+        const statusText = error.response?.statusText;
+        const msg = `${defaultMsg}\nСтатус: ${status},\nСообщение: ${statusText},\nДанные:\n${JSON.stringify(responseData)}`;
+
+        return new Error(msg);
+    } else {
+        // Это не ошибка Axios — например, сеть недоступна, таймаут и т.п.
+        return new Error(`${defaultMsg}\n${error}`);
+    }
+};
 
 const apiAxiosClient = axios.create({
     baseURL: API_URL,
@@ -73,7 +89,7 @@ const searchCards = async (cardNum: string): Promise<CardSearchResultDto> => {
 
         return resp.data;
     } catch (error) {
-        throw new Error(`Во время запроса произошла ошибка: ${error}`);
+        throw handleError(error, `Во время запроса произошла ошибка.`);
     }
 };
 
@@ -82,7 +98,7 @@ const fetchCardDetailsById = async (cardId?: string): Promise<CardDetailDto> => 
         const response: AxiosResponse<CardDetailDto> = await apiAxiosClient.get(getApiUrl('GET_CARD_BY_ID', cardId));
         return response.data;
     } catch (error) {
-        throw new Error(`Ошибка во время запроса детальной информации по карте: ${error}`);
+        throw handleError(error, `Ошибка во время запроса детальной информации по карте.`);
     }
 };
 
@@ -91,7 +107,7 @@ const changeCardStatus = async (cardId?: string, body?: SetCardStatusQueryDto): 
         const response: AxiosResponse<null> = await apiAxiosClient.post(getApiUrl('CHANGE_CARD_STATUS', cardId), body);
         return response.data;
     } catch (error) {
-        throw new Error(`Ошибка во время изменения статуса карты: ${error}`);
+        throw handleError(error, `Ошибка во время изменения статуса карты.`);
     }
 };
 
@@ -104,7 +120,7 @@ const fetchOperationsByFilter = async (body: OperationSearchQueryDto): Promise<O
 
         return response.data;
     } catch (error) {
-        throw new Error(`Ошибка во время запроса операций по карте: ${error}`);
+        throw handleError(error, `Ошибка во время запроса операций по карте.`);
     }
 };
 
@@ -116,7 +132,7 @@ const fetchOperationById = async (operationId: string): Promise<OperationDetailD
 
         return response.data;
     } catch (error) {
-        throw new Error(`Ошибка во время запроса операций: ${error}`);
+        throw handleError(error, `Ошибка во время запроса операций.`);
     }
 };
 
@@ -129,7 +145,7 @@ const reversalOperation = async ({ operationId, ...body }: ReversalRequestData):
 
         return response.data;
     } catch (error) {
-        throw new Error(`Ошибка во время запроса операций по карте: ${error}`);
+        throw handleError(error, `Ошибка во время запроса операций по карте.`);
     }
 };
 
@@ -142,7 +158,7 @@ const fetchLimits = async (query: LimitSearchQueryDto): Promise<LimitSearchResul
 
         return response.data;
     } catch (error) {
-        throw new Error(`Ошибка во время запроса лимитов: ${error}`);
+        throw handleError(error, `Ошибка во время запроса лимитов.`);
     }
 };
 
@@ -152,7 +168,7 @@ const fetchLimitById = async (limitId: string): Promise<LimitDetailDto> => {
 
         return response.data;
     } catch (error) {
-        throw new Error(`Ошибка во время получения детальной информации по лимиту (ID: ${limitId}): ${error}`);
+        throw handleError(error, `Ошибка во время получения детальной информации по лимиту (ID: ${limitId})`);
     }
 };
 
@@ -161,7 +177,7 @@ const addLimit = async (body: AddLimitFormDto): Promise<LimitDetailDto> => {
         const response: AxiosResponse<LimitDetailDto> = await apiAxiosClient.post(getApiUrl('ADD_LIMIT'), body);
         return response.data;
     } catch (error) {
-        throw new Error(`Ошибка во время добавления лимита: ${error}`);
+        throw handleError(error, `Ошибка во время добавления лимита.`);
     }
 };
 
@@ -170,7 +186,7 @@ const fetchRoles = async (): Promise<FormsConfigurationDto> => {
         const response: AxiosResponse<FormsConfigurationDto> = await apiAxiosClient.get(getApiUrl('ROLES'));
         return response.data;
     } catch (error) {
-        throw new Error(`Ошибка во время получения ролей: ${error}`);
+        throw handleError(error, 'Ошибка во время получения ролей.');
     }
 };
 
@@ -181,7 +197,7 @@ const getTask = async (): Promise<TaskDto> => {
         });
         return response.data;
     } catch (error) {
-        throw new Error(`Ошибка во время получения номера задачи: ${error}`);
+        throw handleError(error, `Ошибка во время получения номера задачи.`);
     }
 };
 
@@ -193,7 +209,7 @@ const completeTask = async (id: string): Promise<TaskDto> => {
         });
         return response.data;
     } catch (error) {
-        throw new Error(`Ошибка во время завершения задачи: ${error}`);
+        throw handleError(error, `Ошибка во время завершения задачи.`);
     }
 };
 
@@ -202,7 +218,7 @@ const getDictMcc = async (): Promise<DictionaryMccDto[]> => {
         const response: AxiosResponse<DictionaryMccDto[]> = await apiAxiosClient.get(getApiUrl('DICT_MCC'));
         return response.data;
     } catch (error) {
-        throw new Error(`Ошибка во время получения справочника MCC: ${error}`);
+        throw handleError(error, `Ошибка во время получения справочника MCC.`);
     }
 };
 
@@ -211,7 +227,7 @@ const getDictOkv = async (): Promise<DictionaryOkvDto[]> => {
         const response: AxiosResponse<DictionaryOkvDto[]> = await apiAxiosClient.get(getApiUrl('DICT_OKV'));
         return response.data;
     } catch (error) {
-        throw new Error(`Ошибка во время получения справочника валют: ${error}`);
+        throw handleError(error, `Ошибка во время получения справочника валют.`);
     }
 };
 
@@ -220,7 +236,7 @@ const getDictOksm = async (): Promise<DictionaryOksmDto[]> => {
         const response: AxiosResponse<DictionaryOksmDto[]> = await apiAxiosClient.get(getApiUrl('DICT_OKSM'));
         return response.data;
     } catch (error) {
-        throw new Error(`Ошибка во время получения справочника стран: ${error}`);
+        throw handleError(error, `Ошибка во время получения справочника стран.`);
     }
 };
 
