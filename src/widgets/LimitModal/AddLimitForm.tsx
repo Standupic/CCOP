@@ -1,4 +1,3 @@
-import { useQueryClient } from '@tanstack/react-query';
 import React, { useMemo } from 'react';
 import type { ControllerRenderProps, SubmitHandler } from 'react-hook-form';
 import { Controller, useForm } from 'react-hook-form';
@@ -17,7 +16,6 @@ import { LimitLevelEnum } from 'src/shared/model';
 import { type AddLimitFormDto, useAddLimitStore } from 'src/shared/store/useAddLimitStore';
 import styled from 'styled-components';
 
-import { QUERY_KEYS } from '~/shared/api/config';
 import useAddLimit from '~/shared/api/useAddLimit';
 import { useGetCardDetails } from '~/shared/api/useGetCardDetails';
 import { useGetDictMcc, useGetDictOksm, useGetDictOkv } from '~/shared/api/useGetDictionaries';
@@ -69,8 +67,7 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
     const { data: cardData } = useGetCardDetails({ cardId });
 
     const [setFilter] = useAddLimitStore((state) => [state.setFilter]);
-    const { mutate } = useAddLimit();
-    const queryClient = useQueryClient();
+    const { mutate } = useAddLimit(onClose);
 
     const onSubmit: SubmitHandler<AddLimitFormDto> = (data) => {
         const level = getValues('level');
@@ -97,8 +94,6 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
 
         setFilter(data);
         mutate();
-        onClose();
-        queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.LIMITS] });
     };
 
     const onMultiSelectChange = (field: ControllerRenderProps) => {
@@ -230,14 +225,12 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='periodLen'
-                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
                                 <WrInputField
                                     dimension='s'
                                     label='Продолжительность периода'
                                     title='Продолжительность периода'
                                     placeholder='Введите продолжительность'
-                                    required
                                     {...field}
                                     status={fieldState.error ? 'error' : undefined}
                                     extraText={fieldState.error ? fieldState.error.message : undefined}
@@ -462,6 +455,7 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='comment'
+                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
                             render={({ field }) => (
                                 <WrInputField
                                     dimension='s'
