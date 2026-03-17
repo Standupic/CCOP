@@ -22,6 +22,7 @@ export type EditLimitFormDto = Pick<
     | 'holderId'
     | 'representativeId'
     | 'status'
+    | 'limitId'
 >;
 
 export interface EditLimitStore {

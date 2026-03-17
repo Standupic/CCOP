@@ -1,7 +1,7 @@
-import { useQueryClient } from '@tanstack/react-query';
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import type { ControllerRenderProps, SubmitHandler } from 'react-hook-form';
 import { Controller, useForm } from 'react-hook-form';
+import { useSearchParams } from 'react-router-dom';
 import {
     authenticationModeList,
     cardEntryModeList,
@@ -14,9 +14,9 @@ import {
 import { type EditLimitFormDto, useEditLimitStore } from 'src/shared/store/useEditLimitStore';
 import styled from 'styled-components';
 
-import { QUERY_KEYS } from '~/shared/api/config';
 import useAddLimit from '~/shared/api/useAddLimit';
 import { useGetDictMcc, useGetDictOksm, useGetDictOkv } from '~/shared/api/useGetDictionaries';
+import { useGetLimitDetails } from '~/shared/api/useGetLimitDetails';
 import { WrButton, WrInputField, WrModalButtonPanel, WrModalContent, WrSelect, WrT } from '~/shared/ui/AdmiralWrappers';
 import { ErrorScreen } from '~/shared/ui/ErrorScreen';
 import { LoadingScreen } from '~/shared/ui/LoadingScreen/LoadingScreen';
@@ -65,19 +65,26 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
     const { data: dataOkv, isLoading: isLoadingOkv, isError: isErrorOkv } = useGetDictOkv();
     const { data: dataOksm, isLoading: isLoadingOksm, isError: isErrorOksm } = useGetDictOksm();
 
-    const { control, handleSubmit } = useForm<EditLimitFormDto>({
+    const [searchParams] = useSearchParams();
+    const limitId = searchParams.get('limitModal') as string;
+
+    const {
+        data: limitData,
+        isLoading: isLoadingLimitData,
+        isError: isErrorLimitData,
+    } = useGetLimitDetails({ limitId });
+
+    const { control, handleSubmit, reset } = useForm<EditLimitFormDto>({
         mode: 'onBlur',
+        defaultValues: limitData,
     });
 
     const [setFilter] = useEditLimitStore((state) => [state.setFilter]);
-    const { mutate } = useAddLimit();
-    const queryClient = useQueryClient();
+    const { mutate } = useAddLimit(onClose);
 
     const onSubmit: SubmitHandler<EditLimitFormDto> = (data) => {
-        setFilter(data);
+        setFilter({ ...data, limitId });
         mutate();
-        onClose();
-        queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.LIMITS] });
     };
 
     const onMultiSelectChange = (field: ControllerRenderProps) => {
@@ -86,6 +93,10 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
             field.onChange(newValues);
         };
     };
+
+    useEffect(() => {
+        reset(limitData);
+    }, [limitData, reset]);
 
     const mccList = useMemo(() => {
         if (!dataMcc) return [];
@@ -102,11 +113,11 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
         return dataOksm.map((oksm) => oksm.value);
     }, [dataOksm]);
 
-    if (isLoadingMcc || isLoadingOkv || isLoadingOksm) {
+    if (isLoadingMcc || isLoadingOkv || isLoadingOksm || isLoadingLimitData) {
         return <LoadingScreen />;
     }
 
-    if (isErrorMcc || isErrorOkv || isErrorOksm) {
+    if (isErrorMcc || isErrorOkv || isErrorOksm || isErrorLimitData) {
         return <ErrorScreen errorMessage='Не удалось получить справочную информацию.' />;
     }
 
@@ -190,14 +201,12 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='periodLen'
-                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
                                 <WrInputField
                                     dimension='s'
                                     label='Продолжительность периода'
                                     title='Продолжительность периода'
                                     placeholder='Введите продолжительность'
-                                    required
                                     {...field}
                                     status={fieldState.error ? 'error' : undefined}
                                     extraText={fieldState.error ? fieldState.error.message : undefined}
@@ -248,14 +257,12 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='operationSelection.operationKind'
-                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
                                 <WrSelect
                                     label='Тип операции'
                                     placeholder='Выберите значения'
                                     dimension='s'
                                     selectOptions={operationSelectionCodeList}
-                                    required
                                     {...field}
                                     multiple
                                     //@ts-expect-error unknown-type-error
@@ -268,14 +275,12 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='operationSelection.terminalType'
-                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
                                 <WrSelect
                                     label='Тип терминала'
                                     placeholder='Выберите значения'
                                     dimension='s'
                                     selectOptions={terminalTypeList}
-                                    required
                                     {...field}
                                     multiple
                                     //@ts-expect-error unknown-type-error
@@ -288,14 +293,12 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='operationSelection.cardEntryMode'
-                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
                                 <WrSelect
                                     label='Способ предъявления карты'
                                     placeholder='Выберите значения'
                                     dimension='s'
                                     selectOptions={cardEntryModeList}
-                                    required
                                     {...field}
                                     multiple
                                     //@ts-expect-error unknown-type-error
@@ -310,14 +313,12 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='operationSelection.authenticationMode'
-                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
                                 <WrSelect
                                     label='Способ аутентификации'
                                     placeholder='Выберите значения'
                                     dimension='s'
                                     selectOptions={authenticationModeList}
-                                    required
                                     {...field}
                                     multiple
                                     //@ts-expect-error unknown-type-error
@@ -332,14 +333,12 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='operationSelection.mcc'
-                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
                                 <WrSelect
                                     label='Разрешенный код MCC'
                                     placeholder='Выберите значения'
                                     dimension='s'
                                     selectOptions={mccList}
-                                    required
                                     {...field}
                                     multiple
                                     //@ts-expect-error unknown-type-error
@@ -354,14 +353,12 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='operationSelection.area'
-                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
                                 <WrSelect
                                     label='Регион, в котором выполняется авторизация операции'
                                     placeholder='Выберите регион'
                                     dimension='s'
                                     selectOptions={oksmList}
-                                    required
                                     {...field}
                                     multiple
                                     //@ts-expect-error unknown-type-error
@@ -374,14 +371,12 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='operationSelection.currency'
-                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
                                 <WrSelect
                                     label='Валюта транзакции'
                                     placeholder='Выберите значения'
                                     dimension='s'
                                     selectOptions={okvList}
-                                    required
                                     {...field}
                                     multiple
                                     //@ts-expect-error unknown-type-error
@@ -477,7 +472,6 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     label='Основание'
                                     placeholder='Введите основание'
                                     title='Основание'
-                                    required
                                     {...field}
                                 />
                             )}
