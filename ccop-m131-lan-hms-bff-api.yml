@@ -259,7 +259,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LimitDetailDto'
+              $ref: '#/components/schemas/AddLimitDto'
       responses:
         '200':
           description: Информация об успешно добавленном лимите
@@ -1181,6 +1181,9 @@ components:
           type: string
           maxLength: 255
           description: Источник данных о лимите
+        productCode:
+          type: string
+          description: Код продукта
         limitUtilization:
           $ref: '#/components/schemas/LimitUtilizationDto'
         currency:
@@ -1206,6 +1209,21 @@ components:
           type: string
           maxLength: 255
           description: Основание изменения параметров (заполняется сотрудником УСКО вручную в случае, если были изменения параметров лимита)
+
+    AddLimitDto:
+      type: object
+      required:
+        - limitDetail
+      allOf:
+        - $ref: '#/components/schemas/LimitDetailDto'
+        - type: object
+          properties:
+            resetUtilization:
+              type: boolean
+              description: Необходимость сброса счетчиков при изменении параметров лимита (Не заполняется по SINGLE, SLIDING_*, по другим типам лимитов обязательно)
+            resetCounterResetTime:
+              type: boolean
+              description: Признак необходимости сброса текущего периода лимита при обновлении при изменении параметров лимита (Не заполняется по SINGLE, SLIDING_*, по другим типам лимитов обязательно)
 
     LimitStatusEnum:
       type: string
