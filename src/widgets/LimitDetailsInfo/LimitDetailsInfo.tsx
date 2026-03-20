@@ -21,7 +21,7 @@ export const LimitDetailsInfo = ({ data }: LimitDetailsInfoProps): JSX.Element =
                 <DetailsField label='Дата последнего изменения лимита' value={data.dateModify} />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField label='Код группы лиимтов' value={data.groupCode} />
+                <DetailsField label='Код группы лимитов' value={data.groupCode} />
                 <DetailsField label='Период расчета лимита' value={data.periodType} />
                 <DetailsField label='Продолжительность периода' value={data.periodLen} />
             </Styles.Row>

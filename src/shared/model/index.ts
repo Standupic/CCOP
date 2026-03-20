@@ -8,6 +8,8 @@
 
 export * from './accountDto';
 export * from './activationTypeEnum';
+export * from './addLimitDto';
+export * from './addLimitDtoAllOf';
 export * from './bankingDetailDto';
 export * from './cardClientDto';
 export * from './cardDetailDto';

@@ -22,7 +22,7 @@ export const CardDetailsLimitsTable: React.FC = () => {
     const { data: cardData } = useGetCardDetails({ cardId });
 
     const isDisabled = useMemo(() => {
-        return cardData?.gbl !== 'CIB';
+        return cardData?.gbl !== 'CIB' || cardData.status !== 'ACTIVE';
     }, [cardData]);
 
     const [setSearchEnabled, pagination, setPage, setPageSize] = useCardDetailsLimitsStore((state) => [

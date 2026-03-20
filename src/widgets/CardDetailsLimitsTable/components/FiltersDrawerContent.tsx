@@ -19,7 +19,8 @@ interface FiltersDrawerContentProps {
 }
 
 export const FiltersDrawerContent: React.FC<FiltersDrawerContentProps> = ({ setOpened }) => {
-    const [setFilter, resetFilter, resetPagination, setSearchEnabled] = useCardDetailsLimitsStore((state) => [
+    const [filter, setFilter, resetFilter, resetPagination, setSearchEnabled] = useCardDetailsLimitsStore((state) => [
+        state.filter,
         state.setFilter,
         state.resetFilter,
         state.resetPagination,
@@ -27,6 +28,7 @@ export const FiltersDrawerContent: React.FC<FiltersDrawerContentProps> = ({ setO
     ]);
     const { handleSubmit, control, reset } = useForm<LimitsFilterUI>({
         mode: 'onBlur',
+        defaultValues: filter,
     });
 
     const onSubmit: SubmitHandler<LimitsFilterUI> = (data) => {
@@ -38,7 +40,7 @@ export const FiltersDrawerContent: React.FC<FiltersDrawerContentProps> = ({ setO
 
     const onReset = () => {
         resetFilter();
-        reset();
+        reset({ levels: [], operationSelectionCodes: [], periodTypes: [], sourcesInfo: [], statuses: [] });
     };
     const onMultiSelectChange = (field: ControllerRenderProps) => {
         return (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -59,6 +61,7 @@ export const FiltersDrawerContent: React.FC<FiltersDrawerContentProps> = ({ setO
                                 dimension='s'
                                 style={{ width: '100%' }}
                                 title='Статус'
+                                label='Статус'
                                 placeholder='Выберите значение'
                                 selectOptions={limitStatusesList}
                                 {...field}
@@ -75,6 +78,7 @@ export const FiltersDrawerContent: React.FC<FiltersDrawerContentProps> = ({ setO
                                 dimension='s'
                                 style={{ width: '100%' }}
                                 title='Источник данных'
+                                label='Источник данных'
                                 placeholder='Выберите значение'
                                 selectOptions={limitSourcelList}
                                 {...field}
@@ -91,6 +95,7 @@ export const FiltersDrawerContent: React.FC<FiltersDrawerContentProps> = ({ setO
                                 dimension='s'
                                 style={{ width: '100%' }}
                                 title='Тип лимита'
+                                label='Тип лимита'
                                 placeholder='Выберите значение'
                                 selectOptions={limitTypeList}
                                 {...field}
@@ -107,6 +112,7 @@ export const FiltersDrawerContent: React.FC<FiltersDrawerContentProps> = ({ setO
                                 dimension='s'
                                 style={{ width: '100%' }}
                                 title='Период расчета лимита'
+                                label='Период расчета лимита'
                                 placeholder='Выберите значение'
                                 selectOptions={limitPeriodList}
                                 {...field}
@@ -123,6 +129,7 @@ export const FiltersDrawerContent: React.FC<FiltersDrawerContentProps> = ({ setO
                                 dimension='s'
                                 style={{ width: '100%' }}
                                 title='Уровень применения лимита'
+                                label='Уровень применения лимита'
                                 placeholder='Выберите значение'
                                 selectOptions={limitLevelList}
                                 {...field}

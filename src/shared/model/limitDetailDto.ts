@@ -78,6 +78,8 @@ export interface LimitDetailDto {
      * @maxLength 255
      */
     sourceInfo: string;
+    /** Код продукта */
+    productCode?: string;
     limitUtilization: LimitUtilizationDto;
     /**
      * Валюта лимита
