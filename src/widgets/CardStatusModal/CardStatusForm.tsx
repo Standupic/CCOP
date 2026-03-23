@@ -40,7 +40,7 @@ export const CardStatusForm = ({ closeModal }: CardStatusFormProps): JSX.Element
     const [searchParams] = useSearchParams();
     const cardId = searchParams.get('cardStatusModal');
     const { data } = useCardsSearch();
-    const { mutate } = useChangeCardStatus({ callbackFn: closeModal });
+    const { mutate, isPending } = useChangeCardStatus({ callbackFn: closeModal });
 
     const currentCard = useMemo(() => {
         const indx = data?.items.findIndex((card) => card.cardId == cardId);
@@ -101,7 +101,7 @@ export const CardStatusForm = ({ closeModal }: CardStatusFormProps): JSX.Element
                     />
                 </WrModalContent>
                 <WrModalButtonPanel>
-                    <WrButton type='submit' dimension='s'>
+                    <WrButton disabled={isPending} type='submit' dimension='s'>
                         Сменить статус
                     </WrButton>
                 </WrModalButtonPanel>
