@@ -3,20 +3,20 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNotifications } from '@vtb-ermo/notifications';
 
 import type { LimitDetailDto } from '../model';
-import { useEditLimitStore } from '../store/useEditLimitStore';
+import { useAddLimitStore } from '../store/useAddLimitStore';
 import { filterUndefined } from '../utils/dataUtils';
 import { apiClient } from './client';
 import { QUERY_KEYS } from './config';
 
 const useAddLimit = (callback: () => void): UseMutationResult<LimitDetailDto, unknown, void, unknown> => {
-    const [filter, resetFilter] = useEditLimitStore((state) => [state.filter, state.resetFilter]);
+    const [filter, resetFilter] = useAddLimitStore((state) => [state.filter, state.resetFilter]);
     const queryClient = useQueryClient();
     const { publish } = useNotifications();
 
     const query = useMutation({
         mutationFn: () => {
             if (!filter) {
-                throw new Error('');
+                throw new Error('NO FILTER');
             }
             return apiClient.addLimit(filterUndefined(filter));
         },
@@ -26,15 +26,7 @@ const useAddLimit = (callback: () => void): UseMutationResult<LimitDetailDto, un
                 message: `Лимит успешно изменен/добавлен`,
                 type: 'SUCCESS',
             });
-            await Promise.all([
-                queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.LIMITS], refetchType: 'all' }),
-                queryClient.invalidateQueries({
-                    queryKey: filter?.limitId
-                        ? [QUERY_KEYS.LIMIT_DETAILS, filter?.limitId]
-                        : [QUERY_KEYS.LIMIT_DETAILS],
-                    refetchType: 'all',
-                }),
-            ]);
+            queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.LIMITS], refetchType: 'all' });
             callback();
         },
         onError: () => {

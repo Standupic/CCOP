@@ -7,6 +7,7 @@ import {
     cardEntryModeList,
     limitPeriodList,
     limitReverseTypeList,
+    limitStatusesList,
     limitTypeList,
     operationSelectionCodeList,
     terminalTypeList,
@@ -241,7 +242,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     dimension='s'
                                     label='Статус'
                                     placeholder='Выберите статус'
-                                    selectOptions={[]}
+                                    selectOptions={limitStatusesList}
                                     required
                                     {...field}
                                     status={fieldState.error ? 'error' : undefined}
