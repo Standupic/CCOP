@@ -9,6 +9,7 @@ import {
     limitLevelList,
     limitPeriodList,
     limitReverseTypeList,
+    limitTypeCodeList,
     limitTypeList,
     operationSelectionCodeList,
     terminalTypeList,
@@ -494,7 +495,7 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                                     label='Код типа лимита для приоритезации'
                                     placeholder='Выберите значение'
                                     dimension='s'
-                                    selectOptions={limitTypeList}
+                                    selectOptions={limitTypeCodeList}
                                     {...field}
                                     displayClearIcon
                                 />
