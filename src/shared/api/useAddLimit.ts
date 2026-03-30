@@ -2,13 +2,13 @@ import type { UseMutationResult } from '@tanstack/react-query';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNotifications } from '@vtb-ermo/notifications';
 
-import type { LimitDetailDto } from '../model';
+import type { AddLimitDto } from '../model';
 import { useAddLimitStore } from '../store/useAddLimitStore';
 import { filterUndefined } from '../utils/dataUtils';
 import { apiClient } from './client';
 import { QUERY_KEYS } from './config';
 
-const useAddLimit = (callback: () => void): UseMutationResult<LimitDetailDto, unknown, void, unknown> => {
+const useAddLimit = (callback: () => void): UseMutationResult<AddLimitDto, unknown, void, unknown> => {
     const [filter, resetFilter] = useAddLimitStore((state) => [state.filter, state.resetFilter]);
     const queryClient = useQueryClient();
     const { publish } = useNotifications();

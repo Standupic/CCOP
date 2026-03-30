@@ -1,9 +1,9 @@
 import { create } from 'zustand';
 
-import type { LimitDetailDto } from '../model';
+import type { ModifyLimitDto } from '../model';
 
 export type EditLimitFormDto = Pick<
-    LimitDetailDto,
+    ModifyLimitDto,
     | 'sum'
     | 'count'
     | 'currency'
@@ -23,6 +23,8 @@ export type EditLimitFormDto = Pick<
     | 'representativeId'
     | 'status'
     | 'limitId'
+    | 'resetCounterResetTime'
+    | 'resetUtilization'
 >;
 
 export interface EditLimitStore {

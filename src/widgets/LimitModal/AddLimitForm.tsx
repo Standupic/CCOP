@@ -22,7 +22,15 @@ import styled from 'styled-components';
 import useAddLimit from '~/shared/api/useAddLimit';
 import { useGetCardDetails } from '~/shared/api/useGetCardDetails';
 import { useGetDictMcc, useGetDictOksm, useGetDictOkv } from '~/shared/api/useGetDictionaries';
-import { WrButton, WrInputField, WrModalButtonPanel, WrModalContent, WrSelect, WrT } from '~/shared/ui/AdmiralWrappers';
+import {
+    WrButton,
+    WrInputField,
+    WrModalButtonPanel,
+    WrModalContent,
+    WrNumberInputField,
+    WrSelect,
+    WrT,
+} from '~/shared/ui/AdmiralWrappers';
 import { ErrorScreen } from '~/shared/ui/ErrorScreen';
 import { LoadingScreen } from '~/shared/ui/LoadingScreen/LoadingScreen';
 
@@ -99,6 +107,7 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
         if (data.periodLen) data.periodLen = Number(data.periodLen);
         if (data.count) data.count = Number(data.count);
         if (data.limitPriorityInType) data.limitPriorityInType = Number(data.limitPriorityInType);
+        data.status = 'ACTIVE';
 
         setFilter(data);
         mutate();
@@ -211,13 +220,9 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                             name='sum'
                             rules={{
                                 required: { value: isSumRequired, message: 'Обязательное поле' },
-                                pattern: {
-                                    value: /^\d+$/,
-                                    message: 'Поле должно содержать только цифры',
-                                },
                             }}
                             render={({ field, fieldState }) => (
-                                <WrInputField
+                                <WrNumberInputField
                                     dimension='s'
                                     label='Сумма лимита'
                                     title='Сумма лимита'
@@ -226,6 +231,8 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                                     {...field}
                                     status={fieldState.error ? 'error' : undefined}
                                     extraText={fieldState.error ? fieldState.error.message : undefined}
+                                    thousand=''
+                                    decimal='.'
                                 />
                             )}
                         />

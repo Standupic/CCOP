@@ -1,9 +1,9 @@
 import { create } from 'zustand';
 
-import type { LimitDetailDto, LimitLevelEnum } from '../model';
+import type { AddLimitDto, LimitLevelEnum } from '../model';
 
 export type AddLimitFormDto = Pick<
-    LimitDetailDto,
+    AddLimitDto,
     | 'sum'
     | 'count'
     | 'currency'
@@ -21,6 +21,7 @@ export type AddLimitFormDto = Pick<
     | 'groupCode'
     | 'holderId'
     | 'representativeId'
+    | 'status'
 > & {
     level?: LimitLevelEnum;
 };
