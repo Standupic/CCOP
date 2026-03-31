@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo } from 'react';
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { useCallback, useEffect, useMemo } from 'react';
 import type { ControllerRenderProps, SubmitHandler } from 'react-hook-form';
 import { Controller, useForm } from 'react-hook-form';
 import { useSearchParams } from 'react-router-dom';
@@ -8,19 +9,31 @@ import {
     limitPeriodList,
     limitReverseTypeList,
     limitStatusesList,
+    limitTypeCodeList,
     limitTypeList,
     operationSelectionCodeList,
     terminalTypeList,
+    yesNoList,
 } from 'src/shared/constants/enumLists';
+import type { LimitOperationSelectionDto, LimitPeriodTypeEnum, LimitReverseTypeEnum } from 'src/shared/model';
 import { type EditLimitFormDto, useEditLimitStore } from 'src/shared/store/useEditLimitStore';
 import styled from 'styled-components';
 
-import useAddLimit from '~/shared/api/useAddLimit';
+import useEditLimit from '~/shared/api/useEditLimit';
 import { useGetDictMcc, useGetDictOksm, useGetDictOkv } from '~/shared/api/useGetDictionaries';
 import { useGetLimitDetails } from '~/shared/api/useGetLimitDetails';
-import { WrButton, WrInputField, WrModalButtonPanel, WrModalContent, WrSelect, WrT } from '~/shared/ui/AdmiralWrappers';
+import {
+    WrButton,
+    WrInputField,
+    WrModalButtonPanel,
+    WrModalContent,
+    WrNumberInputField,
+    WrSelect,
+    WrT,
+} from '~/shared/ui/AdmiralWrappers';
 import { ErrorScreen } from '~/shared/ui/ErrorScreen';
 import { LoadingScreen } from '~/shared/ui/LoadingScreen/LoadingScreen';
+import type { StringifyDeep } from '~/shared/utils/typeUtils';
 
 const FieldsContainer = styled.div`
     width: 100%;
@@ -57,8 +70,43 @@ const FieldsRowGrid1c = styled.div`
     gap: 24px;
 `;
 
+type EditLimitFormUi = StringifyDeep<EditLimitFormDto>;
+
 interface EditLimitFormProps {
     onClose: () => void;
+}
+
+const emptyFormValue: Partial<EditLimitFormUi> = {
+    cardId: '',
+    clientId: '',
+    comment: '',
+    count: '',
+    currency: '',
+    groupCode: '',
+    holderId: '',
+    limitPriorityInType: '',
+    limitTypeCode: '',
+    operationSelectionCode: '',
+    periodLen: '',
+    productInstanceId: '',
+    representativeId: '',
+    resetCounterResetTime: '',
+    resetUtilization: '',
+    reverseType: '' as LimitReverseTypeEnum,
+    sum: '',
+};
+
+function convertUiFormToDto(data: EditLimitFormUi): EditLimitFormDto {
+    return {
+        ...data,
+        sum: data.sum ? Number(data.sum) : undefined,
+        periodLen: data.periodLen ? Number(data.periodLen) : undefined,
+        count: data.count ? Number(data.count) : undefined,
+        limitPriorityInType: data.limitPriorityInType ? Number(data.limitPriorityInType) : undefined,
+        resetUtilization: data.resetUtilization !== undefined ? data.resetUtilization === 'ДА' : undefined,
+        resetCounterResetTime:
+            data.resetCounterResetTime !== undefined ? data.resetCounterResetTime === 'ДА' : undefined,
+    };
 }
 
 export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
@@ -75,17 +123,21 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
         isError: isErrorLimitData,
     } = useGetLimitDetails({ limitId });
 
-    const { control, handleSubmit, reset } = useForm<EditLimitFormDto>({
+    const { control, handleSubmit, reset, watch } = useForm<EditLimitFormUi>({
         mode: 'onBlur',
-        defaultValues: limitData,
+        defaultValues: limitData as EditLimitFormUi,
     });
 
     const [setFilter] = useEditLimitStore((state) => [state.setFilter]);
-    const { mutate } = useAddLimit(onClose);
+    const { mutate } = useEditLimit(onClose);
 
-    const onSubmit: SubmitHandler<EditLimitFormDto> = (data) => {
-        setFilter({ ...data, limitId });
+    const onSubmit: SubmitHandler<EditLimitFormUi> = (data) => {
+        setFilter({ ...convertUiFormToDto(data), limitId });
         mutate();
+    };
+
+    const onReset = () => {
+        reset({ ...emptyFormValue, ...(limitData as EditLimitFormUi) });
     };
 
     const onMultiSelectChange = (field: ControllerRenderProps) => {
@@ -95,8 +147,46 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
         };
     };
 
+    const watchWrapper = useCallback(
+        (fieldName: keyof EditLimitFormDto) => {
+            const val = watch(fieldName);
+            return (val as string | LimitOperationSelectionDto | undefined) ?? '';
+        },
+        [watch]
+    );
+
+    const isSumRequired = useMemo(() => {
+        const count = watchWrapper('count') as string;
+        return count.length === 0;
+    }, [watchWrapper('count')]);
+
+    const isCountRequired = useMemo(() => {
+        const sum = watchWrapper('sum') as string;
+        return sum.length === 0;
+    }, [watchWrapper('sum')]);
+
+    const isPeriodLenDisabled = useMemo(() => {
+        const periodType = watchWrapper('periodType') as LimitPeriodTypeEnum;
+        return periodType === 'SINGLE' || periodType === 'FOREVER';
+    }, [watchWrapper('periodType')]);
+
+    const isResetFlagsDisabled = useMemo(() => {
+        const periodType = watchWrapper('periodType') as LimitPeriodTypeEnum;
+        return (
+            periodType === 'SINGLE' ||
+            periodType === 'SLIDING_DAYS' ||
+            periodType === 'SLIDING_HOURS' ||
+            periodType === 'SLIDING_MINUTES'
+        );
+    }, [watchWrapper('periodType')]);
+
+    const isPriorityDisabled = useMemo(() => {
+        const limitTypeCode = watchWrapper('limitTypeCode') as string;
+        return limitTypeCode.length === 0;
+    }, [watchWrapper('limitTypeCode')]);
+
     useEffect(() => {
-        reset(limitData);
+        reset(limitData as EditLimitFormUi);
     }, [limitData, reset]);
 
     const mccList = useMemo(() => {
@@ -130,17 +220,20 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='sum'
-                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
+                            rules={{ required: { value: isSumRequired, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
-                                <WrInputField
+                                <WrNumberInputField
                                     dimension='s'
                                     label='Сумма лимита'
                                     title='Сумма лимита'
                                     placeholder='Введите сумму лиимта'
-                                    required
+                                    required={isSumRequired}
                                     {...field}
+                                    displayClearIcon
                                     status={fieldState.error ? 'error' : undefined}
                                     extraText={fieldState.error ? fieldState.error.message : undefined}
+                                    thousand=''
+                                    decimal='.'
                                 />
                             )}
                         />
@@ -148,15 +241,16 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='count'
-                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
+                            rules={{ required: { value: isCountRequired, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
                                 <WrInputField
                                     dimension='s'
                                     label='Количество операций'
                                     title='Количество операций'
                                     placeholder='Введите кол-во операций'
-                                    required
+                                    required={isCountRequired}
                                     {...field}
+                                    displayClearIcon
                                     status={fieldState.error ? 'error' : undefined}
                                     extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
@@ -166,15 +260,16 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='currency'
-                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
+                            rules={{ required: { value: !isCountRequired, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
                                 <WrSelect
                                     dimension='s'
                                     label='Валюта лимита'
                                     placeholder='Выберите валюту'
                                     selectOptions={okvList}
-                                    required
+                                    required={!isCountRequired}
                                     {...field}
+                                    displayClearIcon
                                     status={fieldState.error ? 'error' : undefined}
                                     extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
@@ -194,6 +289,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     selectOptions={limitPeriodList}
                                     required
                                     {...field}
+                                    displayClearIcon
                                     status={fieldState.error ? 'error' : undefined}
                                     extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
@@ -209,6 +305,8 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     title='Продолжительность периода'
                                     placeholder='Введите продолжительность'
                                     {...field}
+                                    disabled={isPeriodLenDisabled}
+                                    displayClearIcon
                                     status={fieldState.error ? 'error' : undefined}
                                     extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
@@ -226,6 +324,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     selectOptions={limitTypeList}
                                     required
                                     {...field}
+                                    displayClearIcon
                                     status={fieldState.error ? 'error' : undefined}
                                     extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
@@ -245,6 +344,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     selectOptions={limitStatusesList}
                                     required
                                     {...field}
+                                    displayClearIcon
                                     status={fieldState.error ? 'error' : undefined}
                                     extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
@@ -266,6 +366,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     selectOptions={operationSelectionCodeList}
                                     {...field}
                                     multiple
+                                    displayClearIcon
                                     //@ts-expect-error unknown-type-error
                                     onChange={onMultiSelectChange(field)}
                                     status={fieldState.error ? 'error' : undefined}
@@ -284,6 +385,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     selectOptions={terminalTypeList}
                                     {...field}
                                     multiple
+                                    displayClearIcon
                                     //@ts-expect-error unknown-type-error
                                     onChange={onMultiSelectChange(field)}
                                     status={fieldState.error ? 'error' : undefined}
@@ -302,6 +404,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     selectOptions={cardEntryModeList}
                                     {...field}
                                     multiple
+                                    displayClearIcon
                                     //@ts-expect-error unknown-type-error
                                     onChange={onMultiSelectChange(field)}
                                     status={fieldState.error ? 'error' : undefined}
@@ -322,6 +425,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     selectOptions={authenticationModeList}
                                     {...field}
                                     multiple
+                                    displayClearIcon
                                     //@ts-expect-error unknown-type-error
                                     onChange={onMultiSelectChange(field)}
                                     status={fieldState.error ? 'error' : undefined}
@@ -342,6 +446,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     selectOptions={mccList}
                                     {...field}
                                     multiple
+                                    displayClearIcon
                                     //@ts-expect-error unknown-type-error
                                     onChange={onMultiSelectChange(field)}
                                     status={fieldState.error ? 'error' : undefined}
@@ -362,6 +467,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     selectOptions={oksmList}
                                     {...field}
                                     multiple
+                                    displayClearIcon
                                     //@ts-expect-error unknown-type-error
                                     onChange={onMultiSelectChange(field)}
                                     status={fieldState.error ? 'error' : undefined}
@@ -380,6 +486,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     selectOptions={okvList}
                                     {...field}
                                     multiple
+                                    displayClearIcon
                                     //@ts-expect-error unknown-type-error
                                     onChange={onMultiSelectChange(field)}
                                     status={fieldState.error ? 'error' : undefined}
@@ -397,23 +504,29 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     label='Код типа лимита для приоритезации'
                                     placeholder='Выберите значение'
                                     dimension='s'
-                                    selectOptions={limitTypeList}
+                                    selectOptions={limitTypeCodeList}
                                     {...field}
+                                    displayClearIcon
                                 />
                             )}
                         />
                         <Controller
                             control={control}
                             name='limitPriorityInType'
+                            rules={{
+                                pattern: {
+                                    value: /^\d+$/,
+                                    message: 'Поле должно содержать только цифры',
+                                },
+                            }}
                             render={({ field }) => (
-                                //@ts-expect-error unknown-type-error
-                                <WrSelect
+                                <WrInputField
                                     label='Приоритетность лимита в рамках кода типа лимита'
                                     placeholder='Выберите значение'
                                     dimension='s'
-                                    selectOptions={[]}
                                     {...field}
-                                    disabled
+                                    displayClearIcon
+                                    disabled={isPriorityDisabled}
                                 />
                             )}
                         />
@@ -421,29 +534,31 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                     <FieldsRowGrid2cRev>
                         <Controller
                             control={control}
-                            name='limitTypeCode'
+                            name='resetCounterResetTime'
                             render={({ field }) => (
                                 <WrSelect
                                     label='Необходимость сброса счетчиков'
                                     placeholder='Выберите значение'
                                     dimension='s'
-                                    selectOptions={[]}
+                                    selectOptions={yesNoList}
                                     {...field}
+                                    displayClearIcon
+                                    disabled={isResetFlagsDisabled}
                                 />
                             )}
                         />
                         <Controller
                             control={control}
-                            name='limitPriorityInType'
+                            name='resetUtilization'
                             render={({ field }) => (
-                                //@ts-expect-error unknown-type-error
                                 <WrSelect
                                     label='Признак необходимости сброса текущего периода лимита'
                                     placeholder='Выберите значение'
                                     dimension='s'
-                                    selectOptions={[]}
+                                    selectOptions={yesNoList}
                                     {...field}
-                                    disabled
+                                    disabled={isResetFlagsDisabled}
+                                    displayClearIcon
                                 />
                             )}
                         />
@@ -459,6 +574,8 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     dimension='s'
                                     selectOptions={limitReverseTypeList}
                                     {...field}
+                                    displayClearIcon
+                                    disabled={isResetFlagsDisabled}
                                 />
                             )}
                         />
@@ -467,6 +584,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='comment'
+                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
                             render={({ field }) => (
                                 <WrInputField
                                     dimension='s'
@@ -474,6 +592,9 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     placeholder='Введите основание'
                                     title='Основание'
                                     {...field}
+                                    required
+                                    maxLength={40}
+                                    displayClearIcon
                                 />
                             )}
                         />
@@ -483,6 +604,9 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
             <WrModalButtonPanel>
                 <WrButton dimension='s' type='submit'>
                     Установить Лимит
+                </WrButton>
+                <WrButton appearance='secondary' dimension='s' onClick={onReset}>
+                    Сброс
                 </WrButton>
             </WrModalButtonPanel>
         </form>

@@ -185,3 +185,9 @@ export const CARD_STATUS_MAPPING: Record<CardStatusEnum, string> = {
     COMPROMISED: `Скомпрометирована (${CardStatusEnum.COMPROMISED})`,
     CLOSED: `Закрыта (${CardStatusEnum.CLOSED})`,
 } as const;
+
+export const LIMIT_TYPE_CODE_MAPPING = {
+    CASH: 'Снятие наличных средств в карты',
+    RETAIL: 'Покупки, включают в себя все виды покупок',
+    ALL: 'Все расходные операции / Общие расходы, включают в себя снятие наличных+покупки',
+};

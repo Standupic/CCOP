@@ -279,6 +279,36 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorList'
+    put:
+      tags:
+        - ccop-m131-lan-hms-bff
+      summary: Обновить существующий лимит
+      operationId: updateLimit
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModifyLimitDto'
+      responses:
+        '200':
+          description: Информация об успешно обновленном лимите
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LimitDetailDto'
+        '400':
+          description: Ошибка форматно-логического контроля
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorList'
+        '500':
+          description: Серверная ошибка
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorList'
 
   /operations/search:
     post:
@@ -947,6 +977,8 @@ components:
       required:
         - status
       properties:
+        oldStatus:
+          $ref: '#/components/schemas/CardStatusEnum'
         status:
           $ref: '#/components/schemas/CardStatusEnum'
         comment:
@@ -1126,6 +1158,7 @@ components:
       properties:
         limitId:
           type: string
+          format: uuid
           maxLength: 255
           description: Идентификатор лимита
         clientId:
@@ -1210,20 +1243,99 @@ components:
           maxLength: 255
           description: Основание изменения параметров (заполняется сотрудником УСКО вручную в случае, если были изменения параметров лимита)
 
-    AddLimitDto:
+    # Абстракция, дтошка с общими полями и для создания и для редактирования
+    CommonLimitPropertiesDto:
       type: object
+      properties:
+        limitId:
+          type: string
+          format: uuid
+          description: Идентификатор лимита
+        productCode:
+          type: string
+          description: Код продукта
+        resetUtilization:
+          type: boolean
+          description: Необходимость сброса счетчиков при изменении параметров лимита (Не заполняется по SINGLE, SLIDING_*, по другим типам лимитов обязательно)
+        resetCounterResetTime:
+          type: boolean
+          description: Признак необходимости сброса текущего периода лимита при обновлении при изменении параметров лимита (Не заполняется по SINGLE, SLIDING_*, по другим типам лимитов обязательно)
+        cardId:
+          type: string
+          description: Идентификатор карты
+        groupCode:
+          type: string
+          description: Идентификатор группы карт
+        clientId:
+          type: string
+          description: Идентификатор клиента
+        productInstanceId:
+          type: string
+          description: Идентификатор счета
+        holderId:
+          type: string
+          description: Идентификатор держателя
+        representativeId:
+          type: string
+          description: Идентификатор представителя
+        operationSelectionCode:
+          type: string
+          description: Код предопределенного селектора типа операции
+        operationSelection:
+          $ref: '#/components/schemas/LimitOperationSelectionDto' # Поле из нашей спецификации
+        periodType:
+          $ref: '#/components/schemas/LimitPeriodTypeEnum' # Поле из нашей спецификации
+        periodLen:
+          type: integer
+          description: Продолжительность периода
+        status:
+          $ref: '#/components/schemas/LimitStatusEnum' # Поле из нашей спецификации
+        sum:
+          type: number
+          description: Ограничение суммы операций за период
+        currency:
+          type: string
+          description: Валюта лимита
+          maxLength: 5
+        count:
+          type: integer
+          description: Ограничение количества операций за период
+        sourceInfo:
+          type: string
+          description: Источник данных о лимите # Поле из нашей спецификации
+        limitUtilization:
+          $ref: '#/components/schemas/LimitUtilizationDto' # Поле из нашей спецификации
+        reverseType:
+          $ref: '#/components/schemas/LimitReverseTypeEnum' # Поле из нашей спецификации
+        limitTypeCode:
+          type: string
+          description: Код типа лимита, служит для приоритезации лимитов, принадлежащих к разным уровням иерархии
+          maxLength: 50
+        limitPriorityInType:
+          type: integer
+          description: Приоритетность лимита в рамках заданного limitTypeCode
+        dateModify:
+          type: string
+          format: date-time
+          description: Дата изменений # Поле из нашей спецификации
+        comment:
+          type: string
+          description: Основание изменения параметров (заполняется сотрудником УСКО вручную в случае, если были изменения параметров лимита) # Поле из нашей спецификации
+
+    ModifyLimitDto:
       required:
-        - limitDetail
+        - limitId
+        - periodType
+        - status
       allOf:
-        - $ref: '#/components/schemas/LimitDetailDto'
-        - type: object
-          properties:
-            resetUtilization:
-              type: boolean
-              description: Необходимость сброса счетчиков при изменении параметров лимита (Не заполняется по SINGLE, SLIDING_*, по другим типам лимитов обязательно)
-            resetCounterResetTime:
-              type: boolean
-              description: Признак необходимости сброса текущего периода лимита при обновлении при изменении параметров лимита (Не заполняется по SINGLE, SLIDING_*, по другим типам лимитов обязательно)
+        - $ref: '#/components/schemas/CommonLimitPropertiesDto'
+
+    AddLimitDto:
+      required:
+        - periodType
+        - status
+      allOf:
+        - $ref: '#/components/schemas/CommonLimitPropertiesDto'
 
     LimitStatusEnum:
       type: string

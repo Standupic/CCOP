@@ -18,7 +18,7 @@ const useEditLimit = (callback: () => void): UseMutationResult<LimitDetailDto, u
             if (!filter) {
                 throw new Error('NO FILTER');
             }
-            return apiClient.addLimit(filterUndefined(filter));
+            return apiClient.editLimit(filterUndefined(filter));
         },
         onSuccess: async () => {
             publish({

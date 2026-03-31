@@ -68,6 +68,13 @@ server.post('/limits', (req, res) => {
     res.status(200).json(newLimit);
 });
 
+server.put('/limits', (req, res) => {
+    const newLimit = req.body;
+    // newLimit.limitId = Math.random().toString(36).substr(2, 9); // Generate a random ID
+    // router.db.get('limits').push(newLimit).write();
+    res.status(200).json(newLimit);
+});
+
 server.post('/operations/search', (req, res) => {
     const index = 10;
     const operation = router.db.get('operations').value();

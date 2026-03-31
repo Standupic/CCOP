@@ -23,6 +23,7 @@ import type {
     TaskDto,
 } from '../model';
 import type { AddLimitFormDto } from '../store/useAddLimitStore';
+import type { EditLimitFormDto } from '../store/useEditLimitStore';
 import { getApiUrl } from './config';
 import { API_URL, getStand } from './urls';
 
@@ -181,6 +182,15 @@ const addLimit = async (body: AddLimitFormDto): Promise<LimitDetailDto> => {
     }
 };
 
+const editLimit = async (body: EditLimitFormDto): Promise<LimitDetailDto> => {
+    try {
+        const response: AxiosResponse<LimitDetailDto> = await apiAxiosClient.put(getApiUrl('ADD_LIMIT'), body);
+        return response.data;
+    } catch (error) {
+        throw handleError(error, `Ошибка во время редактирования лимита.`);
+    }
+};
+
 const fetchRoles = async (): Promise<FormsConfigurationDto> => {
     try {
         const response: AxiosResponse<FormsConfigurationDto> = await apiAxiosClient.get(getApiUrl('ROLES'));
@@ -253,6 +263,7 @@ export const apiClient = {
     getTask,
     completeTask,
     addLimit,
+    editLimit,
     getDictMcc,
     getDictOkv,
     getDictOksm,

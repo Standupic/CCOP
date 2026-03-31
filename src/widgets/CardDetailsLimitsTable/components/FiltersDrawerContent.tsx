@@ -84,6 +84,7 @@ export const FiltersDrawerContent: React.FC<FiltersDrawerContentProps> = ({ setO
                                 {...field}
                                 multiple
                                 onChange={onMultiSelectChange(field)}
+                                disabled
                             />
                         )}
                     />

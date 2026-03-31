@@ -19,3 +19,13 @@ export type DeepNumberToString<T> = T extends number
         : T extends object // If T is an object, map over its properties recursively
           ? { [P in keyof T]: DeepNumberToString<T[P]> }
           : T;
+
+export type StringifyDeep<T> = T extends string
+    ? T
+    : T extends number | boolean | bigint
+      ? string
+      : T extends Array<infer U>
+        ? Array<StringifyDeep<U>>
+        : T extends object
+          ? { [K in keyof T]: StringifyDeep<T[K]> } // Модификаторы ?, readonly сохраняются сами
+          : T;
