@@ -14,7 +14,7 @@ import {
     operationSelectionCodeList,
     terminalTypeList,
 } from 'src/shared/constants/enumLists';
-import type { LimitOperationSelectionDto } from 'src/shared/model';
+import type { LimitOperationSelectionDto, LimitPeriodTypeEnum, LimitReverseTypeEnum } from 'src/shared/model';
 import { LimitLevelEnum } from 'src/shared/model';
 import { type AddLimitFormDto, useAddLimitStore } from 'src/shared/store/useAddLimitStore';
 import styled from 'styled-components';
@@ -33,6 +33,7 @@ import {
 } from '~/shared/ui/AdmiralWrappers';
 import { ErrorScreen } from '~/shared/ui/ErrorScreen';
 import { LoadingScreen } from '~/shared/ui/LoadingScreen/LoadingScreen';
+import type { StringifyDeep } from '~/shared/utils/typeUtils';
 
 const FieldsContainer = styled.div`
     width: 100%;
@@ -62,6 +63,39 @@ const FieldsRowGrid1c = styled.div`
     gap: 24px;
 `;
 
+type AddLimitFormUi = StringifyDeep<AddLimitFormDto>;
+
+const emptyFormValue: Partial<AddLimitFormUi> = {
+    cardId: '',
+    clientId: '',
+    comment: '',
+    count: '',
+    currency: '',
+    groupCode: '',
+    holderId: '',
+    limitPriorityInType: '',
+    limitTypeCode: '',
+    operationSelectionCode: '',
+    periodLen: '',
+    productInstanceId: '',
+    representativeId: '',
+    reverseType: '' as LimitReverseTypeEnum,
+    sum: '',
+    level: '' as LimitLevelEnum,
+    periodType: '' as LimitPeriodTypeEnum,
+};
+
+function convertUiFormToDto(data: AddLimitFormUi): AddLimitFormDto {
+    return {
+        ...data,
+        sum: data.sum ? Number(data.sum) : undefined,
+        periodLen: data.periodLen ? Number(data.periodLen) : undefined,
+        count: data.count ? Number(data.count) : undefined,
+        limitPriorityInType: data.limitPriorityInType ? Number(data.limitPriorityInType) : undefined,
+        status: 'ACTIVE',
+    };
+}
+
 interface AddLimitFormProps {
     onClose: () => void;
 }
@@ -72,7 +106,7 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
     const { data: dataOksm, isLoading: isLoadingOksm, isError: isErrorOksm } = useGetDictOksm();
 
     const { cardId } = useParams();
-    const { control, handleSubmit, getValues, setValue, watch } = useForm<AddLimitFormDto>({
+    const { control, handleSubmit, getValues, setValue, watch, reset } = useForm<AddLimitFormUi>({
         mode: 'onBlur',
     });
     const { data: cardData } = useGetCardDetails({ cardId });
@@ -80,7 +114,7 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
     const [setFilter] = useAddLimitStore((state) => [state.setFilter]);
     const { mutate } = useAddLimit(onClose);
 
-    const onSubmit: SubmitHandler<AddLimitFormDto> = (data) => {
+    const onSubmit: SubmitHandler<AddLimitFormUi> = (data) => {
         const level = getValues('level');
         switch (level) {
             case LimitLevelEnum.CARD:
@@ -103,14 +137,12 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                 break;
         }
 
-        if (data.sum) data.sum = Number(data.sum);
-        if (data.periodLen) data.periodLen = Number(data.periodLen);
-        if (data.count) data.count = Number(data.count);
-        if (data.limitPriorityInType) data.limitPriorityInType = Number(data.limitPriorityInType);
-        data.status = 'ACTIVE';
-
-        setFilter(data);
+        setFilter(convertUiFormToDto(data));
         mutate();
+    };
+
+    const onReset = () => {
+        reset({ ...emptyFormValue });
     };
 
     const onMultiSelectChange = (field: ControllerRenderProps) => {
@@ -163,16 +195,12 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
         [watchWrapper('operationSelection')]
     );
 
-    const otherParamsrequired = useMemo(() => {
-        const limitType = watchWrapper('operationSelectionCode') as string;
-        const oneFieldFilled = Object.values(operationSelection).some((array) => {
+    const otherParamsOneFieldFilled = useMemo(() => {
+        return Object.values(operationSelection).some((array) => {
             if (!array) return false;
             return array.length > 0;
         });
-        if (oneFieldFilled) return false;
-        return limitType.length === 0;
     }, [
-        watchWrapper('operationSelectionCode'),
         operationSelection.operationKind,
         operationSelection.terminalType,
         operationSelection.area,
@@ -181,6 +209,17 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
         operationSelection.currency,
         operationSelection.mcc,
     ]);
+
+    const otherParamsrequired = useMemo(() => {
+        const limitType = watchWrapper('operationSelectionCode') as string;
+        if (otherParamsOneFieldFilled) return false;
+        return limitType.length === 0;
+    }, [watchWrapper('operationSelectionCode'), otherParamsOneFieldFilled]);
+
+    const isPriorityDisabled = useMemo(() => {
+        const limitTypeCode = watchWrapper('limitTypeCode') as string;
+        return limitTypeCode.length === 0;
+    }, [watchWrapper('limitTypeCode')]);
 
     if (isLoadingMcc || isLoadingOkv || isLoadingOksm) {
         return <LoadingScreen />;
@@ -319,14 +358,14 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='operationSelectionCode'
-                            rules={{ required: { value: true, message: 'Обязательное поле' } }}
+                            rules={{ required: { value: !otherParamsOneFieldFilled, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
                                 <WrSelect
                                     dimension='s'
                                     label='Тип лимита'
                                     placeholder='Выберите тип'
                                     selectOptions={limitTypeList}
-                                    required
+                                    required={!otherParamsOneFieldFilled}
                                     {...field}
                                     displayClearIcon
                                     status={fieldState.error ? 'error' : undefined}
@@ -511,6 +550,12 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='limitPriorityInType'
+                            rules={{
+                                pattern: {
+                                    value: /^\d+$/,
+                                    message: 'Поле должно содержать только цифры',
+                                },
+                            }}
                             render={({ field }) => (
                                 <WrInputField
                                     label='Приоритетность лимита в рамках кода типа лимита'
@@ -518,6 +563,7 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                                     dimension='s'
                                     {...field}
                                     displayClearIcon
+                                    disabled={isPriorityDisabled}
                                 />
                             )}
                         />
@@ -561,6 +607,9 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
             <WrModalButtonPanel>
                 <WrButton dimension='s' type='submit'>
                     Установить Лимит
+                </WrButton>
+                <WrButton appearance='secondary' dimension='s' onClick={onReset}>
+                    Сброс
                 </WrButton>
             </WrModalButtonPanel>
         </form>

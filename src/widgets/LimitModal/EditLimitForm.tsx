@@ -15,7 +15,7 @@ import {
     terminalTypeList,
     yesNoList,
 } from 'src/shared/constants/enumLists';
-import type { LimitOperationSelectionDto, LimitPeriodTypeEnum } from 'src/shared/model';
+import type { LimitOperationSelectionDto, LimitPeriodTypeEnum, LimitReverseTypeEnum } from 'src/shared/model';
 import { type EditLimitFormDto, useEditLimitStore } from 'src/shared/store/useEditLimitStore';
 import styled from 'styled-components';
 
@@ -76,6 +76,26 @@ interface EditLimitFormProps {
     onClose: () => void;
 }
 
+const emptyFormValue: Partial<EditLimitFormUi> = {
+    cardId: '',
+    clientId: '',
+    comment: '',
+    count: '',
+    currency: '',
+    groupCode: '',
+    holderId: '',
+    limitPriorityInType: '',
+    limitTypeCode: '',
+    operationSelectionCode: '',
+    periodLen: '',
+    productInstanceId: '',
+    representativeId: '',
+    resetCounterResetTime: '',
+    resetUtilization: '',
+    reverseType: '' as LimitReverseTypeEnum,
+    sum: '',
+};
+
 function convertUiFormToDto(data: EditLimitFormUi): EditLimitFormDto {
     return {
         ...data,
@@ -114,6 +134,10 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
     const onSubmit: SubmitHandler<EditLimitFormUi> = (data) => {
         setFilter({ ...convertUiFormToDto(data), limitId });
         mutate();
+    };
+
+    const onReset = () => {
+        reset({ ...emptyFormValue, ...(limitData as EditLimitFormUi) });
     };
 
     const onMultiSelectChange = (field: ControllerRenderProps) => {
@@ -155,6 +179,11 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
             periodType === 'SLIDING_MINUTES'
         );
     }, [watchWrapper('periodType')]);
+
+    const isPriorityDisabled = useMemo(() => {
+        const limitTypeCode = watchWrapper('limitTypeCode') as string;
+        return limitTypeCode.length === 0;
+    }, [watchWrapper('limitTypeCode')]);
 
     useEffect(() => {
         reset(limitData as EditLimitFormUi);
@@ -484,14 +513,20 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='limitPriorityInType'
+                            rules={{
+                                pattern: {
+                                    value: /^\d+$/,
+                                    message: 'Поле должно содержать только цифры',
+                                },
+                            }}
                             render={({ field }) => (
                                 <WrInputField
                                     label='Приоритетность лимита в рамках кода типа лимита'
                                     placeholder='Выберите значение'
                                     dimension='s'
                                     {...field}
-                                    disabled
                                     displayClearIcon
+                                    disabled={isPriorityDisabled}
                                 />
                             )}
                         />
@@ -569,6 +604,9 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
             <WrModalButtonPanel>
                 <WrButton dimension='s' type='submit'>
                     Установить Лимит
+                </WrButton>
+                <WrButton appearance='secondary' dimension='s' onClick={onReset}>
+                    Сброс
                 </WrButton>
             </WrModalButtonPanel>
         </form>
