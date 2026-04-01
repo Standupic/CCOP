@@ -507,6 +507,36 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorList'
 
+  /dictionaries/osc:
+    get:
+      summary: Получить список записей технического справочника кодов операций лимита
+      description: Возвращает массив объектов с информацией о кодах операций лимитов
+      operationId: getOscDictionary
+      tags:
+        - ccop-m131-lan-hms-bff
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: array
+                maxItems: 100000
+                items:
+                  $ref: '#/components/schemas/DictionaryOscDto'
+        '400':
+          description: Операция не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorList'
+        '500':
+          description: Серверная ошибка
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorList'
+
   /tasks:
     post:
       tags:
@@ -1062,8 +1092,7 @@ components:
           maxItems: 20
           description: Диапазон источников данных для фильтра
           items:
-            type: string
-            maxLength: 255
+            $ref: '#/components/schemas/SourceInfoEnum'
         operationSelectionCodes:
           type: array
           minItems: 0
@@ -1333,9 +1362,16 @@ components:
     AddLimitDto:
       required:
         - periodType
-        - status
       allOf:
         - $ref: '#/components/schemas/CommonLimitPropertiesDto'
+
+    SourceInfoEnum:
+      type: string
+      description: Тип источника данных
+      enum:
+        - BANK          # общебанковский
+        - INDIVIDUAL    # индивидуальный
+      example: BANK
 
     LimitStatusEnum:
       type: string
@@ -2208,6 +2244,87 @@ components:
           maxLength: 255
           description: Трехбуквенный код страны (alpha-3)
           example: "RUS"
+
+    DictionaryOscDto:
+      type: object
+      description: Элемент справочника кодов операций
+      properties:
+        id:
+          type: integer
+          description: Идентификатор
+        operationName:
+          description: Наименование операции
+          type: string
+        operationKind:
+          description: Тип операции
+          type: array
+          items:
+            type: string
+        operationSelectionCode:
+          description: Код условий отбора операции
+          type: string
+        terminalType:
+          description: Тип устройства, в котором совершается операция
+          type: array
+          items:
+            type: string
+        terminalId:
+          description: Идентификатор терминала, в котором совершается операция
+          type: array
+          items:
+            type: string
+        cardEntryMode:
+          description: Режим использования карты
+          items:
+            type: string
+        authenticationMode:
+          description: Режим проверки держателя
+          type: array
+          items:
+            type: string
+        acquirer:
+          description: Эквайер, принадлежность к сети
+          type: array
+          items:
+            type: string
+        mcc:
+          description: МСС-код торговой точки
+          type: array
+          items:
+            type: string
+        area:
+          description: Страна операции
+          type: array
+          items:
+            type: string
+        currency:
+          description: Валюта операции
+          type: array
+          items:
+            type: string
+        paymentSystem:
+          description: Платежная система
+          type: array
+          items:
+            type: string
+        custIsResident:
+          description: Резиденство второй стороны перевода
+          type: array
+          items:
+            type: string
+        paymentOperType:
+          description: Тип операции по составу контрагентов
+          type: array
+          items:
+            type: string
+        paymentContragentCountry:
+          description: Страна второй стороны перевода
+          type: array
+          items:
+            type: string
+        isReverse:
+          description: Признак прямой или отмены
+          type: string
 
     # Задание
     TaskDto:

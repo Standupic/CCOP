@@ -8,6 +8,7 @@
 import type { LimitLevelEnum } from './limitLevelEnum';
 import type { LimitPeriodTypeEnum } from './limitPeriodTypeEnum';
 import type { LimitStatusEnum } from './limitStatusEnum';
+import type { SourceInfoEnum } from './sourceInfoEnum';
 
 export interface LimitFilterDto {
     /**
@@ -63,7 +64,7 @@ export interface LimitFilterDto {
      * @minItems 0
      * @maxItems 20
      */
-    sourcesInfo?: string[];
+    sourcesInfo?: SourceInfoEnum[];
     /**
      * Диапазон кодов предопределенного селектора типа операции для фильтра
      * @minItems 0

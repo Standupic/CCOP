@@ -7,4 +7,4 @@
  */
 import type { CommonLimitPropertiesDto } from './commonLimitPropertiesDto';
 
-export type AddLimitDto = CommonLimitPropertiesDto & Required<Pick<CommonLimitPropertiesDto, 'periodType' | 'status'>>;
+export type AddLimitDto = CommonLimitPropertiesDto & Required<Pick<CommonLimitPropertiesDto, 'periodType'>>;
