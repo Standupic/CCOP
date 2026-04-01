@@ -39,14 +39,14 @@ export const CardStatusForm = ({ closeModal }: CardStatusFormProps): JSX.Element
 
     const [searchParams] = useSearchParams();
     const cardId = searchParams.get('cardStatusModal');
-    const { data } = useCardsSearch();
+    const { data: cardData } = useCardsSearch();
     const { mutate, isPending } = useChangeCardStatus({ callbackFn: closeModal });
 
     const currentCard = useMemo(() => {
-        const indx = data?.items.findIndex((card) => card.cardId == cardId);
+        const indx = cardData?.items.findIndex((card) => card.cardId == cardId);
         if (indx === -1 || indx === undefined) return undefined;
-        return data?.items[indx];
-    }, [cardId, data?.items]);
+        return cardData?.items[indx];
+    }, [cardId, cardData?.items]);
 
     const [ConfirmDialog, confirm] = useConfirm(message(currentCard?.dpan));
 
@@ -56,7 +56,7 @@ export const CardStatusForm = ({ closeModal }: CardStatusFormProps): JSX.Element
         if (!cardId) throw new Error(`Отсутствует кард айди: ${cardId}`);
         const status = getKeyByValue(CARD_STATUS_MAPPING, data.status);
         if (!status) throw new Error(`Не удалось прочитать статус: ${status}`);
-        mutate({ cardId: cardId, body: { status: status, comment: data.comment } });
+        mutate({ cardId: cardId, body: { status: status, comment: data.comment, oldStatus: currentCard?.status } });
     };
 
     return (
