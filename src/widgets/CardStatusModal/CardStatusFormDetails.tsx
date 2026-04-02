@@ -50,7 +50,7 @@ export const CardStatusFormDetails = ({ closeModal }: CardStatusFormProps): JSX.
         if (!cardId) throw new Error(`Отсутствует кард айди: ${cardId}`);
         const status = getKeyByValue(CARD_STATUS_MAPPING, data.status);
         if (!status) throw new Error(`Не удалось прочитать статус: ${status}`);
-        mutate({ cardId: cardId, body: { status: status, comment: data.comment } });
+        mutate({ cardId: cardId, body: { status: status, comment: data.comment, oldStatus: cardData?.status } });
     };
 
     return (
