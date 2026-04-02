@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo } from 'react';
 import type { ControllerRenderProps, SubmitHandler } from 'react-hook-form';
 import { Controller, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
@@ -106,9 +106,10 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
     const { data: dataOksm, isLoading: isLoadingOksm, isError: isErrorOksm } = useGetDictOksm();
 
     const { cardId } = useParams();
-    const { control, handleSubmit, getValues, setValue, watch, reset } = useForm<AddLimitFormUi>({
-        mode: 'onBlur',
-    });
+    const { control, handleSubmit, getValues, setValue, watch, reset, clearErrors, getFieldState } =
+        useForm<AddLimitFormUi>({
+            mode: 'onBlur',
+        });
     const { data: cardData } = useGetCardDetails({ cardId });
 
     const [setFilter] = useAddLimitStore((state) => [state.setFilter]);
@@ -187,15 +188,19 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
 
     const isPeriodLenDisabled = useMemo(() => {
         const periodType = watchWrapper('periodType');
-        return periodType === 'SINGLE' || periodType === 'FOREVER';
-    }, [watchWrapper('periodType')]);
+        const res = periodType === 'SINGLE' || periodType === 'FOREVER';
+        if (res && watchWrapper('periodLen')) {
+            setValue('periodLen', '');
+        }
+        return res;
+    }, [watchWrapper('periodType'), setValue]);
 
     const operationSelection = useMemo(
         () => watchWrapper('operationSelection') as LimitOperationSelectionDto,
         [watchWrapper('operationSelection')]
     );
 
-    const otherParamsOneFieldFilled = useMemo(() => {
+    const isOtherParamsOneFieldFilled = useMemo(() => {
         return Object.values(operationSelection).some((array) => {
             if (!array) return false;
             return array.length > 0;
@@ -210,16 +215,57 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
         operationSelection.mcc,
     ]);
 
-    const otherParamsrequired = useMemo(() => {
+    const isOtherParamsrequired = useMemo(() => {
         const limitType = watchWrapper('operationSelectionCode') as string;
-        if (otherParamsOneFieldFilled) return false;
+        if (isOtherParamsOneFieldFilled) return false;
         return limitType.length === 0;
-    }, [watchWrapper('operationSelectionCode'), otherParamsOneFieldFilled]);
+    }, [watchWrapper('operationSelectionCode'), isOtherParamsOneFieldFilled]);
 
     const isPriorityDisabled = useMemo(() => {
         const limitTypeCode = watchWrapper('limitTypeCode') as string;
-        return limitTypeCode.length === 0;
-    }, [watchWrapper('limitTypeCode')]);
+        const res = limitTypeCode.length === 0;
+        if (res && watchWrapper('limitPriorityInType')) {
+            setValue('limitPriorityInType', '');
+        }
+        return res;
+    }, [watchWrapper('limitTypeCode'), setValue]);
+
+    // Сбрасываем ошибки, когда динамическое required становится false
+    useEffect(() => {
+        if (!isSumRequired) {
+            clearErrors('sum');
+        }
+    }, [isSumRequired, clearErrors]);
+
+    useEffect(() => {
+        if (!isCountRequired) {
+            clearErrors('count');
+        }
+    }, [isCountRequired, clearErrors]);
+
+    useEffect(() => {
+        if (!isOtherParamsrequired) {
+            clearErrors('operationSelection.operationKind');
+            clearErrors('operationSelection.terminalType');
+            clearErrors('operationSelection.cardEntryMode');
+            clearErrors('operationSelection.authenticationMode');
+            clearErrors('operationSelection.mcc');
+            clearErrors('operationSelection.area');
+            clearErrors('operationSelection.currency');
+        }
+    }, [isOtherParamsrequired, clearErrors]);
+
+    useEffect(() => {
+        if (isOtherParamsOneFieldFilled && getFieldState('operationSelectionCode').invalid) {
+            clearErrors('operationSelectionCode');
+        }
+    }, [isOtherParamsOneFieldFilled, clearErrors, getFieldState]);
+
+    useEffect(() => {
+        if (!isPriorityDisabled) {
+            clearErrors('limitPriorityInType');
+        }
+    }, [isPriorityDisabled, clearErrors]);
 
     if (isLoadingMcc || isLoadingOkv || isLoadingOksm) {
         return <LoadingScreen />;
@@ -358,14 +404,14 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='operationSelectionCode'
-                            rules={{ required: { value: !otherParamsOneFieldFilled, message: 'Обязательное поле' } }}
+                            rules={{ required: { value: !isOtherParamsOneFieldFilled, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
                                 <WrSelect
                                     dimension='s'
                                     label='Тип лимита'
                                     placeholder='Выберите тип'
                                     selectOptions={limitTypeList}
-                                    required={!otherParamsOneFieldFilled}
+                                    required={!isOtherParamsOneFieldFilled}
                                     {...field}
                                     displayClearIcon
                                     status={fieldState.error ? 'error' : undefined}
@@ -381,14 +427,14 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='operationSelection.operationKind'
-                            rules={{ required: { value: otherParamsrequired, message: 'Обязательное поле' } }}
+                            rules={{ required: { value: isOtherParamsrequired, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
                                 <WrSelect
                                     label='Тип операции'
                                     placeholder='Выберите значения'
                                     dimension='s'
                                     selectOptions={operationSelectionCodeList}
-                                    required={otherParamsrequired}
+                                    required={isOtherParamsrequired}
                                     {...field}
                                     multiple
                                     displayClearIcon
@@ -402,14 +448,14 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='operationSelection.terminalType'
-                            rules={{ required: { value: otherParamsrequired, message: 'Обязательное поле' } }}
+                            rules={{ required: { value: isOtherParamsrequired, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
                                 <WrSelect
                                     label='Тип терминала'
                                     placeholder='Выберите значения'
                                     dimension='s'
                                     selectOptions={terminalTypeList}
-                                    required={otherParamsrequired}
+                                    required={isOtherParamsrequired}
                                     {...field}
                                     multiple
                                     displayClearIcon
@@ -423,14 +469,14 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='operationSelection.cardEntryMode'
-                            rules={{ required: { value: otherParamsrequired, message: 'Обязательное поле' } }}
+                            rules={{ required: { value: isOtherParamsrequired, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
                                 <WrSelect
                                     label='Способ предъявления карты'
                                     placeholder='Выберите значения'
                                     dimension='s'
                                     selectOptions={cardEntryModeList}
-                                    required={otherParamsrequired}
+                                    required={isOtherParamsrequired}
                                     {...field}
                                     multiple
                                     displayClearIcon
@@ -446,14 +492,14 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='operationSelection.authenticationMode'
-                            rules={{ required: { value: otherParamsrequired, message: 'Обязательное поле' } }}
+                            rules={{ required: { value: isOtherParamsrequired, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
                                 <WrSelect
                                     label='Способ аутентификации'
                                     placeholder='Выберите значения'
                                     dimension='s'
                                     selectOptions={authenticationModeList}
-                                    required={otherParamsrequired}
+                                    required={isOtherParamsrequired}
                                     {...field}
                                     multiple
                                     displayClearIcon
@@ -469,14 +515,14 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='operationSelection.mcc'
-                            rules={{ required: { value: otherParamsrequired, message: 'Обязательное поле' } }}
+                            rules={{ required: { value: isOtherParamsrequired, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
                                 <WrSelect
                                     label='Разрешенный код MCC'
                                     placeholder='Выберите значения'
                                     dimension='s'
                                     selectOptions={mccList}
-                                    required={otherParamsrequired}
+                                    required={isOtherParamsrequired}
                                     {...field}
                                     multiple
                                     displayClearIcon
@@ -492,14 +538,14 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='operationSelection.area'
-                            rules={{ required: { value: otherParamsrequired, message: 'Обязательное поле' } }}
+                            rules={{ required: { value: isOtherParamsrequired, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
                                 <WrSelect
                                     label='Регион, в котором выполняется авторизация операции'
                                     placeholder='Выберите регион'
                                     dimension='s'
                                     selectOptions={oksmList}
-                                    required={otherParamsrequired}
+                                    required={isOtherParamsrequired}
                                     {...field}
                                     multiple
                                     displayClearIcon
@@ -513,14 +559,14 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='operationSelection.currency'
-                            rules={{ required: { value: otherParamsrequired, message: 'Обязательное поле' } }}
+                            rules={{ required: { value: isOtherParamsrequired, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
                                 <WrSelect
                                     label='Валюта транзакции'
                                     placeholder='Выберите значения'
                                     dimension='s'
                                     selectOptions={okvList}
-                                    required={otherParamsrequired}
+                                    required={isOtherParamsrequired}
                                     {...field}
                                     multiple
                                     displayClearIcon
@@ -556,7 +602,7 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                                     message: 'Поле должно содержать только цифры',
                                 },
                             }}
-                            render={({ field }) => (
+                            render={({ field, fieldState }) => (
                                 <WrInputField
                                     label='Приоритетность лимита в рамках кода типа лимита'
                                     placeholder='Введите значение'
@@ -564,6 +610,8 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                                     {...field}
                                     displayClearIcon
                                     disabled={isPriorityDisabled}
+                                    status={fieldState.error ? 'error' : undefined}
+                                    extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
                             )}
                         />

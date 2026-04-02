@@ -49,6 +49,9 @@ export const columnList: (
         name: 'sourceInfo',
         title: 'Источник данных',
         width: 140,
+        renderCell: (source) => {
+            return source === 'default' ? 'Общебанковский' : 'Клиентский';
+        },
     },
     {
         name: 'status',

@@ -123,7 +123,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
         isError: isErrorLimitData,
     } = useGetLimitDetails({ limitId });
 
-    const { control, handleSubmit, reset, watch } = useForm<EditLimitFormUi>({
+    const { control, handleSubmit, reset, watch, clearErrors, setValue } = useForm<EditLimitFormUi>({
         mode: 'onBlur',
         defaultValues: limitData as EditLimitFormUi,
     });
@@ -166,18 +166,31 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
     }, [watchWrapper('sum')]);
 
     const isPeriodLenDisabled = useMemo(() => {
-        const periodType = watchWrapper('periodType') as LimitPeriodTypeEnum;
-        return periodType === 'SINGLE' || periodType === 'FOREVER';
-    }, [watchWrapper('periodType')]);
+        const periodType = watchWrapper('periodType');
+        const res = periodType === 'SINGLE' || periodType === 'FOREVER';
+        if (res && watchWrapper('periodLen')) {
+            setValue('periodLen', '');
+        }
+        return res;
+    }, [watchWrapper('periodType'), setValue]);
 
     const isResetFlagsDisabled = useMemo(() => {
         const periodType = watchWrapper('periodType') as LimitPeriodTypeEnum;
-        return (
+        const res =
             periodType === 'SINGLE' ||
             periodType === 'SLIDING_DAYS' ||
             periodType === 'SLIDING_HOURS' ||
-            periodType === 'SLIDING_MINUTES'
-        );
+            periodType === 'SLIDING_MINUTES';
+        if (res && watchWrapper('resetUtilization')) {
+            setValue('resetUtilization', '');
+        }
+        if (res && watchWrapper('resetCounterResetTime')) {
+            setValue('resetCounterResetTime', '');
+        }
+        if (res && watchWrapper('reverseType')) {
+            setValue('reverseType', '' as LimitReverseTypeEnum);
+        }
+        return res;
     }, [watchWrapper('periodType')]);
 
     const isPriorityDisabled = useMemo(() => {
@@ -185,6 +198,26 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
         return limitTypeCode.length === 0;
     }, [watchWrapper('limitTypeCode')]);
 
+    // Сбрасываем ошибки, когда динамическое required становится false
+    useEffect(() => {
+        if (!isSumRequired) {
+            clearErrors('sum');
+        }
+    }, [isSumRequired, clearErrors]);
+
+    useEffect(() => {
+        if (!isCountRequired) {
+            clearErrors('count');
+        }
+    }, [isCountRequired, clearErrors]);
+
+    useEffect(() => {
+        if (!isPriorityDisabled) {
+            clearErrors('limitPriorityInType');
+        }
+    }, [isPriorityDisabled, clearErrors]);
+
+    // Установка начальных значений
     useEffect(() => {
         reset(limitData as EditLimitFormUi);
     }, [limitData, reset]);
