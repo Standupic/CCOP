@@ -1,9 +1,9 @@
 import { CardStatusEnum, LimitLevelEnum, LimitPeriodTypeEnum, LimitReverseTypeEnum, LimitStatusEnum } from '../model';
-import { LimitSourceEnum } from './tempEnums';
 import {
     AUTHENTICATION_MODE_MAPPING,
     CARD_ENTRY_MODE_MAPPING,
     CARD_STATUS_MAPPING,
+    LIMIT_SOURCE_MAPPING,
     LIMIT_TYPE_CODE_MAPPING,
     OPERATION_SELECTION_CODE_MAPPING,
     TERMINAL_TYPE_MAPPING,
@@ -16,7 +16,7 @@ function arraySort(arr: string[]): string[] {
 export const limitStatusesList = arraySort(Object.values(LimitStatusEnum));
 export const limitPeriodList = arraySort(Object.values(LimitPeriodTypeEnum));
 export const limitLevelList = arraySort(Object.values(LimitLevelEnum));
-export const limitSourcelList = arraySort(Object.values(LimitSourceEnum));
+export const limitSourcelList = arraySort(Object.keys(LIMIT_SOURCE_MAPPING));
 export const operationSelectionCodeList = arraySort(Object.keys(OPERATION_SELECTION_CODE_MAPPING));
 export const limitTypeList = operationSelectionCodeList;
 export const limitReverseTypeList = arraySort(Object.values(LimitReverseTypeEnum));

@@ -32,7 +32,14 @@ export const CardDetailsLimitsTable: React.FC = () => {
         state.setPageSize,
     ]);
 
-    const { data, isError, isLoading } = useGetLimits({ cardId });
+    const { data, isError, isLoading } = useGetLimits({
+        cardId,
+        clientId: cardData?.client?.clientId,
+        productInstanceId: cardData?.productInstance?.productInstanceId,
+        groupCode: cardData?.groupCode,
+        holderId: cardData?.holder?.holderId,
+        representativeId: cardData?.representativeId,
+    });
 
     const setQueryParams = useCallback(
         (param: string, value: string) => {

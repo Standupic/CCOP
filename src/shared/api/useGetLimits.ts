@@ -1,6 +1,7 @@
 import type { UseQueryResult } from '@tanstack/react-query';
 import { useQuery } from '@tanstack/react-query';
 
+import { LIMIT_SOURCE_MAPPING } from '../constants/uiMappings';
 import type { LimitSearchResultDto } from '../model';
 import type { LimitsFilterUI } from '../store/useCardDetailsLimitsStore';
 import { useCardDetailsLimitsStore } from '../store/useCardDetailsLimitsStore';
@@ -9,6 +10,11 @@ import { QUERY_KEYS } from './config';
 
 interface UseGetLimitsProps {
     cardId?: string;
+    clientId?: string;
+    productInstanceId?: string;
+    groupCode?: string;
+    holderId?: string;
+    representativeId?: string;
 }
 
 const filterLimitFilter = (filters: LimitsFilterUI): LimitsFilterUI => {
@@ -23,7 +29,9 @@ const filterLimitFilter = (filters: LimitsFilterUI): LimitsFilterUI => {
         filteredFilters.periodTypes = filters.periodTypes;
     }
     if (filters.sourcesInfo !== undefined && filters.sourcesInfo.length !== 0) {
-        filteredFilters.sourcesInfo = filters.sourcesInfo;
+        filteredFilters.sourcesInfo = filters.sourcesInfo.map(
+            (source) => LIMIT_SOURCE_MAPPING[source as keyof typeof LIMIT_SOURCE_MAPPING]
+        );
     }
     if (filters.statuses !== undefined && filters.statuses.length !== 0) {
         filteredFilters.statuses = filters.statuses;
@@ -32,7 +40,14 @@ const filterLimitFilter = (filters: LimitsFilterUI): LimitsFilterUI => {
     return filteredFilters;
 };
 
-export const useGetLimits = ({ cardId }: UseGetLimitsProps): UseQueryResult<LimitSearchResultDto, unknown> => {
+export const useGetLimits = ({
+    cardId,
+    clientId,
+    groupCode,
+    holderId,
+    productInstanceId,
+    representativeId,
+}: UseGetLimitsProps): UseQueryResult<LimitSearchResultDto, unknown> => {
     if (!cardId) {
         throw new Error(`CARD_ID: ${cardId}`);
     }
@@ -46,7 +61,15 @@ export const useGetLimits = ({ cardId }: UseGetLimitsProps): UseQueryResult<Limi
         queryKey: [QUERY_KEYS.LIMITS, cardId, filter],
         queryFn: async () => {
             const response = apiClient.fetchLimits({
-                filter: { ...filterLimitFilter(filter), cardId },
+                filter: {
+                    ...filterLimitFilter(filter),
+                    cardId,
+                    clientId,
+                    groupCode,
+                    holderId,
+                    productInstanceId,
+                    representativeId,
+                },
                 pagination,
             });
             return response;
