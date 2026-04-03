@@ -1,5 +1,5 @@
 import type { TransactionKind, TransactionLifePhaseEnum } from '../model';
-import { CardStatusEnum } from '../model';
+import { CardStatusEnum, SourceInfoEnum } from '../model';
 
 export const CARD_PRODUCT_MAPPING: Record<string, string> = {
     SMB_UBC_MR_22002461_001: 'Виртуальная универсальная бизнес-карта',
@@ -191,3 +191,8 @@ export const LIMIT_TYPE_CODE_MAPPING = {
     RETAIL: 'Покупки, включают в себя все виды покупок',
     ALL: 'Все расходные операции / Общие расходы, включают в себя снятие наличных+покупки',
 };
+
+export const LIMIT_SOURCE_MAPPING = {
+    ОБЩЕБАНКОВСКИЙ: SourceInfoEnum.BANK,
+    ИНДИВИДУАЛЬНЫЙ: SourceInfoEnum.INDIVIDUAL,
+} as const;

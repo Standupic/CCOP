@@ -1,12 +1,15 @@
-import React from 'react';
-import { useParams } from 'react-router-dom';
+import { SystemEditOutline } from '@admiral-ds/icons';
+import React, { useCallback } from 'react';
+import { useParams, useSearchParams } from 'react-router-dom';
 import { routeUtils } from 'src/shared/utils/routesUtils';
 
 import { useGetLimitDetails } from '~/shared/api/useGetLimitDetails';
+import { WrButton } from '~/shared/ui/AdmiralWrappers';
 import { ErrorScreen } from '~/shared/ui/ErrorScreen';
 import { LoadingScreen } from '~/shared/ui/LoadingScreen/LoadingScreen';
 import { LimitDetailsInfo } from '~/widgets/LimitDetailsInfo';
 import { LimitDetailsPills } from '~/widgets/LimitDetailsPills';
+import { LimitlModal } from '~/widgets/LimitModal';
 import { LinkBack } from '~/widgets/LinkBack';
 
 import * as Styles from './LimitDetailsPage.styles';
@@ -15,6 +18,16 @@ export const LimitDetailsPage: React.FC = () => {
     const { cardId, limitId } = useParams() as { cardId: string; limitId: string };
 
     const { data, isLoading, isError } = useGetLimitDetails({ limitId });
+
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    const setQueryParams = useCallback(
+        (param: string, value: string) => {
+            searchParams.set(param, value);
+            setSearchParams(searchParams);
+        },
+        [searchParams, setSearchParams]
+    );
 
     if (isLoading) {
         return <LoadingScreen />;
@@ -28,6 +41,14 @@ export const LimitDetailsPage: React.FC = () => {
         <Styles.Container>
             <Styles.LinkBack>
                 <LinkBack href={routeUtils.createCardDetailsLimitsRoute(cardId)} text='Список лимитов' />
+                <WrButton
+                    appearance='ghost'
+                    dimension='s'
+                    iconStart={<SystemEditOutline />}
+                    onClick={() => setQueryParams('limitModal', limitId)}
+                >
+                    Редактировать лимит
+                </WrButton>
             </Styles.LinkBack>
             <Styles.LimitPills>
                 <LimitDetailsPills data={data} />
@@ -35,6 +56,7 @@ export const LimitDetailsPage: React.FC = () => {
             <Styles.LimitInfo>
                 <LimitDetailsInfo data={data} />
             </Styles.LimitInfo>
+            <LimitlModal />
         </Styles.Container>
     );
 };

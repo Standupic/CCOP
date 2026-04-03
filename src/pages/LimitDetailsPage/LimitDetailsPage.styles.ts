@@ -10,6 +10,9 @@ export const Container = styled.div`
 `;
 
 export const LinkBack = styled.div`
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
     margin-bottom: 12px;
 `;
 
