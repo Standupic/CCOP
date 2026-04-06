@@ -50,7 +50,7 @@ export const columnList: (
         title: 'Источник данных',
         width: 140,
         renderCell: (source) => {
-            return source === 'default' ? 'Общебанковский' : 'Клиентский';
+            return source === 'default' ? 'Общебанковский' : 'Индивидуальный';
         },
     },
     {

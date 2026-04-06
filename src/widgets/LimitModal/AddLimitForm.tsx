@@ -83,6 +83,16 @@ const emptyFormValue: Partial<AddLimitFormUi> = {
     sum: '',
     level: '' as LimitLevelEnum,
     periodType: '' as LimitPeriodTypeEnum,
+    operationSelection: {
+        acquirer: [],
+        area: [],
+        authenticationMode: [],
+        cardEntryMode: [],
+        currency: [],
+        mcc: [],
+        operationKind: [],
+        terminalType: [],
+    },
 };
 
 function convertUiFormToDto(data: AddLimitFormUi): AddLimitFormDto {
@@ -596,22 +606,18 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='limitPriorityInType'
-                            rules={{
-                                pattern: {
-                                    value: /^\d+$/,
-                                    message: 'Поле должно содержать только цифры',
-                                },
-                            }}
                             render={({ field, fieldState }) => (
-                                <WrInputField
+                                <WrNumberInputField
                                     label='Приоритетность лимита в рамках кода типа лимита'
                                     placeholder='Введите значение'
                                     dimension='s'
                                     {...field}
+                                    precision={0}
                                     displayClearIcon
                                     disabled={isPriorityDisabled}
                                     status={fieldState.error ? 'error' : undefined}
                                     extraText={fieldState.error ? fieldState.error.message : undefined}
+                                    thousand=''
                                 />
                             )}
                         />

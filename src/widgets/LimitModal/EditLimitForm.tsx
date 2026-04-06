@@ -94,6 +94,16 @@ const emptyFormValue: Partial<EditLimitFormUi> = {
     resetUtilization: '',
     reverseType: '' as LimitReverseTypeEnum,
     sum: '',
+    operationSelection: {
+        acquirer: [],
+        area: [],
+        authenticationMode: [],
+        cardEntryMode: [],
+        currency: [],
+        mcc: [],
+        operationKind: [],
+        terminalType: [],
+    },
 };
 
 function convertUiFormToDto(data: EditLimitFormUi): EditLimitFormDto {
@@ -546,20 +556,16 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='limitPriorityInType'
-                            rules={{
-                                pattern: {
-                                    value: /^\d+$/,
-                                    message: 'Поле должно содержать только цифры',
-                                },
-                            }}
                             render={({ field }) => (
-                                <WrInputField
+                                <WrNumberInputField
                                     label='Приоритетность лимита в рамках кода типа лимита'
                                     placeholder='Выберите значение'
                                     dimension='s'
                                     {...field}
                                     displayClearIcon
                                     disabled={isPriorityDisabled}
+                                    thousand=''
+                                    precision={0}
                                 />
                             )}
                         />
