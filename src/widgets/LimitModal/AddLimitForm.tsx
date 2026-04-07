@@ -15,7 +15,7 @@ import {
     terminalTypeList,
 } from 'src/shared/constants/enumLists';
 import type { LimitOperationSelectionDto, LimitPeriodTypeEnum, LimitReverseTypeEnum } from 'src/shared/model';
-import { LimitLevelEnum } from 'src/shared/model';
+import { LimitLevelEnum, LimitStatusEnum } from 'src/shared/model';
 import { type AddLimitFormDto, useAddLimitStore } from 'src/shared/store/useAddLimitStore';
 import styled from 'styled-components';
 
@@ -83,17 +83,29 @@ const emptyFormValue: Partial<AddLimitFormUi> = {
     sum: '',
     level: '' as LimitLevelEnum,
     periodType: '' as LimitPeriodTypeEnum,
+    operationSelection: {
+        acquirer: [],
+        area: [],
+        authenticationMode: [],
+        cardEntryMode: [],
+        currency: [],
+        mcc: [],
+        operationKind: [],
+        terminalType: [],
+    },
 };
 
 function convertUiFormToDto(data: AddLimitFormUi): AddLimitFormDto {
-    return {
+    const res = {
         ...data,
         sum: data.sum ? Number(data.sum) : undefined,
         periodLen: data.periodLen ? Number(data.periodLen) : undefined,
         count: data.count ? Number(data.count) : undefined,
         limitPriorityInType: data.limitPriorityInType ? Number(data.limitPriorityInType) : undefined,
-        status: 'ACTIVE',
+        status: LimitStatusEnum.ACTIVE,
     };
+    delete res.level;
+    return res;
 }
 
 interface AddLimitFormProps {
@@ -119,22 +131,22 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
         const level = getValues('level');
         switch (level) {
             case LimitLevelEnum.CARD:
-                setValue('cardId', cardData?.cardId);
+                data.cardId = cardData?.cardId;
                 break;
             case LimitLevelEnum.CLIENT:
-                setValue('clientId', cardData?.client?.clientId);
+                data.clientId = cardData?.client?.clientId;
                 break;
             case LimitLevelEnum.GROUP:
-                setValue('groupCode', cardData?.groupCode);
+                data.groupCode = cardData?.groupCode;
                 break;
             case LimitLevelEnum.HOLDER:
-                setValue('holderId', cardData?.holder?.holderId);
+                data.holderId = cardData?.holder?.holderId;
                 break;
             case LimitLevelEnum.PRODUCT_INSTANCE:
-                setValue('productInstanceId', cardData?.productInstance?.productInstanceId);
+                data.productInstanceId = cardData?.productInstance?.productInstanceId;
                 break;
             case LimitLevelEnum.REPRESENTATIVE:
-                setValue('productInstanceId', cardData?.representativeId);
+                data.representativeId = cardData?.representativeId;
                 break;
         }
 
@@ -229,6 +241,20 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
         }
         return res;
     }, [watchWrapper('limitTypeCode'), setValue]);
+
+    const isReversTypeDisabled = useMemo(() => {
+        const periodType = watchWrapper('periodType') as LimitPeriodTypeEnum;
+        const res =
+            periodType === 'SINGLE' ||
+            periodType === 'SLIDING_DAYS' ||
+            periodType === 'SLIDING_HOURS' ||
+            periodType === 'SLIDING_MINUTES';
+
+        if (res && watchWrapper('reverseType')) {
+            setValue('reverseType', '' as LimitReverseTypeEnum);
+        }
+        return res;
+    }, [watchWrapper('periodType')]);
 
     // Сбрасываем ошибки, когда динамическое required становится false
     useEffect(() => {
@@ -387,6 +413,7 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='periodLen'
+                            rules={{ required: { value: !isPeriodLenDisabled, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
                                 <WrInputField
                                     dimension='s'
@@ -396,6 +423,7 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                                     {...field}
                                     displayClearIcon
                                     disabled={isPeriodLenDisabled}
+                                    required={!isPeriodLenDisabled}
                                     status={fieldState.error ? 'error' : undefined}
                                     extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
@@ -596,22 +624,18 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='limitPriorityInType'
-                            rules={{
-                                pattern: {
-                                    value: /^\d+$/,
-                                    message: 'Поле должно содержать только цифры',
-                                },
-                            }}
                             render={({ field, fieldState }) => (
-                                <WrInputField
+                                <WrNumberInputField
                                     label='Приоритетность лимита в рамках кода типа лимита'
                                     placeholder='Введите значение'
                                     dimension='s'
                                     {...field}
+                                    precision={0}
                                     displayClearIcon
                                     disabled={isPriorityDisabled}
                                     status={fieldState.error ? 'error' : undefined}
                                     extraText={fieldState.error ? fieldState.error.message : undefined}
+                                    thousand=''
                                 />
                             )}
                         />
@@ -628,6 +652,7 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                                     selectOptions={limitReverseTypeList}
                                     {...field}
                                     displayClearIcon
+                                    disabled={isReversTypeDisabled}
                                 />
                             )}
                         />

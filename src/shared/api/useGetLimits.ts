@@ -58,7 +58,7 @@ export const useGetLimits = ({
     ]);
 
     const query = useQuery({
-        queryKey: [QUERY_KEYS.LIMITS, cardId, filter],
+        queryKey: [QUERY_KEYS.LIMITS, cardId, filter, pagination],
         queryFn: async () => {
             const response = apiClient.fetchLimits({
                 filter: {

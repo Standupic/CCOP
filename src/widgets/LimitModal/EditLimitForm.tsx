@@ -94,6 +94,16 @@ const emptyFormValue: Partial<EditLimitFormUi> = {
     resetUtilization: '',
     reverseType: '' as LimitReverseTypeEnum,
     sum: '',
+    operationSelection: {
+        acquirer: [],
+        area: [],
+        authenticationMode: [],
+        cardEntryMode: [],
+        currency: [],
+        mcc: [],
+        operationKind: [],
+        terminalType: [],
+    },
 };
 
 function convertUiFormToDto(data: EditLimitFormUi): EditLimitFormDto {
@@ -103,9 +113,14 @@ function convertUiFormToDto(data: EditLimitFormUi): EditLimitFormDto {
         periodLen: data.periodLen ? Number(data.periodLen) : undefined,
         count: data.count ? Number(data.count) : undefined,
         limitPriorityInType: data.limitPriorityInType ? Number(data.limitPriorityInType) : undefined,
-        resetUtilization: data.resetUtilization !== undefined ? data.resetUtilization === 'ДА' : undefined,
+        resetUtilization:
+            data.resetUtilization !== undefined && data.resetUtilization !== ''
+                ? data.resetUtilization === 'ДА'
+                : undefined,
         resetCounterResetTime:
-            data.resetCounterResetTime !== undefined ? data.resetCounterResetTime === 'ДА' : undefined,
+            data.resetCounterResetTime !== undefined && data.resetCounterResetTime !== ''
+                ? data.resetCounterResetTime === 'ДА'
+                : undefined,
     };
 }
 
@@ -331,6 +346,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='periodLen'
+                            rules={{ required: { value: !isPeriodLenDisabled, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
                                 <WrInputField
                                     dimension='s'
@@ -339,6 +355,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     placeholder='Введите продолжительность'
                                     {...field}
                                     disabled={isPeriodLenDisabled}
+                                    required={!isPeriodLenDisabled}
                                     displayClearIcon
                                     status={fieldState.error ? 'error' : undefined}
                                     extraText={fieldState.error ? fieldState.error.message : undefined}
@@ -546,20 +563,16 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='limitPriorityInType'
-                            rules={{
-                                pattern: {
-                                    value: /^\d+$/,
-                                    message: 'Поле должно содержать только цифры',
-                                },
-                            }}
                             render={({ field }) => (
-                                <WrInputField
+                                <WrNumberInputField
                                     label='Приоритетность лимита в рамках кода типа лимита'
                                     placeholder='Выберите значение'
                                     dimension='s'
                                     {...field}
                                     displayClearIcon
                                     disabled={isPriorityDisabled}
+                                    thousand=''
+                                    precision={0}
                                 />
                             )}
                         />
@@ -568,6 +581,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='resetCounterResetTime'
+                            rules={{ required: { value: !isResetFlagsDisabled, message: 'Обязательное поле' } }}
                             render={({ field }) => (
                                 <WrSelect
                                     label='Необходимость сброса счетчиков'
@@ -577,12 +591,14 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     {...field}
                                     displayClearIcon
                                     disabled={isResetFlagsDisabled}
+                                    required={!isResetFlagsDisabled}
                                 />
                             )}
                         />
                         <Controller
                             control={control}
                             name='resetUtilization'
+                            rules={{ required: { value: !isResetFlagsDisabled, message: 'Обязательное поле' } }}
                             render={({ field }) => (
                                 <WrSelect
                                     label='Признак необходимости сброса текущего периода лимита'
@@ -592,6 +608,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     {...field}
                                     disabled={isResetFlagsDisabled}
                                     displayClearIcon
+                                    required={!isResetFlagsDisabled}
                                 />
                             )}
                         />
