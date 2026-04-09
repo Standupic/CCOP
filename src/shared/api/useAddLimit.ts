@@ -4,7 +4,7 @@ import { useNotifications } from '@vtb-ermo/notifications';
 
 import type { AddLimitDto } from '../model';
 import { useAddLimitStore } from '../store/useAddLimitStore';
-import { filterUndefined } from '../utils/dataUtils';
+import { filterData } from '../utils/dataUtils';
 import { apiClient } from './client';
 import { QUERY_KEYS } from './config';
 
@@ -18,7 +18,7 @@ const useAddLimit = (callback: () => void): UseMutationResult<AddLimitDto, unkno
             if (!filter) {
                 throw new Error('NO FILTER');
             }
-            return apiClient.addLimit(filterUndefined(filter));
+            return apiClient.addLimit(filterData(filter));
         },
         onSuccess: async () => {
             publish({

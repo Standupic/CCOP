@@ -232,6 +232,12 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
         }
     }, [isPriorityDisabled, clearErrors]);
 
+    useEffect(() => {
+        if (isPeriodLenDisabled) {
+            clearErrors('periodLen');
+        }
+    }, [isPeriodLenDisabled, clearErrors]);
+
     // Установка начальных значений
     useEffect(() => {
         reset(limitData as EditLimitFormUi);
@@ -617,6 +623,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='reverseType'
+                            rules={{ required: { value: !isResetFlagsDisabled, message: 'Обязательное поле' } }}
                             render={({ field }) => (
                                 <WrSelect
                                     label='Действия со счетчиками лимитов при возвратной операции'
@@ -626,6 +633,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     {...field}
                                     displayClearIcon
                                     disabled={isResetFlagsDisabled}
+                                    required={!isResetFlagsDisabled}
                                 />
                             )}
                         />

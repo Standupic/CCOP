@@ -57,8 +57,10 @@ export const useGetOperations = (): UseQueryResult<OperationSearchResultDto> => 
                 sort: undefined,
             });
         },
-        onSettled: (data) => {
+        onSuccess(data) {
             if (data?.pagination) operationsStore.setPagination(data?.pagination);
+        },
+        onSettled: () => {
             operationsStore.setSearchEnabled(false);
         },
         retry: false,
