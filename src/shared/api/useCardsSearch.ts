@@ -1,5 +1,5 @@
 import type { UseQueryResult } from '@tanstack/react-query';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import type { CardSearchResultDto } from '../model';
 import { useCardDetailsLimitsStore } from '../store/useCardDetailsLimitsStore';
@@ -9,8 +9,10 @@ import { QUERY_KEYS } from './config';
 
 export const useCardsSearch = (): UseQueryResult<CardSearchResultDto, unknown> => {
     const cardNum = useCardSearchStore((state) => state.cardNum);
-    const [resetLimitsFilter] = useCardDetailsLimitsStore((state) => [state.resetFilter]);
-    const queryClient = useQueryClient();
+    const [resetLimitsFilter, setLimitsSearchEnabled] = useCardDetailsLimitsStore((state) => [
+        state.resetFilter,
+        state.setSearchEnabled,
+    ]);
     const query = useQuery({
         queryKey: [QUERY_KEYS.CARDS_SEARCH, cardNum],
         queryFn: async () => {
@@ -19,7 +21,7 @@ export const useCardsSearch = (): UseQueryResult<CardSearchResultDto, unknown> =
         },
         onSuccess: async () => {
             resetLimitsFilter();
-            await queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.LIMITS], refetchType: 'active' });
+            setLimitsSearchEnabled(true);
         },
         retry: false,
         enabled: !!cardNum,

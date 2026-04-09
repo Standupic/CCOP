@@ -3,6 +3,7 @@ import type { LimitDetailDto } from 'src/shared/model';
 
 import { WrT } from '~/shared/ui/AdmiralWrappers';
 import { DetailsField } from '~/shared/ui/DetailsField';
+import { formatDate } from '~/shared/utils/dateUtils';
 
 import * as Styles from './LimitDetailsInfo.styles';
 
@@ -18,7 +19,7 @@ export const LimitDetailsInfo = ({ data }: LimitDetailsInfoProps): JSX.Element =
                 <DetailsField label='Валюта лимита' value={data.currency} />
                 <DetailsField label='Дата начала действия лимита' value={undefined} />
                 <DetailsField label='Дата окончания действия лимита' value={undefined} />
-                <DetailsField label='Дата последнего изменения лимита' value={data.dateModify} />
+                <DetailsField label='Дата последнего изменения лимита' value={formatDate(data.dateModify)} />
             </Styles.Row>
             <Styles.Row>
                 <DetailsField label='Код группы лимитов' value={data.groupCode} />
@@ -36,7 +37,7 @@ export const LimitDetailsInfo = ({ data }: LimitDetailsInfoProps): JSX.Element =
             <Styles.Row>
                 <DetailsField
                     label='Дата последнего изменения счетчика лимита'
-                    value={data.limitUtilization.dateModify}
+                    value={formatDate(data.limitUtilization.dateModify)}
                 />
                 <DetailsField label='Действия со счетчиками лимитов при возвратной операции' value={data.reverseType} />
             </Styles.Row>

@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import type { TaskDto } from '../model';
 import { useErmoStore } from '../store/useErmoStore';
+import logger from '../utils/logger';
 import { apiClient } from './client';
 import { QUERY_KEYS } from './config';
 
@@ -17,10 +18,8 @@ export const useGetTask = (logInfo: string): UseQueryResult<TaskDto, unknown> =>
     const query = useQuery({
         queryKey: [QUERY_KEYS.TASK],
         queryFn: async () => {
-            console.log(
-                `GET TASK CALL\nDATE: ${new Date()}\nSCREEN: ${logInfo}\nTASK_ID_PARAM: ${taskId}\nERMO_PROPS: `,
-                ermoProps
-            );
+            logger.info(`GET TASK CALL\nSCREEN: ${logInfo}\nTASK_ID_PARAM: ${taskId}\nERMO_PROPS: `, ermoProps);
+
             const response = await apiClient.getTask();
             return response;
         },

@@ -293,6 +293,12 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
         }
     }, [isPriorityDisabled, clearErrors]);
 
+    useEffect(() => {
+        if (isPeriodLenDisabled) {
+            clearErrors('periodLen');
+        }
+    }, [isPeriodLenDisabled, clearErrors]);
+
     if (isLoadingMcc || isLoadingOkv || isLoadingOksm) {
         return <LoadingScreen />;
     }

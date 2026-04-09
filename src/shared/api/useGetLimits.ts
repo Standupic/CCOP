@@ -51,14 +51,22 @@ export const useGetLimits = ({
     if (!cardId) {
         throw new Error(`CARD_ID: ${cardId}`);
     }
-    const [filter, pagination, setPagination] = useCardDetailsLimitsStore((state) => [
+    const [filter, pagination, setPagination, searchEnabled, setSearchEnabled] = useCardDetailsLimitsStore((state) => [
         state.filter,
         state.pagination,
         state.setPagination,
+        state.searchEnabled,
+        state.setSearchEnabled,
     ]);
 
     const query = useQuery({
-        queryKey: [QUERY_KEYS.LIMITS, cardId, filter, pagination],
+        queryKey: [
+            QUERY_KEYS.LIMITS,
+            cardId,
+            JSON.stringify(filterLimitFilter(filter)),
+            pagination.pageNumber,
+            pagination.pageSize,
+        ],
         queryFn: async () => {
             const response = apiClient.fetchLimits({
                 filter: {
@@ -70,18 +78,22 @@ export const useGetLimits = ({
                     productInstanceId,
                     representativeId,
                 },
-                pagination,
+                pagination: { pageNumber: pagination.pageNumber, pageSize: pagination.pageSize },
             });
             return response;
         },
-        onSettled: (data) => {
+        onSuccess: (data) => {
             if (data?.pagination) {
                 setPagination(data.pagination);
             }
         },
+        onSettled: () => {
+            setSearchEnabled(false);
+        },
         retry: false,
         refetchOnWindowFocus: false,
         refetchOnMount: false,
+        enabled: searchEnabled,
     });
 
     return query;
