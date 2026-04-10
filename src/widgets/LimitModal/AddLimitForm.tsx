@@ -650,6 +650,7 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='reverseType'
+                            rules={{ required: { value: !isReversTypeDisabled, message: 'Обязательное поле' } }}
                             render={({ field }) => (
                                 <WrSelect
                                     label='Действия со счетчиками лимитов при возвратной операции'
@@ -659,6 +660,7 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                                     {...field}
                                     displayClearIcon
                                     disabled={isReversTypeDisabled}
+                                    required={!isReversTypeDisabled}
                                 />
                             )}
                         />
