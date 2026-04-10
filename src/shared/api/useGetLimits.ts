@@ -1,5 +1,5 @@
 import type { UseQueryResult } from '@tanstack/react-query';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { LIMIT_SOURCE_MAPPING } from '../constants/uiMappings';
 import type { LimitSearchResultDto } from '../model';
@@ -59,14 +59,11 @@ export const useGetLimits = ({
         state.setSearchEnabled,
     ]);
 
+    const queryClient = useQueryClient();
+    const filterStringified = JSON.stringify(filterLimitFilter(filter));
+
     const query = useQuery({
-        queryKey: [
-            QUERY_KEYS.LIMITS,
-            cardId,
-            JSON.stringify(filterLimitFilter(filter)),
-            pagination.pageNumber,
-            pagination.pageSize,
-        ],
+        queryKey: [QUERY_KEYS.LIMITS, cardId, filterStringified, pagination.pageNumber, pagination.pageSize],
         queryFn: async () => {
             const response = apiClient.fetchLimits({
                 filter: {
@@ -86,6 +83,18 @@ export const useGetLimits = ({
             if (data?.pagination) {
                 setPagination(data.pagination);
             }
+
+            queryClient.removeQueries({
+                predicate: (query) => {
+                    return (
+                        query.queryKey[0] === QUERY_KEYS.LIMITS &&
+                        (query.queryKey[1] !== cardId ||
+                            query.queryKey[2] !== filterStringified ||
+                            query.queryKey[3] !== pagination.pageNumber ||
+                            query.queryKey[4] !== pagination.pageSize)
+                    );
+                },
+            });
         },
         onSettled: () => {
             setSearchEnabled(false);
@@ -94,6 +103,8 @@ export const useGetLimits = ({
         refetchOnWindowFocus: false,
         refetchOnMount: false,
         enabled: searchEnabled,
+        // staleTime: 0,
+        // cacheTime: 0,
     });
 
     return query;
