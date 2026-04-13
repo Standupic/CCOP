@@ -42,8 +42,18 @@ export const columnList: (
     },
     {
         name: 'count',
-        title: 'Израсходованная сумма',
+        title: 'Кол-во операций',
         width: 160,
+    },
+    {
+        name: 'limitUtilization',
+        title: 'Израсх. кол-во операций',
+        renderCell: (_, row: TableRow & LimitItemDto) => row.limitUtilization.utilizationCount,
+    },
+    {
+        name: 'limitUtilization',
+        title: 'Израсх. сумма лимита',
+        renderCell: (_, row: TableRow & LimitItemDto) => row.limitUtilization.utilizationSum,
     },
     {
         name: 'sourceInfo',
