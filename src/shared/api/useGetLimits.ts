@@ -76,6 +76,12 @@ export const useGetLimits = ({
                     representativeId,
                 },
                 pagination: { pageNumber: pagination.pageNumber, pageSize: pagination.pageSize },
+                sort: [
+                    {
+                        sortBy: 'dateModify',
+                        sortDirection: 'ASC',
+                    },
+                ],
             });
             return response;
         },

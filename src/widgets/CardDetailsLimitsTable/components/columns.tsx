@@ -46,14 +46,14 @@ export const columnList: (
         width: 160,
     },
     {
-        name: 'limitUtilization',
+        name: 'utilizationCount' as keyof LimitItemDto,
         title: 'Израсх. кол-во операций',
-        renderCell: (_, row: TableRow & LimitItemDto) => row.limitUtilization.utilizationCount,
+        renderCell: (_, row: TableRow & LimitItemDto) => row.limitUtilization?.utilizationCount,
     },
     {
-        name: 'limitUtilization',
+        name: 'utilizationSum' as keyof LimitItemDto,
         title: 'Израсх. сумма лимита',
-        renderCell: (_, row: TableRow & LimitItemDto) => row.limitUtilization.utilizationSum,
+        renderCell: (_, row: TableRow & LimitItemDto) => row.limitUtilization?.utilizationSum,
     },
     {
         name: 'sourceInfo',

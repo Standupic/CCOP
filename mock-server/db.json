@@ -272,7 +272,7 @@
             "cardEntryMode": ["MODE_1"],
             "authenticationMode": ["AUTH_MODE_1"],
             "acquier": ["ACQUIER_1"],
-            "mcc": ["MCC_1"],
+            "mcc": ["9390"],
             "area": ["AREA_1"],
             "currency": ["RUB"]
         },

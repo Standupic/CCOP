@@ -125,7 +125,7 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
     const { data: cardData } = useGetCardDetails({ cardId });
 
     const [setFilter] = useAddLimitStore((state) => [state.setFilter]);
-    const { mutate } = useAddLimit(onClose);
+    const { mutate, isPending } = useAddLimit(onClose);
 
     const onSubmit: SubmitHandler<AddLimitFormUi> = (data) => {
         const level = getValues('level');
@@ -651,7 +651,7 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                             control={control}
                             name='reverseType'
                             rules={{ required: { value: !isReversTypeDisabled, message: 'Обязательное поле' } }}
-                            render={({ field }) => (
+                            render={({ field, fieldState }) => (
                                 <WrSelect
                                     label='Действия со счетчиками лимитов при возвратной операции'
                                     placeholder='Выберите значение'
@@ -661,6 +661,8 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                                     displayClearIcon
                                     disabled={isReversTypeDisabled}
                                     required={!isReversTypeDisabled}
+                                    status={fieldState.error ? 'error' : undefined}
+                                    extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
                             )}
                         />
@@ -670,7 +672,7 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                             control={control}
                             name='comment'
                             rules={{ required: { value: true, message: 'Обязательное поле' } }}
-                            render={({ field }) => (
+                            render={({ field, fieldState }) => (
                                 <WrInputField
                                     dimension='s'
                                     label='Основание'
@@ -679,6 +681,8 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                                     required
                                     {...field}
                                     maxLength={40}
+                                    status={fieldState.error ? 'error' : undefined}
+                                    extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
                             )}
                         />
@@ -686,10 +690,10 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                 </FieldsContainer>
             </WrModalContent>
             <WrModalButtonPanel>
-                <WrButton dimension='s' type='submit'>
+                <WrButton dimension='s' type='submit' loading={isPending}>
                     Установить Лимит
                 </WrButton>
-                <WrButton appearance='secondary' dimension='s' onClick={onReset}>
+                <WrButton appearance='secondary' dimension='s' onClick={onReset} disabled={isPending}>
                     Сброс
                 </WrButton>
             </WrModalButtonPanel>
