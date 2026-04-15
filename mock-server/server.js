@@ -45,7 +45,8 @@ server.post('/limits/search', (req, res) => {
 });
 
 server.get('/limits/:limitId', (req, res) => {
-    const limit = router.db.get('limits').find({ limitId: req.params.limitId }).value();
+    // const limit = router.db.get('limitDetails').find({ limitId: req.params.limitId }).value();
+    const limit = router.db.get('limitDetails').value();
     if (!limit) {
         return res.status(404).json({ code: 'NOT_FOUND', message: 'Limit not found' });
     }
