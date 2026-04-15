@@ -140,7 +140,6 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
 
     const { control, handleSubmit, reset, watch, clearErrors, setValue } = useForm<EditLimitFormUi>({
         mode: 'onBlur',
-        // defaultValues: { ...emptyFormValue, ...limitData } as EditLimitFormUi,
     });
 
     const [setFilter] = useEditLimitStore((state) => [state.setFilter]);
