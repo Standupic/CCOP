@@ -138,7 +138,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
         isError: isErrorLimitData,
     } = useGetLimitDetails({ limitId });
 
-    const { control, handleSubmit, reset, watch, clearErrors, setValue } = useForm<EditLimitFormUi>({
+    const { control, handleSubmit, reset, watch, clearErrors, setValue, getFieldState } = useForm<EditLimitFormUi>({
         mode: 'onBlur',
     });
 
@@ -250,6 +250,24 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
             clearErrors('count');
         }
     }, [isCountRequired, clearErrors]);
+
+    useEffect(() => {
+        if (!isOtherParamsrequired) {
+            clearErrors('operationSelection.operationKind');
+            clearErrors('operationSelection.terminalType');
+            clearErrors('operationSelection.cardEntryMode');
+            clearErrors('operationSelection.authenticationMode');
+            clearErrors('operationSelection.mcc');
+            clearErrors('operationSelection.area');
+            clearErrors('operationSelection.currency');
+        }
+    }, [isOtherParamsrequired, clearErrors]);
+
+    useEffect(() => {
+        if (isOtherParamsOneFieldFilled && getFieldState('operationSelectionCode').invalid) {
+            clearErrors('operationSelectionCode');
+        }
+    }, [isOtherParamsOneFieldFilled, clearErrors, getFieldState]);
 
     useEffect(() => {
         if (!isPriorityDisabled) {

@@ -41,6 +41,7 @@ export const FiltersDrawerContent: React.FC<FiltersDrawerContentProps> = ({ setO
     const onReset = () => {
         resetFilter();
         reset({ levels: [], operationSelectionCodes: [], periodTypes: [], sourcesInfo: [], statuses: [] });
+        setSearchEnabled(true);
     };
     const onMultiSelectChange = (field: ControllerRenderProps) => {
         return (e: React.ChangeEvent<HTMLSelectElement>) => {

@@ -3,6 +3,7 @@ import React, { useCallback } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { routeUtils } from 'src/shared/utils/routesUtils';
 
+import { useGetCardDetails } from '~/shared/api/useGetCardDetails';
 import { useGetLimitDetails } from '~/shared/api/useGetLimitDetails';
 import { WrButton } from '~/shared/ui/AdmiralWrappers';
 import { ErrorScreen } from '~/shared/ui/ErrorScreen';
@@ -18,6 +19,7 @@ export const LimitDetailsPage: React.FC = () => {
     const { cardId, limitId } = useParams() as { cardId: string; limitId: string };
 
     const { data, isLoading, isError } = useGetLimitDetails({ limitId });
+    const { data: cardData } = useGetCardDetails({ cardId });
 
     const [searchParams, setSearchParams] = useSearchParams();
 
@@ -46,6 +48,7 @@ export const LimitDetailsPage: React.FC = () => {
                     dimension='s'
                     iconStart={<SystemEditOutline />}
                     onClick={() => setQueryParams('limitModal', limitId)}
+                    disabled={cardData?.status !== 'ACTIVE'}
                 >
                     Редактировать лимит
                 </WrButton>

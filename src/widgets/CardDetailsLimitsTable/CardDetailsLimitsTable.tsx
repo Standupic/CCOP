@@ -92,7 +92,11 @@ export const CardDetailsLimitsTable: React.FC = () => {
                 </WrButton>
             </Styles.Buttons>
 
-            <WrTable columnList={columnList(cardId, setQueryParams)} data={data?.items} idKey='limitId' />
+            <WrTable
+                columnList={columnList(cardId, cardData?.status, setQueryParams)}
+                data={data?.items}
+                idKey='limitId'
+            />
             <WrPaginationOne
                 onChange={handlePaginationChange}
                 page={pagination.pageNumber}

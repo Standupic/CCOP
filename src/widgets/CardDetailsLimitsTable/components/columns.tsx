@@ -1,7 +1,7 @@
 import { SystemEditOutline } from '@admiral-ds/icons';
 import type { TableRow } from '@admiral-ds/react-ui';
 import React from 'react';
-import type { LimitItemDto } from 'src/shared/model';
+import type { CardStatusEnum, LimitItemDto } from 'src/shared/model';
 
 import type { WrColumnType } from '~/shared/ui/AdmiralWrappers';
 import { WrButton, WrLink } from '~/shared/ui/AdmiralWrappers';
@@ -13,8 +13,9 @@ interface LimitsTableColumnType extends WrColumnType {
 
 export const columnList: (
     cardId: string | undefined,
+    cardStatus: CardStatusEnum | undefined,
     setQueryParams: (param: string, value: string) => void
-) => LimitsTableColumnType[] = (cardId, setQueryParams) => [
+) => LimitsTableColumnType[] = (cardId, cardStatus, setQueryParams) => [
     {
         name: 'limitId',
         title: 'ID лимита',
@@ -76,6 +77,7 @@ export const columnList: (
                 dimension='s'
                 iconStart={<SystemEditOutline />}
                 onClick={() => setQueryParams('limitModal', row.limitId)}
+                disabled={cardStatus !== 'ACTIVE'}
             />
         ),
     },
