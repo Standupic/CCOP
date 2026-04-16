@@ -412,6 +412,33 @@
                 "isLicenceEcom": "N",
                 "isProductSbp": "Y",
                 "extIsActive": "Y"
+            },
+            {
+                "isActive": true,
+                "version": 1,
+                "upDate": "2025-03-25T14:30:00Z",
+                "value": "0391",
+                "codeVisa": "N",
+                "codeMC": "N",
+                "codeAE": "N",
+                "codeUp": "N",
+                "codeSbp": "Y",
+                "name": "Платежи на ЕКС в ГИС ЕПГУ",
+                "nameEng": "Payments to EKS in GIS EPGU",
+                "description": "Категория для оплаты услуг через Единую карту сотрудника (ЕКС) в рамках Государственной информационной системы Единого портала государственных услуг (ГИС ЕПГУ).",
+                "isMoto": "Y",
+                "isProductPos": "N",
+                "isIrfPos": "N",
+                "isHrPos": "N",
+                "isDobPos": "N",
+                "isLicencePos": "N",
+                "isProductEcom": "N",
+                "isIrfEcom": "N",
+                "isHrEcom": "N",
+                "isDobEcom": "N",
+                "isLicenceEcom": "N",
+                "isProductSbp": "Y",
+                "extIsActive": "Y"
             }
         ],
         "okv": [
