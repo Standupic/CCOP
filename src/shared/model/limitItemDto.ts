@@ -46,8 +46,8 @@ export interface LimitItemDto {
      * Источник данных о лимите
      * @maxLength 255
      */
-    sourceInfo: string;
-    limitUtilization: LimitUtilizationDto;
+    sourceInfo?: string;
+    limitUtilization?: LimitUtilizationDto;
     /**
      * Валюта лимита
      * @maxLength 5

@@ -14,7 +14,7 @@ export interface CardSearchResultDto {
      * Правила сортировки
      * @maxItems 100000
      */
-    items: CardItemDto[];
+    itemsList: CardItemDto[];
     /**
      * Правила сортировки
      * @maxItems 1000

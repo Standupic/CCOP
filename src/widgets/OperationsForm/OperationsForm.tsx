@@ -91,11 +91,11 @@ export const OperationsForm = (): JSX.Element => {
      */
     useEffect(() => {
         const pan = getValues('pan') ?? '';
-        if (pan.length > 0 && /^\d+$/.test(pan) && data && data.items.length > 0) {
-            if (data.items[0].dpan) {
-                setFilterField('pan', data.items[0].dpan);
+        if (pan.length > 0 && /^\d+$/.test(pan) && data && data.itemsList.length > 0) {
+            if (data.itemsList[0].dpan) {
+                setFilterField('pan', data.itemsList[0].dpan);
             }
-            setValue('pan', data.items[0].dpan);
+            setValue('pan', data.itemsList[0].dpan);
         }
     }, [data, getValues, setFilterField, setValue, searchEnabled]);
 

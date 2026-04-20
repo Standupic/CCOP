@@ -112,13 +112,13 @@ export const CardDetailsOperationsTable: FC = () => {
 
     return (
         <>
-            <WrTable columnList={columnList(cardId)} data={data?.items} idKey='operationId' />
+            <WrTable columnList={columnList(cardId)} data={data?.itemsList} idKey='operationId' />
             <WrPaginationOne
                 onChange={handlePaginationChange}
                 page={pagination.pageNumber}
                 pageSize={pagination.pageSize}
                 pageSizes={[10, 20, 30]}
-                totalItems={pagination.totalItems ?? data.items.length}
+                totalItems={pagination.totalItems ?? data.itemsList.length}
             />
 
             <ReversalModal />

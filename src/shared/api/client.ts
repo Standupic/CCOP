@@ -14,6 +14,7 @@ import type {
     LimitDetailDto,
     LimitSearchQueryDto,
     LimitSearchResultDto,
+    ModifyLimitDto,
     OperationDetailDto,
     OperationSearchQueryDto,
     OperationSearchResultDto,
@@ -23,7 +24,6 @@ import type {
     TaskDto,
 } from '../model';
 import type { AddLimitFormDto } from '../store/useAddLimitStore';
-import type { EditLimitFormDto } from '../store/useEditLimitStore';
 import { getApiUrl } from './config';
 import { API_URL, getStand } from './urls';
 
@@ -182,7 +182,7 @@ const addLimit = async (body: AddLimitFormDto): Promise<LimitDetailDto> => {
     }
 };
 
-const editLimit = async (body: EditLimitFormDto): Promise<LimitDetailDto> => {
+const editLimit = async (body: ModifyLimitDto): Promise<LimitDetailDto> => {
     try {
         const response: AxiosResponse<LimitDetailDto> = await apiAxiosClient.put(getApiUrl('ADD_LIMIT'), body);
         return response.data;

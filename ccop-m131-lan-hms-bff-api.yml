@@ -609,10 +609,10 @@ components:
       type: object
       additionalProperties: false
       required:
-        - items
+        - itemsList
         - pagination
       properties:
-        items:
+        itemsList:
           type: array
           maxItems: 100000
           description: Правила сортировки
@@ -1106,10 +1106,10 @@ components:
       type: object
       additionalProperties: false
       required:
-        - items
+        - itemsList
         - pagination
       properties:
-        items:
+        itemsList:
           type: array
           maxItems: 100000
           description: Правила сортировки
@@ -1131,8 +1131,6 @@ components:
         - limitId
         - periodType
         - status
-        - sourceInfo
-        - limitUtilization
       properties:
         limitId:
           type: string
@@ -1181,8 +1179,6 @@ components:
         # - limitId - сделал условно необязательным, потому что переиспользую модель в эндпоинте добавления лимита, где заранее этого идентификатора нет
         - periodType
         - status
-        - sourceInfo
-        - limitUtilization
         - dateModify
       properties:
         limitId:
@@ -1357,6 +1353,11 @@ components:
         - periodType
         - status
       allOf:
+        - properties:
+            oldLimitDiff:
+              type: string
+              description: "Различия от предыдущего лимита, нужно для аудита"
+              example: "sum: 200.00 -> 512.00, status: ACTIVE -> NOT_ACTIVE, limitUtilization.utilizationSum: 100.00 -> 64.00"
         - $ref: '#/components/schemas/CommonLimitPropertiesDto'
 
     AddLimitDto:
@@ -1569,10 +1570,10 @@ components:
       type: object
       additionalProperties: false
       required:
-        - items
+        - itemsList
         - pagination
       properties:
-        items:
+        itemsList:
           type: array
           maxItems: 100000
           description: Правила сортировки
@@ -2255,75 +2256,8 @@ components:
         operationName:
           description: Наименование операции
           type: string
-        operationKind:
-          description: Тип операции
-          type: array
-          items:
-            type: string
         operationSelectionCode:
           description: Код условий отбора операции
-          type: string
-        terminalType:
-          description: Тип устройства, в котором совершается операция
-          type: array
-          items:
-            type: string
-        terminalId:
-          description: Идентификатор терминала, в котором совершается операция
-          type: array
-          items:
-            type: string
-        cardEntryMode:
-          description: Режим использования карты
-          items:
-            type: string
-        authenticationMode:
-          description: Режим проверки держателя
-          type: array
-          items:
-            type: string
-        acquirer:
-          description: Эквайер, принадлежность к сети
-          type: array
-          items:
-            type: string
-        mcc:
-          description: МСС-код торговой точки
-          type: array
-          items:
-            type: string
-        area:
-          description: Страна операции
-          type: array
-          items:
-            type: string
-        currency:
-          description: Валюта операции
-          type: array
-          items:
-            type: string
-        paymentSystem:
-          description: Платежная система
-          type: array
-          items:
-            type: string
-        custIsResident:
-          description: Резиденство второй стороны перевода
-          type: array
-          items:
-            type: string
-        paymentOperType:
-          description: Тип операции по составу контрагентов
-          type: array
-          items:
-            type: string
-        paymentContragentCountry:
-          description: Страна второй стороны перевода
-          type: array
-          items:
-            type: string
-        isReverse:
-          description: Признак прямой или отмены
           type: string
 
     # Задание

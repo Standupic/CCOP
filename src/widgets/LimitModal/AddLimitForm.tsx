@@ -96,7 +96,7 @@ const emptyFormValue: Partial<AddLimitFormUi> = {
 };
 
 function convertUiFormToDto(data: AddLimitFormUi): AddLimitFormDto {
-    const res = {
+    const res: AddLimitFormDto = {
         ...data,
         sum: data.sum ? Number(data.sum) : undefined,
         periodLen: data.periodLen ? Number(data.periodLen) : undefined,
@@ -167,17 +167,17 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
 
     const mccList = useMemo(() => {
         if (!dataMcc) return [];
-        return dataMcc.map((mcc) => mcc.value);
+        return dataMcc.map((mcc) => mcc.value.toString());
     }, [dataMcc]);
 
     const okvList = useMemo(() => {
         if (!dataOkv) return [];
-        return dataOkv.map((okv) => okv.value);
+        return dataOkv.map((okv) => okv.value.toString());
     }, [dataOkv]);
 
     const oksmList = useMemo(() => {
         if (!dataOksm) return [];
-        return dataOksm.map((oksm) => oksm.value);
+        return dataOksm.map((oksm) => oksm.value.toString());
     }, [dataOksm]);
 
     const watchWrapper = useCallback(

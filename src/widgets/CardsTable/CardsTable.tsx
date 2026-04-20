@@ -119,14 +119,14 @@ export const CardsTable = (): JSX.Element => {
 
     return (
         <>
-            {data.items.length > 0 ? (
+            {data.itemsList.length > 0 ? (
                 <Styles.ItemsNumberText font='Body/Body 1 Short' forwardedAs='p'>
-                    Найдено: {data.items.length} результат
+                    Найдено: {data.itemsList.length} результат
                 </Styles.ItemsNumberText>
             ) : (
                 ''
             )}
-            <WrTable columnList={columnList(setParam)} data={data.items} idKey='cardId' />
+            <WrTable columnList={columnList(setParam)} data={data.itemsList} idKey='cardId' />
             <CardStatusModal />
         </>
     );

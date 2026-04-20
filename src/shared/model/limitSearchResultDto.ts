@@ -14,7 +14,7 @@ export interface LimitSearchResultDto {
      * Правила сортировки
      * @maxItems 100000
      */
-    items: LimitItemDto[];
+    itemsList: LimitItemDto[];
     /**
      * Правила сортировки
      * @maxItems 1000

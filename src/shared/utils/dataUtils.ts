@@ -1,3 +1,4 @@
+/* eslint-disable sonarjs/cognitive-complexity */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /**
  * Рекурсивно фильтрует объект, удаляя свойства со значением `undefined`, пустой строкой `''`, пустыми объектами `{}` или пустыми массивами `[]`.
@@ -51,7 +52,6 @@
  * @see {@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/in|for...in}
  * @see {@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray|Array.isArray}
  */
-// eslint-disable-next-line sonarjs/cognitive-complexity
 export function filterData<T extends object>(obj: T): T {
     if (obj === null || typeof obj !== 'object') {
         throw new Error('Input must be an object');
@@ -115,4 +115,74 @@ export function getKeyByValue<T extends Record<string, any>>(obj: T, value: T[ke
         }
     }
     return undefined;
+}
+
+/**
+ * Сравнивает два объекта LimitDetailDto и возвращает строку с изменениями всех значимых полей
+ * @param oldDto - старый объект лимита
+ * @param newDto - новый объект лимита
+ * @returns строка с изменениями в формате "field: oldValue -> newValue" для изменённых полей, или пустую строку, если изменений нет
+ */
+export function compareLimitDetailDto(
+    oldDto: Record<string, any> | null,
+    newDto: Record<string, any> | null,
+    prefix = ''
+): string {
+    if (!oldDto || !newDto) {
+        return '';
+    }
+
+    const changes: string[] = [];
+
+    // Поля, которые не сравниваем (например, идентификаторы, дата изменения)
+    const ignoreFields = new Set<string>([
+        'limitId',
+        'clientId',
+        'productInstanceId',
+        'groupCode',
+        'holderId',
+        'representativeId',
+        'cardId',
+        'sourceInfo',
+        'productCode',
+        'dateModify',
+    ]);
+
+    // Сравниваем все поля, кроме игнорируемых
+    const keys = Object.keys(oldDto);
+    for (const key of keys) {
+        if (ignoreFields.has(key)) continue;
+
+        const oldValue = oldDto[key];
+        const newValue = newDto[key];
+
+        // Пропускаем, если оба undefined или null
+        if (oldValue === undefined && newValue === undefined) continue;
+        if (oldValue === null && newValue === null) continue;
+
+        // VALUE IS OBJ
+        if (
+            typeof oldValue === 'object' &&
+            !Array.isArray(oldValue) &&
+            oldValue !== null &&
+            typeof newValue === 'object' &&
+            !Array.isArray(newValue) &&
+            newValue !== null
+        ) {
+            changes.push(compareLimitDetailDto(oldValue, newValue, `${key}.`));
+            // VALUES IS ARRAYS
+        } else if (Array.isArray(oldValue) && Array.isArray(newValue)) {
+            if (JSON.stringify(oldValue) !== JSON.stringify(newValue)) {
+                const oldStr = `[${oldValue.map((x) => (typeof x === 'number' ? x.toString() : String(x))).join(', ')}]`;
+                const newStr = `[${newValue.map((x) => (typeof x === 'number' ? x.toString() : String(x))).join(', ')}]`;
+                changes.push(`${prefix}${key}: ${oldStr} -> ${newStr}`);
+            }
+        } else if (oldValue !== newValue) {
+            // Сравниваем по значению
+            changes.push(`${prefix}${key}: ${oldValue} -> ${newValue}`);
+        }
+    }
+
+    const filteredChanges = changes.filter((val) => val !== '');
+    return filteredChanges.length > 0 ? filteredChanges.join('\n') : '';
 }

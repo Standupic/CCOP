@@ -143,7 +143,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
     });
 
     const [setFilter] = useEditLimitStore((state) => [state.setFilter]);
-    const { mutate, isPending } = useEditLimit(onClose);
+    const { mutate, isPending } = useEditLimit(onClose, limitData);
 
     const onSubmit: SubmitHandler<EditLimitFormUi> = (data) => {
         setFilter({ ...convertUiFormToDto(data), limitId });
@@ -297,17 +297,17 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
 
     const mccList = useMemo(() => {
         if (!dataMcc) return [];
-        return dataMcc.map((mcc) => mcc.value);
+        return dataMcc.map((mcc) => mcc.value.toString());
     }, [dataMcc]);
 
     const okvList = useMemo(() => {
         if (!dataOkv) return [];
-        return dataOkv.map((okv) => okv.value);
+        return dataOkv.map((okv) => okv.value.toString());
     }, [dataOkv]);
 
     const oksmList = useMemo(() => {
         if (!dataOksm) return [];
-        return dataOksm.map((oksm) => oksm.value);
+        return dataOksm.map((oksm) => oksm.value.toString());
     }, [dataOksm]);
 
     if (isLoadingMcc || isLoadingOkv || isLoadingOksm || isLoadingLimitData) {
