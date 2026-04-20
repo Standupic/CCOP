@@ -45,7 +45,7 @@ export interface CommonLimitPropertiesDto {
      * Валюта лимита
      * @maxLength 5
      */
-    currency?: number;
+    currency?: string;
     /** Ограничение количества операций за период */
     count?: number;
     /** Источник данных о лимите */

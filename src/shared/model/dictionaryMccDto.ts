@@ -20,7 +20,7 @@ export interface DictionaryMccDto {
      * Код MCC (основной)
      * @maxLength 255
      */
-    value: number;
+    value: string;
     /**
      * Код Visa
      * @maxLength 255

@@ -96,22 +96,13 @@ const emptyFormValue: Partial<AddLimitFormUi> = {
 };
 
 function convertUiFormToDto(data: AddLimitFormUi): AddLimitFormDto {
-    const res = {
+    const res: AddLimitFormDto = {
         ...data,
-        currency: data.currency ? Number(data.currency) : undefined,
         sum: data.sum ? Number(data.sum) : undefined,
         periodLen: data.periodLen ? Number(data.periodLen) : undefined,
         count: data.count ? Number(data.count) : undefined,
         limitPriorityInType: data.limitPriorityInType ? Number(data.limitPriorityInType) : undefined,
         status: LimitStatusEnum.ACTIVE,
-        operationSelection: {
-            ...data.operationSelection,
-            area: data.operationSelection?.area ? data.operationSelection.area.map((val) => Number(val)) : undefined,
-            currency: data.operationSelection?.currency
-                ? data.operationSelection.currency.map((val) => Number(val))
-                : undefined,
-            mcc: data.operationSelection?.mcc ? data.operationSelection.mcc.map((val) => Number(val)) : undefined,
-        },
     };
     delete res.level;
     return res;

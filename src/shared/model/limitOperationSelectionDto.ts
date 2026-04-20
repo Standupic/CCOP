@@ -39,15 +39,15 @@ export interface LimitOperationSelectionDto {
      * Разрешенный код MCC
      * @maxItems 1000
      */
-    mcc?: number[];
+    mcc?: string[];
     /**
      * Регион, в котором выполняется авторизация операции
      * @maxItems 1000
      */
-    area?: number[];
+    area?: string[];
     /**
      * Валюта транзакции
      * @maxItems 1000
      */
-    currency?: number[];
+    currency?: string[];
 }

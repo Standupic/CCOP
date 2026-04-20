@@ -43,10 +43,10 @@ export const CardStatusForm = ({ closeModal }: CardStatusFormProps): JSX.Element
     const { mutate, isPending } = useChangeCardStatus({ callbackFn: closeModal });
 
     const currentCard = useMemo(() => {
-        const indx = cardData?.items.findIndex((card) => card.cardId == cardId);
+        const indx = cardData?.itemsList.findIndex((card) => card.cardId == cardId);
         if (indx === -1 || indx === undefined) return undefined;
-        return cardData?.items[indx];
-    }, [cardId, cardData?.items]);
+        return cardData?.itemsList[indx];
+    }, [cardId, cardData?.itemsList]);
 
     const [ConfirmDialog, confirm] = useConfirm(message(currentCard?.dpan));
 

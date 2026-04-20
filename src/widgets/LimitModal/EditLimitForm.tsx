@@ -109,7 +109,6 @@ const emptyFormValue: Partial<EditLimitFormUi> = {
 function convertUiFormToDto(data: EditLimitFormUi): EditLimitFormDto {
     return {
         ...data,
-        currency: data.currency ? Number(data.currency) : undefined,
         sum: data.sum ? Number(data.sum) : undefined,
         periodLen: data.periodLen ? Number(data.periodLen) : undefined,
         count: data.count ? Number(data.count) : undefined,
@@ -122,14 +121,6 @@ function convertUiFormToDto(data: EditLimitFormUi): EditLimitFormDto {
             data.resetCounterResetTime !== undefined && data.resetCounterResetTime !== ''
                 ? data.resetCounterResetTime === 'ДА'
                 : undefined,
-        operationSelection: {
-            ...data.operationSelection,
-            area: data.operationSelection?.area ? data.operationSelection.area.map((val) => Number(val)) : undefined,
-            currency: data.operationSelection?.currency
-                ? data.operationSelection.currency.map((val) => Number(val))
-                : undefined,
-            mcc: data.operationSelection?.mcc ? data.operationSelection.mcc.map((val) => Number(val)) : undefined,
-        },
     };
 }
 

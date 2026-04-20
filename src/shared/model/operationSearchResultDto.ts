@@ -14,7 +14,7 @@ export interface OperationSearchResultDto {
      * Правила сортировки
      * @maxItems 100000
      */
-    items: OperationItemDto[];
+    itemsList: OperationItemDto[];
     /**
      * Правила сортировки
      * @maxItems 1000

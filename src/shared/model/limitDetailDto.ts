@@ -85,7 +85,7 @@ export interface LimitDetailDto {
      * Валюта лимита
      * @maxLength 5
      */
-    currency?: number;
+    currency?: string;
     /** Дата изменений */
     dateModify: string;
     reverseType?: LimitReverseTypeEnum;

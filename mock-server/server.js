@@ -22,7 +22,7 @@ server.post('/cards/search', (req, res) => {
     const cards = router.db.get('cardsSearch').value();
     // Simple filtering by cardId for demonstration purposes
     // const filteredCards = cards.filter((card) => card.cardId === req.body.filter.cardId);
-    res.json({ items: cards });
+    res.json({ itemsList: cards });
 });
 
 server.get('/cards/:cardId', (req, res) => {
@@ -41,7 +41,7 @@ server.post('/limits/search', (req, res) => {
     const limits = router.db.get('limits').value();
     // Simple filtering by cardId for demonstration purposes
     // const filteredLimits = limits.filter((limit) => limit.cardId === req.body.filter.cardId);
-    res.json({ items: limits });
+    res.json({ itemsList: limits });
 });
 
 server.get('/limits/:limitId', (req, res) => {
@@ -100,7 +100,7 @@ server.post('/operations/search', (req, res) => {
 
     // Получаем нужную часть массива операций
     const paginatedOperations = operations.slice(startIndex, endIndex);
-    res.json({ items: paginatedOperations, pagination: { pageNumber, pageSize, totalItems, totalPages } });
+    res.json({ itemsList: paginatedOperations, pagination: { pageNumber, pageSize, totalItems, totalPages } });
 });
 
 server.get('/operations/:operationId', (req, res) => {

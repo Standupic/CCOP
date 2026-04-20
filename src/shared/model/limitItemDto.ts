@@ -52,5 +52,5 @@ export interface LimitItemDto {
      * Валюта лимита
      * @maxLength 5
      */
-    currency?: number;
+    currency?: string;
 }

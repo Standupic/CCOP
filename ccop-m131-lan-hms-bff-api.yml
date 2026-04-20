@@ -609,10 +609,10 @@ components:
       type: object
       additionalProperties: false
       required:
-        - items
+        - itemsList
         - pagination
       properties:
-        items:
+        itemsList:
           type: array
           maxItems: 100000
           description: Правила сортировки
@@ -1106,10 +1106,10 @@ components:
       type: object
       additionalProperties: false
       required:
-        - items
+        - itemsList
         - pagination
       properties:
-        items:
+        itemsList:
           type: array
           maxItems: 100000
           description: Правила сортировки
@@ -1168,7 +1168,7 @@ components:
         limitUtilization:
           $ref: '#/components/schemas/LimitUtilizationDto'
         currency:
-          type: integer
+          type: string
           maxLength: 5
           description: Валюта лимита
 
@@ -1245,7 +1245,7 @@ components:
         limitUtilization:
           $ref: '#/components/schemas/LimitUtilizationDto'
         currency:
-          type: integer
+          type: string
           maxLength: 5
           description: Валюта лимита
         dateModify:
@@ -1319,7 +1319,7 @@ components:
           type: number
           description: Ограничение суммы операций за период
         currency:
-          type: integer
+          type: string
           description: Валюта лимита
           maxLength: 5
         count:
@@ -1486,21 +1486,21 @@ components:
           type: array
           maxItems: 1000
           items:
-            type: integer
+            type: string
             maxLength: 255
           description: Разрешенный код MCC
         area:
           type: array
           maxItems: 1000
           items:
-            type: integer
+            type: string
             maxLength: 255
           description: Регион, в котором выполняется авторизация операции
         currency:
           type: array
           maxItems: 1000
           items:
-            type: integer
+            type: string
             maxLength: 5
           description: Валюта транзакции
 
@@ -1570,10 +1570,10 @@ components:
       type: object
       additionalProperties: false
       required:
-        - items
+        - itemsList
         - pagination
       properties:
-        items:
+        itemsList:
           type: array
           maxItems: 100000
           description: Правила сортировки
@@ -2015,7 +2015,7 @@ components:
           description: Дата и время изменения записи (в UTC, формат ISO 8601)
           example: "2025-03-25T14:30:00Z"
         value:
-          type: integer
+          type: string
           maxLength: 255
           description: Код MCC (основной)
           example: "9390"
@@ -2226,7 +2226,7 @@ components:
           description: Дата и время изменения записи (в UTC, формат ISO 8601)
           example: "2025-03-25T14:30:00Z"
         value:
-          type: integer
+          type: string
           maxLength: 255
           description: Код страны
           example: "643"
