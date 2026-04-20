@@ -48,6 +48,7 @@ export * from './limitSearchResultDto';
 export * from './limitStatusEnum';
 export * from './limitUtilizationDto';
 export * from './modifyLimitDto';
+export * from './modifyLimitDtoAllOf';
 export * from './moneyDto';
 export * from './officeDto';
 export * from './operationDetailDto';

@@ -20,7 +20,7 @@ export interface DictionaryOksmDto {
      * Код страны
      * @maxLength 255
      */
-    value: string;
+    value: number;
     /**
      * Наименование страны
      * @maxLength 255

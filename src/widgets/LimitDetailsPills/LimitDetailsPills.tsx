@@ -11,9 +11,11 @@ interface LimitDetailsPillsProps {
 }
 
 export const LimitDetailsPills = ({ data }: LimitDetailsPillsProps): JSX.Element => {
-    const type = data.limitTypeCode ? OPERATION_SELECTION_CODE_MAPPING[data.limitTypeCode] : undefined;
-    const type_default = 'Неизвестный тип лимита';
-    const status = LIMIT_STATUS_MAPPING[data.status];
+    const type = data.operationSelectionCode
+        ? OPERATION_SELECTION_CODE_MAPPING[data.operationSelectionCode]
+        : undefined;
+    const type_default = data.operationSelectionCode ?? 'Неизвестный тип лимита';
+    const status = LIMIT_STATUS_MAPPING[data.status] ?? data.status;
     const source = data.sourceInfo === 'default' ? 'Общебанковский' : 'Индивидуальный';
     const level = '';
     return (

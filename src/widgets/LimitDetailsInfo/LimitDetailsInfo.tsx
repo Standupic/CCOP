@@ -30,14 +30,14 @@ export const LimitDetailsInfo = ({ data }: LimitDetailsInfoProps): JSX.Element =
                 <DetailsField label='Количество операций' value={data.count} />
                 <DetailsField
                     label='Израсходованный остаток количества операций'
-                    value={data.limitUtilization.utilizationCount}
+                    value={data.limitUtilization?.utilizationCount}
                 />
-                <DetailsField label='Израсходованная сумма лимита' value={data.limitUtilization.utilizationSum} />
+                <DetailsField label='Израсходованная сумма лимита' value={data.limitUtilization?.utilizationSum} />
             </Styles.Row>
             <Styles.Row>
                 <DetailsField
                     label='Дата последнего изменения счетчика лимита'
-                    value={formatDate(data.limitUtilization.dateModify)}
+                    value={formatDate(data.limitUtilization?.dateModify)}
                 />
                 <DetailsField label='Действия со счетчиками лимитов при возвратной операции' value={data.reverseType} />
             </Styles.Row>

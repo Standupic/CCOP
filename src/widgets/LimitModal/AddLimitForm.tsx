@@ -98,11 +98,20 @@ const emptyFormValue: Partial<AddLimitFormUi> = {
 function convertUiFormToDto(data: AddLimitFormUi): AddLimitFormDto {
     const res = {
         ...data,
+        currency: data.currency ? Number(data.currency) : undefined,
         sum: data.sum ? Number(data.sum) : undefined,
         periodLen: data.periodLen ? Number(data.periodLen) : undefined,
         count: data.count ? Number(data.count) : undefined,
         limitPriorityInType: data.limitPriorityInType ? Number(data.limitPriorityInType) : undefined,
         status: LimitStatusEnum.ACTIVE,
+        operationSelection: {
+            ...data.operationSelection,
+            area: data.operationSelection?.area ? data.operationSelection.area.map((val) => Number(val)) : undefined,
+            currency: data.operationSelection?.currency
+                ? data.operationSelection.currency.map((val) => Number(val))
+                : undefined,
+            mcc: data.operationSelection?.mcc ? data.operationSelection.mcc.map((val) => Number(val)) : undefined,
+        },
     };
     delete res.level;
     return res;
@@ -167,17 +176,17 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
 
     const mccList = useMemo(() => {
         if (!dataMcc) return [];
-        return dataMcc.map((mcc) => mcc.value);
+        return dataMcc.map((mcc) => mcc.value.toString());
     }, [dataMcc]);
 
     const okvList = useMemo(() => {
         if (!dataOkv) return [];
-        return dataOkv.map((okv) => okv.value);
+        return dataOkv.map((okv) => okv.value.toString());
     }, [dataOkv]);
 
     const oksmList = useMemo(() => {
         if (!dataOksm) return [];
-        return dataOksm.map((oksm) => oksm.value);
+        return dataOksm.map((oksm) => oksm.value.toString());
     }, [dataOksm]);
 
     const watchWrapper = useCallback(

@@ -14,34 +14,6 @@ export interface DictionaryOscDto {
     id?: number;
     /** Наименование операции */
     operationName?: string;
-    /** Тип операции */
-    operationKind?: string[];
     /** Код условий отбора операции */
     operationSelectionCode?: string;
-    /** Тип устройства, в котором совершается операция */
-    terminalType?: string[];
-    /** Идентификатор терминала, в котором совершается операция */
-    terminalId?: string[];
-    /** Режим использования карты */
-    cardEntryMode?: string[];
-    /** Режим проверки держателя */
-    authenticationMode?: string[];
-    /** Эквайер, принадлежность к сети */
-    acquirer?: string[];
-    /** МСС-код торговой точки */
-    mcc?: string[];
-    /** Страна операции */
-    area?: string[];
-    /** Валюта операции */
-    currency?: string[];
-    /** Платежная система */
-    paymentSystem?: string[];
-    /** Резиденство второй стороны перевода */
-    custIsResident?: string[];
-    /** Тип операции по составу контрагентов */
-    paymentOperType?: string[];
-    /** Страна второй стороны перевода */
-    paymentContragentCountry?: string[];
-    /** Признак прямой или отмены */
-    isReverse?: string;
 }

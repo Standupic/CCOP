@@ -5,11 +5,14 @@ import { useNotifications } from '@vtb-ermo/notifications';
 import type { LimitDetailDto } from '../model';
 import { useCardDetailsLimitsStore } from '../store/useCardDetailsLimitsStore';
 import { useEditLimitStore } from '../store/useEditLimitStore';
-import { filterData } from '../utils/dataUtils';
+import { compareLimitDetailDto, filterData } from '../utils/dataUtils';
 import { apiClient } from './client';
 import { QUERY_KEYS } from './config';
 
-const useEditLimit = (callback: () => void): UseMutationResult<LimitDetailDto, unknown, void, unknown> => {
+const useEditLimit = (
+    callback: () => void,
+    oldLimitData: LimitDetailDto | undefined
+): UseMutationResult<LimitDetailDto, unknown, void, unknown> => {
     const [filter, resetFilter] = useEditLimitStore((state) => [state.filter, state.resetFilter]);
     const [setSearchEnabled] = useCardDetailsLimitsStore((state) => [state.setSearchEnabled]);
     const queryClient = useQueryClient();
@@ -17,10 +20,14 @@ const useEditLimit = (callback: () => void): UseMutationResult<LimitDetailDto, u
 
     const query = useMutation({
         mutationFn: () => {
-            if (!filter) {
+            if (!filter || !oldLimitData) {
                 throw new Error('NO FILTER');
             }
-            return apiClient.editLimit(filterData(filter));
+            const filteredData = filterData(filter);
+            return apiClient.editLimit({
+                ...filteredData,
+                oldLimitDiff: compareLimitDetailDto(oldLimitData, filteredData as LimitDetailDto),
+            });
         },
         onSuccess: async () => {
             publish({

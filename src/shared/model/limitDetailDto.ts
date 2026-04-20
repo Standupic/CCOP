@@ -77,15 +77,15 @@ export interface LimitDetailDto {
      * Источник данных о лимите
      * @maxLength 255
      */
-    sourceInfo: string;
+    sourceInfo?: string;
     /** Код продукта */
     productCode?: string;
-    limitUtilization: LimitUtilizationDto;
+    limitUtilization?: LimitUtilizationDto;
     /**
      * Валюта лимита
      * @maxLength 5
      */
-    currency?: string;
+    currency?: number;
     /** Дата изменений */
     dateModify: string;
     reverseType?: LimitReverseTypeEnum;

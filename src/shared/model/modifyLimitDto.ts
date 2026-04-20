@@ -6,6 +6,8 @@
  * OpenAPI spec version: 1.2.0
  */
 import type { CommonLimitPropertiesDto } from './commonLimitPropertiesDto';
+import type { ModifyLimitDtoAllOf } from './modifyLimitDtoAllOf';
 
-export type ModifyLimitDto = CommonLimitPropertiesDto &
-    Required<Pick<CommonLimitPropertiesDto, 'limitId' | 'periodType' | 'status'>>;
+export type ModifyLimitDto = ModifyLimitDtoAllOf &
+    CommonLimitPropertiesDto &
+    Required<Pick<ModifyLimitDtoAllOf & CommonLimitPropertiesDto, 'limitId' | 'periodType' | 'status'>>;

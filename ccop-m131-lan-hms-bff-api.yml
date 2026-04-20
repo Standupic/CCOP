@@ -1131,8 +1131,6 @@ components:
         - limitId
         - periodType
         - status
-        - sourceInfo
-        - limitUtilization
       properties:
         limitId:
           type: string
@@ -1170,7 +1168,7 @@ components:
         limitUtilization:
           $ref: '#/components/schemas/LimitUtilizationDto'
         currency:
-          type: string
+          type: integer
           maxLength: 5
           description: Валюта лимита
 
@@ -1181,8 +1179,6 @@ components:
         # - limitId - сделал условно необязательным, потому что переиспользую модель в эндпоинте добавления лимита, где заранее этого идентификатора нет
         - periodType
         - status
-        - sourceInfo
-        - limitUtilization
         - dateModify
       properties:
         limitId:
@@ -1249,7 +1245,7 @@ components:
         limitUtilization:
           $ref: '#/components/schemas/LimitUtilizationDto'
         currency:
-          type: string
+          type: integer
           maxLength: 5
           description: Валюта лимита
         dateModify:
@@ -1323,7 +1319,7 @@ components:
           type: number
           description: Ограничение суммы операций за период
         currency:
-          type: string
+          type: integer
           description: Валюта лимита
           maxLength: 5
         count:
@@ -1357,6 +1353,11 @@ components:
         - periodType
         - status
       allOf:
+        - properties:
+            oldLimitDiff:
+              type: string
+              description: "Различия от предыдущего лимита, нужно для аудита"
+              example: "sum: 200.00 -> 512.00, status: ACTIVE -> NOT_ACTIVE, limitUtilization.utilizationSum: 100.00 -> 64.00"
         - $ref: '#/components/schemas/CommonLimitPropertiesDto'
 
     AddLimitDto:
@@ -1485,21 +1486,21 @@ components:
           type: array
           maxItems: 1000
           items:
-            type: string
+            type: integer
             maxLength: 255
           description: Разрешенный код MCC
         area:
           type: array
           maxItems: 1000
           items:
-            type: string
+            type: integer
             maxLength: 255
           description: Регион, в котором выполняется авторизация операции
         currency:
           type: array
           maxItems: 1000
           items:
-            type: string
+            type: integer
             maxLength: 5
           description: Валюта транзакции
 
@@ -2014,7 +2015,7 @@ components:
           description: Дата и время изменения записи (в UTC, формат ISO 8601)
           example: "2025-03-25T14:30:00Z"
         value:
-          type: string
+          type: integer
           maxLength: 255
           description: Код MCC (основной)
           example: "9390"
@@ -2225,7 +2226,7 @@ components:
           description: Дата и время изменения записи (в UTC, формат ISO 8601)
           example: "2025-03-25T14:30:00Z"
         value:
-          type: string
+          type: integer
           maxLength: 255
           description: Код страны
           example: "643"
@@ -2255,75 +2256,8 @@ components:
         operationName:
           description: Наименование операции
           type: string
-        operationKind:
-          description: Тип операции
-          type: array
-          items:
-            type: string
         operationSelectionCode:
           description: Код условий отбора операции
-          type: string
-        terminalType:
-          description: Тип устройства, в котором совершается операция
-          type: array
-          items:
-            type: string
-        terminalId:
-          description: Идентификатор терминала, в котором совершается операция
-          type: array
-          items:
-            type: string
-        cardEntryMode:
-          description: Режим использования карты
-          items:
-            type: string
-        authenticationMode:
-          description: Режим проверки держателя
-          type: array
-          items:
-            type: string
-        acquirer:
-          description: Эквайер, принадлежность к сети
-          type: array
-          items:
-            type: string
-        mcc:
-          description: МСС-код торговой точки
-          type: array
-          items:
-            type: string
-        area:
-          description: Страна операции
-          type: array
-          items:
-            type: string
-        currency:
-          description: Валюта операции
-          type: array
-          items:
-            type: string
-        paymentSystem:
-          description: Платежная система
-          type: array
-          items:
-            type: string
-        custIsResident:
-          description: Резиденство второй стороны перевода
-          type: array
-          items:
-            type: string
-        paymentOperType:
-          description: Тип операции по составу контрагентов
-          type: array
-          items:
-            type: string
-        paymentContragentCountry:
-          description: Страна второй стороны перевода
-          type: array
-          items:
-            type: string
-        isReverse:
-          description: Признак прямой или отмены
           type: string
 
     # Задание
