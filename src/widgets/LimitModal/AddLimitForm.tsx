@@ -343,13 +343,14 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                                     dimension='s'
                                     label='Сумма лимита'
                                     title='Сумма лимита'
-                                    placeholder='Введите сумму лиимта'
+                                    placeholder='Введите сумму лимита'
                                     required={isSumRequired}
                                     {...field}
                                     status={fieldState.error ? 'error' : undefined}
                                     extraText={fieldState.error ? fieldState.error.message : undefined}
                                     thousand=''
                                     decimal='.'
+                                    displayPlusMinusIcons={false}
                                 />
                             )}
                         />
@@ -421,7 +422,7 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                             name='periodLen'
                             rules={{ required: { value: !isPeriodLenDisabled, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
-                                <WrInputField
+                                <WrNumberInputField
                                     dimension='s'
                                     label='Продолжительность периода'
                                     title='Продолжительность периода'
@@ -432,6 +433,9 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                                     required={!isPeriodLenDisabled}
                                     status={fieldState.error ? 'error' : undefined}
                                     extraText={fieldState.error ? fieldState.error.message : undefined}
+                                    precision={0}
+                                    thousand=''
+                                    displayPlusMinusIcons={false}
                                 />
                             )}
                         />
@@ -642,6 +646,7 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                                     status={fieldState.error ? 'error' : undefined}
                                     extraText={fieldState.error ? fieldState.error.message : undefined}
                                     thousand=''
+                                    displayPlusMinusIcons={false}
                                 />
                             )}
                         />

@@ -149,16 +149,17 @@ export function compareLimitDetailDto(
     ]);
 
     // Сравниваем все поля, кроме игнорируемых
-    const keys = Object.keys(oldDto);
+    const keys = [...new Set([...Object.keys(oldDto), ...Object.keys(newDto)])];
     for (const key of keys) {
         if (ignoreFields.has(key)) continue;
 
         const oldValue = oldDto[key];
         const newValue = newDto[key];
 
-        // Пропускаем, если оба undefined или null
+        // Пропускаем
         if (oldValue === undefined && newValue === undefined) continue;
         if (oldValue === null && newValue === null) continue;
+        if (Array.isArray(oldValue) && oldValue.length === 0 && newValue === undefined) continue;
 
         // VALUE IS OBJ
         if (

@@ -50,12 +50,14 @@ const iconsObj: Record<IconType, React.ReactNode> = {
 };
 
 export const DetailsField = ({ value, label, icon }: DetailsFieldProps): JSX.Element => {
+    const emptyValue = '-';
+    const showValue = value !== undefined || value !== '' ? value : emptyValue;
     return (
         <Container>
             <Label>{label}</Label>
             <ValueContainer>
                 {icon && iconsObj[icon]}
-                <Value>{value || '-'}</Value>
+                <Value>{showValue}</Value>
             </ValueContainer>
         </Container>
     );

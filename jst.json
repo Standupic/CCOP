@@ -1,0 +1,42 @@
+{
+    "OLD": {
+        "limitId": "d4a1d885-1367-4cc2-857f-5df91c2a565f",
+        "cardId": "017f52fc-827f-4d17-89b9-f47e8405371d",
+        "operationSelection": {
+            "operationKind": ["SUSPICIOUS_MCC"],
+            "terminalType": [],
+            "cardEntryMode": [],
+            "authenticationMode": ["w/o_3DS"],
+            "acquirer": [],
+            "mcc": [],
+            "area": [],
+            "currency": []
+        },
+        "periodType": "YEAR",
+        "periodLen": 85,
+        "status": "ACTIVE",
+        "sum": 960,
+        "limitUtilization": { "utilizationSum": 0, "dateModify": "2026-04-10T05:50:06.916Z" },
+        "currency": "643",
+        "dateModify": "2026-04-21T11:49:54.449Z",
+        "reverseType": "SUM_RESTORE_COUNT_RESTORE",
+        "comment": "еееее"
+    },
+    "NEW": {
+        "cardId": "017f52fc-827f-4d17-89b9-f47e8405371d",
+        "comment": "еееее ссс",
+        "currency": "643",
+        "periodLen": 96,
+        "resetCounterResetTime": false,
+        "resetUtilization": false,
+        "reverseType": "SUM_RESTORE",
+        "sum": 15200,
+        "operationSelection": { "authenticationMode": ["w/o_3DS"], "operationKind": ["SUSPICIOUS_MCC"] },
+        "limitId": "d4a1d885-1367-4cc2-857f-5df91c2a565f",
+        "periodType": "DAY",
+        "status": "ACTIVE",
+        "limitUtilization": { "utilizationSum": 0, "dateModify": "2026-04-10T05:50:06.916Z" },
+        "dateModify": "2026-04-21T11:49:54.449Z",
+        "oldLimitDiff": "operationSelection.terminalType:  -> undefined\noperationSelection.cardEntryMode:  -> undefined\noperationSelection.acquirer:  -> undefined\noperationSelection.mcc:  -> undefined\noperationSelection.area:  -> undefined\noperationSelection.currency:  -> undefined\nperiodType: YEAR -> DAY\nperiodLen: 85 -> 96\nsum: 960 -> 15200\nreverseType: SUM_RESTORE_COUNT_RESTORE -> SUM_RESTORE\ncomment: еееее -> еееее ссс"
+    }
+}

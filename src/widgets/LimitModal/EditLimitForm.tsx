@@ -109,10 +109,10 @@ const emptyFormValue: Partial<EditLimitFormUi> = {
 function convertUiFormToDto(data: EditLimitFormUi): EditLimitFormDto {
     return {
         ...data,
-        sum: data.sum ? Number(data.sum) : undefined,
-        periodLen: data.periodLen ? Number(data.periodLen) : undefined,
-        count: data.count ? Number(data.count) : undefined,
-        limitPriorityInType: data.limitPriorityInType ? Number(data.limitPriorityInType) : undefined,
+        sum: data.sum !== undefined ? Number(data.sum) : undefined,
+        periodLen: data.periodLen !== undefined ? Number(data.periodLen) : undefined,
+        count: data.count !== undefined ? Number(data.count) : undefined,
+        limitPriorityInType: data.limitPriorityInType !== undefined ? Number(data.limitPriorityInType) : undefined,
         resetUtilization:
             data.resetUtilization !== undefined && data.resetUtilization !== ''
                 ? data.resetUtilization === 'ДА'
@@ -332,7 +332,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     dimension='s'
                                     label='Сумма лимита'
                                     title='Сумма лимита'
-                                    placeholder='Введите сумму лиимта'
+                                    placeholder='Введите сумму лимита'
                                     required={isSumRequired}
                                     {...field}
                                     displayClearIcon
@@ -340,6 +340,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     extraText={fieldState.error ? fieldState.error.message : undefined}
                                     thousand=''
                                     decimal='.'
+                                    displayPlusMinusIcons={false}
                                 />
                             )}
                         />
@@ -406,7 +407,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                             name='periodLen'
                             rules={{ required: { value: !isPeriodLenDisabled, message: 'Обязательное поле' } }}
                             render={({ field, fieldState }) => (
-                                <WrInputField
+                                <WrNumberInputField
                                     dimension='s'
                                     label='Продолжительность периода'
                                     title='Продолжительность периода'
@@ -417,6 +418,9 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     displayClearIcon
                                     status={fieldState.error ? 'error' : undefined}
                                     extraText={fieldState.error ? fieldState.error.message : undefined}
+                                    precision={0}
+                                    thousand=''
+                                    displayPlusMinusIcons={false}
                                 />
                             )}
                         />
@@ -645,6 +649,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     disabled={isPriorityDisabled}
                                     thousand=''
                                     precision={0}
+                                    displayPlusMinusIcons={false}
                                 />
                             )}
                         />
