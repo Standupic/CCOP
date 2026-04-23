@@ -98,10 +98,13 @@ const emptyFormValue: Partial<AddLimitFormUi> = {
 function convertUiFormToDto(data: AddLimitFormUi): AddLimitFormDto {
     const res: AddLimitFormDto = {
         ...data,
-        sum: data.sum ? Number(data.sum) : undefined,
-        periodLen: data.periodLen ? Number(data.periodLen) : undefined,
-        count: data.count ? Number(data.count) : undefined,
-        limitPriorityInType: data.limitPriorityInType ? Number(data.limitPriorityInType) : undefined,
+        sum: data.sum !== '' && data.sum !== undefined ? Number(data.sum) : undefined,
+        periodLen: data.periodLen !== '' && data.periodLen !== undefined ? Number(data.periodLen) : undefined,
+        count: data.count !== '' && data.count !== undefined ? Number(data.count) : undefined,
+        limitPriorityInType:
+            data.limitPriorityInType !== '' && data.limitPriorityInType !== undefined
+                ? Number(data.limitPriorityInType)
+                : undefined,
         status: LimitStatusEnum.ACTIVE,
     };
     delete res.level;
@@ -351,6 +354,7 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                                     thousand=''
                                     decimal='.'
                                     displayPlusMinusIcons={false}
+                                    defaultValue=''
                                 />
                             )}
                         />
@@ -436,6 +440,7 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                                     precision={0}
                                     thousand=''
                                     displayPlusMinusIcons={false}
+                                    defaultValue=''
                                 />
                             )}
                         />
@@ -647,6 +652,7 @@ export const AddLimitForm = ({ onClose }: AddLimitFormProps): JSX.Element => {
                                     extraText={fieldState.error ? fieldState.error.message : undefined}
                                     thousand=''
                                     displayPlusMinusIcons={false}
+                                    defaultValue=''
                                 />
                             )}
                         />

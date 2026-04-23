@@ -109,10 +109,13 @@ const emptyFormValue: Partial<EditLimitFormUi> = {
 function convertUiFormToDto(data: EditLimitFormUi): EditLimitFormDto {
     return {
         ...data,
-        sum: data.sum !== undefined ? Number(data.sum) : undefined,
-        periodLen: data.periodLen !== undefined ? Number(data.periodLen) : undefined,
-        count: data.count !== undefined ? Number(data.count) : undefined,
-        limitPriorityInType: data.limitPriorityInType !== undefined ? Number(data.limitPriorityInType) : undefined,
+        sum: data.sum !== '' && data.sum !== undefined ? Number(data.sum) : undefined,
+        periodLen: data.periodLen !== '' && data.periodLen !== undefined ? Number(data.periodLen) : undefined,
+        count: data.count !== '' && data.count !== undefined ? Number(data.count) : undefined,
+        limitPriorityInType:
+            data.limitPriorityInType !== '' && data.limitPriorityInType !== undefined
+                ? Number(data.limitPriorityInType)
+                : undefined,
         resetUtilization:
             data.resetUtilization !== undefined && data.resetUtilization !== ''
                 ? data.resetUtilization === 'ДА'
@@ -341,6 +344,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     thousand=''
                                     decimal='.'
                                     displayPlusMinusIcons={false}
+                                    defaultValue=''
                                 />
                             )}
                         />
@@ -421,6 +425,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     precision={0}
                                     thousand=''
                                     displayPlusMinusIcons={false}
+                                    defaultValue=''
                                 />
                             )}
                         />
@@ -650,6 +655,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     thousand=''
                                     precision={0}
                                     displayPlusMinusIcons={false}
+                                    defaultValue=''
                                 />
                             )}
                         />
