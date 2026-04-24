@@ -210,6 +210,15 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
         return res;
     }, [watchWrapper('periodType')]);
 
+    const isResetUtilizationDisabled = useMemo(() => {
+        const periodType = watchWrapper('periodType') as LimitPeriodTypeEnum;
+        const isDisabled = periodType === 'FOREVER';
+        if (isDisabled && watchWrapper('resetUtilization')) {
+            setValue('resetUtilization', '');
+        }
+        return isDisabled;
+    }, [watchWrapper('periodType')]);
+
     const operationSelection = useMemo(
         () => watchWrapper('operationSelection') as LimitOperationSelectionDto,
         [watchWrapper('operationSelection')]
@@ -283,6 +292,20 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
             clearErrors('periodLen');
         }
     }, [isPeriodLenDisabled, clearErrors]);
+
+    useEffect(() => {
+        if (isResetFlagsDisabled) {
+            clearErrors('resetCounterResetTime');
+            clearErrors('resetUtilization');
+            clearErrors('reverseType');
+        }
+    }, [isResetFlagsDisabled, clearErrors]);
+
+    useEffect(() => {
+        if (isResetUtilizationDisabled) {
+            clearErrors('resetUtilization');
+        }
+    }, [isResetUtilizationDisabled, clearErrors]);
 
     // Установка начальных значений
     useEffect(() => {
@@ -686,7 +709,12 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                         <Controller
                             control={control}
                             name='resetUtilization'
-                            rules={{ required: { value: !isResetFlagsDisabled, message: 'Обязательное поле' } }}
+                            rules={{
+                                required: {
+                                    value: !isResetFlagsDisabled && !isResetUtilizationDisabled,
+                                    message: 'Обязательное поле',
+                                },
+                            }}
                             render={({ field, fieldState }) => (
                                 <WrSelect
                                     label='Признак необходимости сброса текущего периода лимита'
@@ -694,9 +722,9 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     dimension='s'
                                     selectOptions={yesNoList}
                                     {...field}
-                                    disabled={isResetFlagsDisabled}
+                                    disabled={isResetFlagsDisabled || isResetUtilizationDisabled}
                                     displayClearIcon
-                                    required={!isResetFlagsDisabled}
+                                    required={!isResetFlagsDisabled && !isResetUtilizationDisabled}
                                     status={fieldState.error ? 'error' : undefined}
                                     extraText={fieldState.error ? fieldState.error.message : undefined}
                                 />
