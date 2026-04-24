@@ -185,5 +185,5 @@ export function compareLimitDetailDto(
     }
 
     const filteredChanges = changes.filter((val) => val !== '');
-    return filteredChanges.length > 0 ? filteredChanges.join('\n') : '';
+    return filteredChanges.length > 0 ? filteredChanges.join(',\n') : '';
 }

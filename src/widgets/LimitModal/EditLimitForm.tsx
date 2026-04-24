@@ -345,6 +345,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     decimal='.'
                                     displayPlusMinusIcons={false}
                                     defaultValue=''
+                                    minValue={0}
                                 />
                             )}
                         />
@@ -426,6 +427,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     thousand=''
                                     displayPlusMinusIcons={false}
                                     defaultValue=''
+                                    minValue={0}
                                 />
                             )}
                         />
@@ -656,6 +658,7 @@ export const EditLimitForm = ({ onClose }: EditLimitFormProps): JSX.Element => {
                                     precision={0}
                                     displayPlusMinusIcons={false}
                                     defaultValue=''
+                                    minValue={0}
                                 />
                             )}
                         />
