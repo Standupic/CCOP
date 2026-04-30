@@ -98,6 +98,22 @@ const columnList = (cardId?: string): WrColumnType[] => [
         },
         width: 123,
     },
+    {
+        name: 'transactionKind',
+        title: 'Тип операции',
+    },
+    {
+        name: 'operationStatus',
+        title: 'Статус операции',
+    },
+    // {
+    //     name: 'transactionKind',
+    //     title: 'Проводка',
+    // },
+    {
+        name: 'isReversalTransaction',
+        title: 'Reversal',
+    },
 ];
 
 export const OperationsTable: FC = () => {
