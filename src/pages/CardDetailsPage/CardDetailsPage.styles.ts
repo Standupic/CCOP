@@ -10,11 +10,16 @@ export const Box = styled.div`
     gap: 14px;
 `;
 
-export const BackLink = styled.div`
+export const ButtonsContainer = styled.div`
     display: flex;
     justify-content: space-between;
     align-items: center;
     width: 100%;
+`;
+
+export const RightButtonsSection = styled.div`
+    display: flex;
+    gap: 8px;
 `;
 
 export const CardNumberWithBadges = styled.div``;
