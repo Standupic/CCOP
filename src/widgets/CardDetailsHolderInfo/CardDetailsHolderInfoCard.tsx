@@ -1,5 +1,6 @@
 import React from 'react';
 import type { CardDetailDto } from 'src/shared/model';
+import { useCardDetailsStore } from 'src/shared/store/useCardDetailsStore';
 
 import { WrT } from '~/shared/ui/AdmiralWrappers';
 import { DetailsField } from '~/shared/ui/DetailsField';
@@ -12,6 +13,7 @@ interface CardDetailsHolderInfoCardProps {
 }
 
 export const CardDetailsHolderInfoCard = ({ data }: CardDetailsHolderInfoCardProps): JSX.Element => {
+    const [isInfoMasked] = useCardDetailsStore((state) => [state.isInfoMasked]);
     const pasports = data.holder?.documents
         ?.filter((doc) => {
             if (doc.typeCode === '21' || doc.typeCode === '411') {
@@ -34,46 +36,61 @@ export const CardDetailsHolderInfoCard = ({ data }: CardDetailsHolderInfoCardPro
                 <DetailsField
                     label='ФИО'
                     value={`${data.holder?.lastName} ${data.holder?.firstName} ${data.holder?.middleName || ''}`}
+                    isMasked={isInfoMasked}
                 />
             </Styles.Row>
             <Styles.Row>
                 <DetailsField
                     label='Card holder'
                     value={data.plastics && data.plastics.length > 0 ? data.plastics?.[0].embossingLane1 : undefined}
+                    isMasked={isInfoMasked}
                 />
             </Styles.Row>
             <Styles.Row>
                 <DetailsField
                     label='Department'
                     value={data.plastics && data.plastics.length > 0 ? data.plastics?.[0].embossingLane3 : undefined}
+                    isMasked={isInfoMasked}
                 />
                 <DetailsField
                     label='Company name'
                     value={data.plastics && data.plastics.length > 0 ? data.plastics?.[0].embossingLane2 : undefined}
+                    isMasked={isInfoMasked}
                 />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField label='Дата рождения' value={formatDate(data.holder?.birthDateTime, 'STD_NO_TIME')} />
-                <DetailsField label='Документ' value='Паспорт РФ' />
+                <DetailsField
+                    label='Дата рождения'
+                    value={formatDate(data.holder?.birthDateTime, 'STD_NO_TIME')}
+                    isMasked={isInfoMasked}
+                />
+                <DetailsField label='Документ' value='Паспорт РФ' isMasked={isInfoMasked} />
             </Styles.Row>
             <Styles.Row>
                 <DetailsField
                     label='Серия паспорта'
                     value={pasports && pasports.length > 0 ? pasports?.[0].series : undefined}
+                    isMasked={isInfoMasked}
                 />
                 <DetailsField
                     label='Номер паспорта'
                     value={pasports && pasports.length > 0 ? pasports?.[0].number : undefined}
+                    isMasked={isInfoMasked}
                 />
             </Styles.Row>
             <Styles.Row>
                 <DetailsField
                     label='Кем выдан'
                     value={pasports && pasports.length > 0 ? pasports?.[0].issueName : undefined}
+                    isMasked={isInfoMasked}
                 />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField label='Идентификатор держателя карты' value={data.holder?.holderId} />
+                <DetailsField
+                    label='Идентификатор держателя карты'
+                    value={data.holder?.holderId}
+                    isMasked={isInfoMasked}
+                />
             </Styles.Row>
         </Styles.Container>
     );

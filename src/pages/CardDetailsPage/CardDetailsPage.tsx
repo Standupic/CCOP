@@ -1,7 +1,8 @@
-import { SystemArrowsHorizontalOutline } from '@admiral-ds/icons';
-import React from 'react';
+import { ServiceEyeCloseOutline, ServiceEyeOutline, SystemArrowsHorizontalOutline } from '@admiral-ds/icons';
+import React, { useMemo } from 'react';
 import { Outlet } from 'react-router';
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useCardDetailsStore } from 'src/shared/store/useCardDetailsStore';
 import { routeUtils } from 'src/shared/utils/routesUtils';
 
 import { useGetCardDetails } from '~/shared/api/useGetCardDetails';
@@ -26,6 +27,18 @@ export const CardDetailsPage: React.FC = () => {
         setSearchParams(searchParams);
     };
 
+    const [isInfoMasked, toggleIsInfoMasked] = useCardDetailsStore((state) => [
+        state.isInfoMasked,
+        state.toggleIsInfoMasked,
+    ]);
+
+    const EyeIcon = useMemo(() => {
+        if (isInfoMasked) {
+            return <ServiceEyeCloseOutline />;
+        }
+        return <ServiceEyeOutline />;
+    }, [isInfoMasked]);
+
     if (!cardId) {
         return <ErrorScreen />;
     }
@@ -38,18 +51,26 @@ export const CardDetailsPage: React.FC = () => {
 
     return (
         <Style.Box>
-            <Style.BackLink>
+            <Style.ButtonsContainer>
                 <LinkBack href={routeUtils.createRootRoute()} text='Результаты поиска' />
-                <WrButton
-                    onClick={() => setParam(cardId)}
-                    iconStart={<SystemArrowsHorizontalOutline />}
-                    appearance='ghost'
-                    dimension='s'
-                    disabled={data?.status === 'CLOSED'}
-                >
-                    Сменить статус
-                </WrButton>
-            </Style.BackLink>
+                <Style.RightButtonsSection>
+                    <WrButton
+                        iconStart={EyeIcon}
+                        appearance='ghost'
+                        dimension='s'
+                        onClick={() => toggleIsInfoMasked()}
+                    />
+                    <WrButton
+                        onClick={() => setParam(cardId)}
+                        iconStart={<SystemArrowsHorizontalOutline />}
+                        appearance='ghost'
+                        dimension='s'
+                        disabled={data?.status === 'CLOSED'}
+                    >
+                        Сменить статус
+                    </WrButton>
+                </Style.RightButtonsSection>
+            </Style.ButtonsContainer>
             <Style.CardNumberWithBadges>
                 <CardNumberPills />
             </Style.CardNumberWithBadges>

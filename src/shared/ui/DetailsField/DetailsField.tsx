@@ -35,10 +35,19 @@ const CheckIconContainer = styled.div`
     }
 `;
 
+function generateRandomStarString(): string {
+    const minLength = 5;
+    const maxLength = 10;
+    // eslint-disable-next-line sonarjs/pseudo-random
+    const length = Math.floor(Math.random() * (maxLength - minLength + 1)) + minLength;
+    return '*'.repeat(length);
+}
+
 interface DetailsFieldProps {
     label: string;
     value?: string | number;
     icon?: IconType;
+    isMasked?: boolean;
 }
 
 const iconsObj: Record<IconType, React.ReactNode> = {
@@ -49,15 +58,17 @@ const iconsObj: Record<IconType, React.ReactNode> = {
     ),
 };
 
-export const DetailsField = ({ value, label, icon }: DetailsFieldProps): JSX.Element => {
+export const DetailsField = ({ value, label, icon, isMasked = false }: DetailsFieldProps): JSX.Element => {
     const emptyValue = '-';
-    const showValue = value !== undefined || value !== '' ? value : emptyValue;
+    const showValue = value === undefined || value === '' ? emptyValue : value;
+    const maskedValue = generateRandomStarString();
+
     return (
         <Container>
             <Label>{label}</Label>
             <ValueContainer>
                 {icon && iconsObj[icon]}
-                <Value>{showValue}</Value>
+                <Value>{isMasked ? maskedValue : showValue}</Value>
             </ValueContainer>
         </Container>
     );

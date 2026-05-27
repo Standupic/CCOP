@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import type { CardSearchResultDto } from '../model';
 import { useCardDetailsLimitsStore } from '../store/useCardDetailsLimitsStore';
+import { useCardDetailsStore } from '../store/useCardDetailsStore';
 import { useCardSearchStore } from '../store/useCardSearchStore';
 import { apiClient } from './client';
 import { QUERY_KEYS } from './config';
@@ -14,6 +15,7 @@ export const useCardsSearch = (): UseQueryResult<CardSearchResultDto, unknown> =
         state.setSearchEnabled,
         state.resetPagination,
     ]);
+    const [setIsInfoMasked] = useCardDetailsStore((state) => [state.setIsInfoMasked]);
     const queryClient = useQueryClient();
     const query = useQuery({
         queryKey: [QUERY_KEYS.CARDS_SEARCH, cardNum],
@@ -34,6 +36,7 @@ export const useCardsSearch = (): UseQueryResult<CardSearchResultDto, unknown> =
                 },
             });
             setLimitsSearchEnabled(true);
+            setIsInfoMasked(true);
         },
         retry: false,
         enabled: !!cardNum,
