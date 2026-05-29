@@ -111,6 +111,40 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorList'
 
+  /cards/{cardId}/sensitive:
+    get:
+      tags:
+        - ccop-m131-lan-hms-bff
+      summary: Получить детальную информацию по карте, включая чувствительные данные
+      operationId: getSensitiveDetailedCardInfo
+      parameters:
+        - $ref: '#/components/parameters/cardId'
+      responses:
+        '200':
+          description: Результаты поиска
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CardDetailDto'
+        '400':
+          description: Ошибка форматно-логического контроля
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorList'
+        '404':
+          description: Карта не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorList'
+        '500':
+          description: Серверная ошибка
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorList'
+
   # Смена статуса карты (блокировка карты)
   /cards/{cardId}/status:
     post:
@@ -1933,6 +1967,9 @@ components:
         - NEW
         - PROCESSING
         - REJECTED
+        - CANCELED
+        - EXECUTED
+        - PENDING
       example: COMPLETED
 
     TransactionKind:

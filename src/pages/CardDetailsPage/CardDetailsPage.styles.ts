@@ -7,7 +7,7 @@ export const Box = styled.div`
     flex-direction: column;
     align-items: flex-start;
     ${typography['Body/Body 1 Long']};
-    gap: 14px;
+    gap: 24px;
 `;
 
 export const ButtonsContainer = styled.div`

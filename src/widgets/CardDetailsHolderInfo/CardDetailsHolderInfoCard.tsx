@@ -50,7 +50,6 @@ export const CardDetailsHolderInfoCard = ({ data }: CardDetailsHolderInfoCardPro
                 <DetailsField
                     label='Department'
                     value={data.plastics && data.plastics.length > 0 ? data.plastics?.[0].embossingLane3 : undefined}
-                    isMasked={isInfoMasked}
                 />
                 <DetailsField
                     label='Company name'
@@ -63,6 +62,7 @@ export const CardDetailsHolderInfoCard = ({ data }: CardDetailsHolderInfoCardPro
                     label='Дата рождения'
                     value={formatDate(data.holder?.birthDateTime, 'STD_NO_TIME')}
                     isMasked={isInfoMasked}
+                    maskType='DATE'
                 />
                 <DetailsField label='Документ' value='Паспорт РФ' isMasked={isInfoMasked} />
             </Styles.Row>
@@ -86,11 +86,7 @@ export const CardDetailsHolderInfoCard = ({ data }: CardDetailsHolderInfoCardPro
                 />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField
-                    label='Идентификатор держателя карты'
-                    value={data.holder?.holderId}
-                    isMasked={isInfoMasked}
-                />
+                <DetailsField label='Идентификатор держателя карты' value={data.holder?.holderId} />
             </Styles.Row>
         </Styles.Container>
     );

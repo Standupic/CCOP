@@ -18,29 +18,22 @@ export const CardDetailsMainInfoCard = ({ data }: CardDetailsMainInfoCardProps):
     return (
         <Styles.Container>
             <Styles.Row>
-                <DetailsField label='Основание последней смены статуса' value={data.comment} isMasked={isInfoMasked} />
-                <DetailsField label='Дата и время смены статуса' value={undefined} isMasked={isInfoMasked} />
+                <DetailsField label='Основание последней смены статуса' value={data.comment} />
+                <DetailsField label='Дата и время смены статуса' value={undefined} />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField
-                    label='Наименование продукта'
-                    value={CARD_PRODUCT_MAPPING[data.productCode]}
-                    isMasked={isInfoMasked}
-                />
-                <DetailsField label='Платежная система' value={data.paymentSystem} isMasked={isInfoMasked} />
+                <DetailsField label='Наименование продукта' value={CARD_PRODUCT_MAPPING[data.productCode]} />
+                <DetailsField label='Платежная система' value={data.paymentSystem} />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField label='Срок действия' value={data.expiryDate} isMasked={isInfoMasked} />
+                <DetailsField label='Срок действия' value={data.expiryDate} isMasked={isInfoMasked} maskType='DATE' />
                 <DetailsField
                     label='Дата открытия'
                     value={formatDate(data.openingDate, 'STD_NO_TIME')}
                     isMasked={isInfoMasked}
+                    maskType='DATE'
                 />
-                <DetailsField
-                    label='Дата закрытия'
-                    value={formatDate(data.closingDate, 'STD_NO_TIME')}
-                    isMasked={isInfoMasked}
-                />
+                <DetailsField label='Дата закрытия' value={formatDate(data.closingDate, 'STD_NO_TIME')} />
             </Styles.Row>
             <Styles.Row>
                 <DetailsField
@@ -51,6 +44,7 @@ export const CardDetailsMainInfoCard = ({ data }: CardDetailsMainInfoCardProps):
                             : undefined
                     }
                     isMasked={isInfoMasked}
+                    maskType='ACCOUNT'
                 />
                 <DetailsField
                     label='Статус счета'
@@ -59,7 +53,6 @@ export const CardDetailsMainInfoCard = ({ data }: CardDetailsMainInfoCardProps):
                             ? ACCOUNT_STATUS_MAPPING[data.productInstance?.accounts?.[0].accountStatus as string]
                             : undefined
                     }
-                    isMasked={isInfoMasked}
                 />
                 <DetailsField
                     label='Валюта карты'
@@ -68,17 +61,17 @@ export const CardDetailsMainInfoCard = ({ data }: CardDetailsMainInfoCardProps):
                             ? data.productInstance?.accounts?.[0].isoCurrencyCode
                             : undefined
                     }
-                    isMasked={isInfoMasked}
                 />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField label='Идентификатор клиента' value={data.client?.clientId} isMasked={isInfoMasked} />
-                <DetailsField label='Точка обслуживания' value={data.officeService?.fullName} isMasked={isInfoMasked} />
+                <DetailsField label='Идентификатор клиента' value={data.client?.clientId} />
+                <DetailsField label='Точка обслуживания' value={data.officeService?.fullName} />
                 <DetailsField
-                    icon={data.phone3DS && !isInfoMasked ? 'check' : undefined}
+                    icon={data.phone3DS ? 'check' : undefined}
                     label='Подключение 3DS'
                     value={data.phone3DS}
                     isMasked={isInfoMasked}
+                    maskType='PHONE'
                 />
             </Styles.Row>
             <Styles.Row>
@@ -89,7 +82,6 @@ export const CardDetailsMainInfoCard = ({ data }: CardDetailsMainInfoCardProps):
                             ? data.plastics?.[0].officeDelivery?.fullName
                             : undefined
                     }
-                    isMasked={isInfoMasked}
                 />
                 <DetailsField
                     label='Номер договора'
@@ -99,20 +91,21 @@ export const CardDetailsMainInfoCard = ({ data }: CardDetailsMainInfoCardProps):
                             : undefined
                     }
                     isMasked={isInfoMasked}
+                    maskType='ACCOUNT'
                 />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField label='Глобальная бизнес-линия' value={data.gbl} isMasked={isInfoMasked} />
-                <DetailsField label='Код карточного продукта' value={data.productCode} isMasked={isInfoMasked} />
-                <DetailsField label='Карточный контракт' value={data.groupCode} isMasked={isInfoMasked} />
+                <DetailsField label='Глобальная бизнес-линия' value={data.gbl} />
+                <DetailsField label='Код карточного продукта' value={data.productCode} />
+                <DetailsField label='Карточный контракт' value={data.groupCode} />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField label='Способ активации карты' value={data.activationType} isMasked={isInfoMasked} />
+                <DetailsField label='Способ активации карты' value={data.activationType} />
             </Styles.Row>
             <WrT font='Header/H6'>Данные юридического лица</WrT>
             <Styles.Row>
                 <DetailsField label='Наименование ЮЛ' value={data.client?.fullName} isMasked={isInfoMasked} />
-                <DetailsField label='ИНН' value={data.client?.tin} isMasked={isInfoMasked} />
+                <DetailsField label='ИНН' value={data.client?.tin} isMasked={isInfoMasked} maskType='TIN' />
             </Styles.Row>
         </Styles.Container>
     );

@@ -3,6 +3,9 @@ import { typography } from '@admiral-ds/react-ui';
 import React from 'react';
 import styled from 'styled-components';
 
+import type { MaskingType } from '~/shared/utils/stringUtils';
+import { generateMaskedValue } from '~/shared/utils/stringUtils';
+
 type IconType = 'check';
 
 const Container = styled.div`
@@ -35,19 +38,12 @@ const CheckIconContainer = styled.div`
     }
 `;
 
-function generateRandomStarString(): string {
-    const minLength = 5;
-    const maxLength = 10;
-    // eslint-disable-next-line sonarjs/pseudo-random
-    const length = Math.floor(Math.random() * (maxLength - minLength + 1)) + minLength;
-    return '*'.repeat(length);
-}
-
 interface DetailsFieldProps {
     label: string;
     value?: string | number;
     icon?: IconType;
     isMasked?: boolean;
+    maskType?: MaskingType;
 }
 
 const iconsObj: Record<IconType, React.ReactNode> = {
@@ -58,10 +54,10 @@ const iconsObj: Record<IconType, React.ReactNode> = {
     ),
 };
 
-export const DetailsField = ({ value, label, icon, isMasked = false }: DetailsFieldProps): JSX.Element => {
+export const DetailsField = ({ value, label, icon, isMasked = false, maskType }: DetailsFieldProps): JSX.Element => {
     const emptyValue = '-';
     const showValue = value === undefined || value === '' ? emptyValue : value;
-    const maskedValue = generateRandomStarString();
+    const maskedValue = generateMaskedValue(value, maskType);
 
     return (
         <Container>
