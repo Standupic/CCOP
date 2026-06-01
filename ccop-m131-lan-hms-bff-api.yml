@@ -410,6 +410,40 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorList'
 
+  /operations/{operationId}/sensitive:
+    get:
+      tags:
+        - ccop-m131-lan-hms-bff
+      summary: Получить детальную информацию по операции, включая чувствительные данные
+      operationId: getSensitiveDetailedOperationInfo
+      parameters:
+        - $ref: '#/components/parameters/operationId'
+      responses:
+        '200':
+          description: Детальная информация по операции
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationDetailDto'
+        '400':
+          description: Ошибка форматно-логического контроля
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorList'
+        '404':
+          description: Операция не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorList'
+        '500':
+          description: Серверная ошибка
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorList'
+
   /operations/{operationId}/reversal/execute:
     post:
       tags:
