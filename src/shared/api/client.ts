@@ -250,6 +250,24 @@ const getDictOksm = async (): Promise<DictionaryOksmDto[]> => {
     }
 };
 
+const unmaskCardInfo = async (cardId?: string): Promise<null> => {
+    try {
+        const response: AxiosResponse<null> = await apiAxiosClient.get(getApiUrl('UNMASK_CARD_INFO', cardId));
+        return response.data;
+    } catch (error) {
+        throw handleError(error, `Ошибка во время размаскирования информации по карте.`);
+    }
+};
+
+const unmaskOperationInfo = async (operationId?: string): Promise<null> => {
+    try {
+        const response: AxiosResponse<null> = await apiAxiosClient.get(getApiUrl('UNMASK_OPERATION_INFO', operationId));
+        return response.data;
+    } catch (error) {
+        throw handleError(error, `Ошибка во время размаскирования информации по операции.`);
+    }
+};
+
 export const apiClient = {
     searchCards,
     fetchCardDetailsById,
@@ -267,4 +285,6 @@ export const apiClient = {
     getDictMcc,
     getDictOkv,
     getDictOksm,
+    unmaskCardInfo,
+    unmaskOperationInfo,
 };

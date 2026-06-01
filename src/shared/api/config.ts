@@ -8,6 +8,7 @@ export const ENV = {
 export enum API_URLS {
     CARDS_SEARCH = '/cards/search',
     GET_CARD_BY_ID = '/cards/:cardId',
+    UNMASK_CARD_INFO = '/cards/:cardId/sensitive',
     CHANGE_CARD_STATUS = '/cards/:cardId/status',
     LIMITS_SEARCH = '/limits/search',
     GET_LIMIT_BY_ID = '/limits/:limitId',
@@ -16,6 +17,7 @@ export enum API_URLS {
     TASKS = '/tasks',
     OPERATIONS_SEARCH = `/operations/search`,
     GET_OPERATION_BY_ID = `/operations/:operationId`,
+    UNMASK_OPERATION_INFO = '/operations/:operationId/sensitive',
     REVERSAL = `/operations/:operationId/reversal/execute`,
     DICT_MCC = '/dictionaries/mcc',
     DICT_OKV = '/dictionaries/okv',
@@ -25,13 +27,26 @@ export enum API_URLS {
 type ApiUrlsNames = keyof typeof API_URLS;
 
 export function getApiUrl(
-    apiUrlName: 'GET_CARD_BY_ID' | 'GET_LIMIT_BY_ID' | 'GET_OPERATION_BY_ID' | 'REVERSAL' | 'CHANGE_CARD_STATUS',
+    apiUrlName:
+        | 'GET_CARD_BY_ID'
+        | 'GET_LIMIT_BY_ID'
+        | 'GET_OPERATION_BY_ID'
+        | 'REVERSAL'
+        | 'CHANGE_CARD_STATUS'
+        | 'UNMASK_CARD_INFO'
+        | 'UNMASK_OPERATION_INFO',
     id?: string
 ): string;
 export function getApiUrl(
     apiUrlName: Exclude<
         ApiUrlsNames,
-        'GET_CARD_BY_ID' | 'GET_LIMIT_BY_ID' | 'GET_OPERATION_BY_ID' | 'REVERSAL' | 'CHANGE_CARD_STATUS'
+        | 'GET_CARD_BY_ID'
+        | 'GET_LIMIT_BY_ID'
+        | 'GET_OPERATION_BY_ID'
+        | 'REVERSAL'
+        | 'CHANGE_CARD_STATUS'
+        | 'UNMASK_CARD_INFO'
+        | 'UNMASK_OPERATION_INFO'
     >
 ): string;
 
@@ -42,6 +57,9 @@ export function getApiUrl(apiUrlName: ApiUrlsNames, id?: string): string {
         case 'GET_CARD_BY_ID':
             if (!id) throw new Error('ID is required for GET_CARD_BY_ID');
             return API_URLS.GET_CARD_BY_ID.replace(':cardId', id);
+        case 'UNMASK_CARD_INFO':
+            if (!id) throw new Error('ID is required for UNMASK_CARD_INFO');
+            return API_URLS.UNMASK_CARD_INFO.replace(':cardId', id);
         case 'CHANGE_CARD_STATUS':
             if (!id) throw new Error('ID is required for GET_CARD_BY_ID');
             return API_URLS.CHANGE_CARD_STATUS.replace(':cardId', id);
@@ -61,6 +79,9 @@ export function getApiUrl(apiUrlName: ApiUrlsNames, id?: string): string {
         case 'GET_OPERATION_BY_ID':
             if (!id) throw new Error('ID is required for GET_OPERATION_BY_ID');
             return API_URLS.GET_OPERATION_BY_ID.replace(':operationId', id);
+        case 'UNMASK_OPERATION_INFO':
+            if (!id) throw new Error('ID is required for UNMASK_OPERATION_INFO');
+            return API_URLS.UNMASK_OPERATION_INFO.replace(':operationId', id);
         case 'REVERSAL':
             if (!id) throw new Error('ID is required for REVERSAL');
             return API_URLS.REVERSAL.replace(':operationId', id);

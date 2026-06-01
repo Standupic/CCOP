@@ -1,6 +1,10 @@
 import styled from 'styled-components';
 
-export const Container = styled.div``;
+export const Container = styled.div`
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+`;
 
 export const Sum = styled.div`
     font: ${(p) => p.theme.typography['Header/H6']};

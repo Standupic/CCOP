@@ -18,4 +18,7 @@ export const FinancialInstructionStatusEnum = {
     NEW: 'NEW',
     PROCESSING: 'PROCESSING',
     REJECTED: 'REJECTED',
+    CANCELED: 'CANCELED',
+    EXECUTED: 'EXECUTED',
+    PENDING: 'PENDING',
 } as const;

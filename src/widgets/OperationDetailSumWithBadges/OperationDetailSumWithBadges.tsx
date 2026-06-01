@@ -1,25 +1,43 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import {
     OPERATION_LIFE_PHASE_MAPPING,
     TERMINAL_TYPE_MAPPING_BADGES,
     TRANSACTION_KIND_MAPPING,
 } from 'src/shared/constants/uiMappings';
+import { useOperationDetailsStore } from 'src/shared/store/useOperationDetailsStore';
 import { currencyCodeMapping } from 'src/shared/utils/mappingUtils';
 
 import { useGetOperationById } from '~/shared/api/useGetOperationById';
 import { WrHint, WrPill } from '~/shared/ui/AdmiralWrappers';
 import { formatDate } from '~/shared/utils/dateUtils';
+import { generateMaskedValue } from '~/shared/utils/stringUtils';
 
 import * as Styles from './OperationDetailSumWithBadges.styles';
 
 export const OperationDetailSumWithBadges = (): JSX.Element => {
     const { operationId } = useParams();
     const { data } = useGetOperationById(operationId);
+    const [isInfoMasked] = useOperationDetailsStore((state) => [state.isInfoMasked]);
+
+    const transactionAmmount = useMemo(() => {
+        if (isInfoMasked) {
+            return generateMaskedValue(data?.transactionAmount?.value);
+        }
+        return data?.transactionAmount?.value;
+    }, [data?.transactionAmount?.value, isInfoMasked]);
+
+    const transactionLocalDateTime = useMemo(() => {
+        if (isInfoMasked) {
+            return generateMaskedValue(data?.transactionLocalDateTime);
+        }
+        return formatDate(data?.transactionLocalDateTime);
+    }, [data?.transactionLocalDateTime, isInfoMasked]);
+
     return (
         <Styles.Container>
-            <Styles.Sum>{`${data?.transactionAmount?.value} ${currencyCodeMapping(data?.transactionAmount?.currency)}`}</Styles.Sum>
-            <Styles.DateAndTime>{formatDate(data?.transactionLocalDateTime)}</Styles.DateAndTime>
+            <Styles.Sum>{`${transactionAmmount} ${currencyCodeMapping(data?.transactionAmount?.currency)}`}</Styles.Sum>
+            <Styles.DateAndTime>{transactionLocalDateTime}</Styles.DateAndTime>
             <Styles.Badges>
                 {data?.isReversalTransaction ? (
                     <WrPill
