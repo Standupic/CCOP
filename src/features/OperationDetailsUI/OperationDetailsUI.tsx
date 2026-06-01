@@ -1,9 +1,10 @@
 import { ServiceEyeCloseOutline, ServiceEyeOutline } from '@admiral-ds/icons';
-import React, { useMemo } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { useOperationDetailsStore } from 'src/shared/store/useOperationDetailsStore';
 
 import { useGetOperationById } from '~/shared/api/useGetOperationById';
+import useUnmaskOperationInfo from '~/shared/api/useUnmaskOperationInfo';
 import { WrButton } from '~/shared/ui/AdmiralWrappers';
 import { ErrorScreen } from '~/shared/ui/ErrorScreen';
 import { LoadingScreen } from '~/shared/ui/LoadingScreen/LoadingScreen';
@@ -23,6 +24,16 @@ export const OperationDetailsUI: React.FC = () => {
         state.isInfoMasked,
         state.toggleIsInfoMasked,
     ]);
+
+    const { mutate } = useUnmaskOperationInfo();
+
+    const handleUnmask = useCallback(() => {
+        if (isInfoMasked) {
+            mutate({ operationId });
+        } else {
+            toggleIsInfoMasked();
+        }
+    }, [operationId, isInfoMasked, mutate, toggleIsInfoMasked]);
 
     const EyeIcon = useMemo(() => {
         if (isInfoMasked) {
@@ -48,12 +59,7 @@ export const OperationDetailsUI: React.FC = () => {
             <Styles.UpperSection>
                 <OperationDetailSumWithBadges />
                 <Styles.RightSideButtonSection>
-                    <WrButton
-                        iconStart={EyeIcon}
-                        appearance='ghost'
-                        dimension='s'
-                        onClick={() => toggleIsInfoMasked()}
-                    />
+                    <WrButton iconStart={EyeIcon} appearance='ghost' dimension='s' onClick={() => handleUnmask()} />
                     <ReversalButton
                         id={operationId}
                         isReversalTransaction={data?.isReversalTransaction}

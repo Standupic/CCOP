@@ -150,6 +150,14 @@ server.get('/dictionaries/oksm', (req, res) => {
     res.json(dict);
 });
 
+server.get('/cards/:cardId/sensitive', (req, res) => {
+    res.status(200).json();
+});
+
+server.get('/operations/:operationId/sensitive', (req, res) => {
+    res.status(200).json();
+});
+
 // Use default router
 server.use(router);
 server.listen(3000, () => {
