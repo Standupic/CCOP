@@ -86,11 +86,7 @@ export const CardDetailsHolderInfoCard = ({ data }: CardDetailsHolderInfoCardPro
                 />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField
-                    label='Идентификатор держателя карты'
-                    value={data.holder?.holderId}
-                    isMasked={isInfoMasked}
-                />
+                <DetailsField label='Идентификатор держателя карты' value={data.holder?.holderId} />
             </Styles.Row>
         </Styles.Container>
     );

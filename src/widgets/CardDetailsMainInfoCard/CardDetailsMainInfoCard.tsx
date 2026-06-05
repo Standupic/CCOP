@@ -33,12 +33,7 @@ export const CardDetailsMainInfoCard = ({ data }: CardDetailsMainInfoCardProps):
                     isMasked={isInfoMasked}
                     maskType='DATE'
                 />
-                <DetailsField
-                    label='Дата закрытия'
-                    value={formatDate(data.closingDate, 'STD_NO_TIME')}
-                    isMasked={isInfoMasked}
-                    maskType='DATE'
-                />
+                <DetailsField label='Дата закрытия' value={formatDate(data.closingDate, 'STD_NO_TIME')} />
             </Styles.Row>
             <Styles.Row>
                 <DetailsField
@@ -66,11 +61,10 @@ export const CardDetailsMainInfoCard = ({ data }: CardDetailsMainInfoCardProps):
                             ? data.productInstance?.accounts?.[0].isoCurrencyCode
                             : undefined
                     }
-                    isMasked={isInfoMasked}
                 />
             </Styles.Row>
             <Styles.Row>
-                <DetailsField label='Идентификатор клиента' value={data.client?.clientId} isMasked={isInfoMasked} />
+                <DetailsField label='Идентификатор клиента' value={data.client?.clientId} />
                 <DetailsField label='Точка обслуживания' value={data.officeService?.fullName} />
                 <DetailsField
                     icon={data.phone3DS ? 'check' : undefined}
