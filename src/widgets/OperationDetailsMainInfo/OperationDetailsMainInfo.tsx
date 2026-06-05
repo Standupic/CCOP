@@ -25,6 +25,9 @@ export const OperationDetailsMainInfo = (): JSX.Element => {
                 <DetailsField label='ARN' value={data?.arn} isMasked={isInfoMasked} />
             </Styles.Row>
             <Styles.Row>
+                <DetailsField label='Причина отказа' value={data?.result?.declineReason} />
+            </Styles.Row>
+            <Styles.Row>
                 <DetailsField label='Назначение платежа' value={data?.purpose?.description} isMasked={isInfoMasked} />
             </Styles.Row>
             <Styles.Header>
