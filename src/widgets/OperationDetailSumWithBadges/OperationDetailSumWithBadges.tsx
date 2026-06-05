@@ -20,12 +20,12 @@ export const OperationDetailSumWithBadges = (): JSX.Element => {
     const { data } = useGetOperationById(operationId);
     const [isInfoMasked] = useOperationDetailsStore((state) => [state.isInfoMasked]);
 
-    const transactionAmmount = useMemo(() => {
+    const transactionAmmountAndCurrency = useMemo(() => {
         if (isInfoMasked) {
             return generateMaskedValue(data?.transactionAmount?.value);
         }
-        return data?.transactionAmount?.value;
-    }, [data?.transactionAmount?.value, isInfoMasked]);
+        return `${data?.transactionAmount?.value} ${currencyCodeMapping(data?.transactionAmount?.currency)}`;
+    }, [data?.transactionAmount?.currency, data?.transactionAmount?.value, isInfoMasked]);
 
     const transactionLocalDateTime = useMemo(() => {
         if (isInfoMasked) {
@@ -36,7 +36,7 @@ export const OperationDetailSumWithBadges = (): JSX.Element => {
 
     return (
         <Styles.Container>
-            <Styles.Sum>{`${transactionAmmount} ${currencyCodeMapping(data?.transactionAmount?.currency)}`}</Styles.Sum>
+            <Styles.Sum>{transactionAmmountAndCurrency}</Styles.Sum>
             <Styles.DateAndTime>{transactionLocalDateTime}</Styles.DateAndTime>
             <Styles.Badges>
                 {data?.isReversalTransaction ? (

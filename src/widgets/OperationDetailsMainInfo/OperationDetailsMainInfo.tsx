@@ -50,7 +50,11 @@ export const OperationDetailsMainInfo = (): JSX.Element => {
                     value={data?.transactionClearingAmount?.value}
                     isMasked={isInfoMasked}
                 />
-                <DetailsField label='Валюта сеттлемента' value={data?.transactionClearingAmount?.currency} />
+                <DetailsField
+                    label='Валюта сеттлемента'
+                    value={data?.transactionClearingAmount?.currency}
+                    isMasked={isInfoMasked}
+                />
             </Styles.Row>
             <Styles.Header>
                 <SystemUndoOutline width={36} />
