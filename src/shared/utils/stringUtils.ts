@@ -68,12 +68,17 @@ function maskPhoneNumber(value: string) {
  */
 export function generateMaskedValue(value?: string | number, type?: MaskingType): string {
     const valueIsStr = typeof value === 'string';
+    const defaultLen = 8;
 
     if (!valueIsStr) {
         return '*'.repeat(String(value).length);
     }
 
     const len = value.length;
+
+    if (len === 0) {
+        return '*'.repeat(defaultLen);
+    }
 
     switch (type) {
         case 'PHONE':
