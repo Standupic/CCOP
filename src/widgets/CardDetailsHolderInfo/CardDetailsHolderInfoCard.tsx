@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import type { CardDetailDto } from 'src/shared/model';
 import { useCardDetailsStore } from 'src/shared/store/useCardDetailsStore';
 
@@ -14,30 +14,36 @@ interface CardDetailsHolderInfoCardProps {
 
 export const CardDetailsHolderInfoCard = ({ data }: CardDetailsHolderInfoCardProps): JSX.Element => {
     const [isInfoMasked] = useCardDetailsStore((state) => [state.isInfoMasked]);
-    const pasports = data.holder?.documents
-        ?.filter((doc) => {
-            if (doc.typeCode === '21' || doc.typeCode === '411') {
-                return doc;
-            }
-        })
-        .sort((a, b) => {
-            // Если expirationDate отсутствует, считаем его как минимальную дату
-            const dateA = a.expirationDate ? new Date(a.expirationDate).getTime() : -Infinity;
-            const dateB = b.expirationDate ? new Date(b.expirationDate).getTime() : -Infinity;
+    const pasports = useMemo(() => {
+        return data.holder?.documents
+            ?.filter((doc) => {
+                if (doc.typeCode === '21' || doc.typeCode === '411') {
+                    return doc;
+                }
+            })
+            .sort((a, b) => {
+                // Если expirationDate отсутствует, считаем его как минимальную дату
+                const dateA = a.expirationDate ? new Date(a.expirationDate).getTime() : -Infinity;
+                const dateB = b.expirationDate ? new Date(b.expirationDate).getTime() : -Infinity;
 
-            // Сортируем по убыванию
-            return dateB - dateA;
-        });
+                // Сортируем по убыванию
+                return dateB - dateA;
+            });
+    }, [data.holder?.documents]);
+
+    const holderName = useMemo(() => {
+        if (!data.holder?.lastName?.trim() && !data.holder?.firstName?.trim() && !data.holder?.middleName?.trim()) {
+            return undefined;
+        } else {
+            return `${data.holder?.lastName || ''} ${data.holder?.firstName || ''} ${data.holder?.middleName || ''}`.trim();
+        }
+    }, [data.holder?.firstName, data.holder?.lastName, data.holder?.middleName]);
 
     return (
         <Styles.Container>
             <WrT font='Header/H6'>Данные держателя</WrT>
             <Styles.Row>
-                <DetailsField
-                    label='ФИО'
-                    value={`${data.holder?.lastName} ${data.holder?.firstName} ${data.holder?.middleName || ''}`}
-                    isMasked={isInfoMasked}
-                />
+                <DetailsField label='ФИО' value={holderName} isMasked={isInfoMasked} />
             </Styles.Row>
             <Styles.Row>
                 <DetailsField

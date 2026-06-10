@@ -21,6 +21,7 @@ const ValueContainer = styled.div`
     display: flex;
     flex-direction: row;
     gap: 4px;
+    overflow-wrap: anywhere;
 `;
 
 const Label = styled.div`
