@@ -31,19 +31,18 @@ export const CardDetailsHolderInfoCard = ({ data }: CardDetailsHolderInfoCardPro
             });
     }, [data.holder?.documents]);
 
-    const holderName = useMemo(() => {
-        if (!data.holder?.lastName?.trim() && !data.holder?.firstName?.trim() && !data.holder?.middleName?.trim()) {
-            return undefined;
-        } else {
-            return `${data.holder?.lastName || ''} ${data.holder?.firstName || ''} ${data.holder?.middleName || ''}`.trim();
-        }
-    }, [data.holder?.firstName, data.holder?.lastName, data.holder?.middleName]);
-
     return (
         <Styles.Container>
             <WrT font='Header/H6'>Данные держателя</WrT>
             <Styles.Row>
-                <DetailsField label='ФИО' value={holderName} isMasked={isInfoMasked} />
+                <DetailsField
+                    label='ФИО'
+                    last_name={data.holder?.lastName}
+                    first_name={data.holder?.firstName}
+                    mid_name={data.holder?.middleName}
+                    isMasked={isInfoMasked}
+                    maskType='LAST_NAME'
+                />
             </Styles.Row>
             <Styles.Row>
                 <DetailsField
@@ -77,18 +76,22 @@ export const CardDetailsHolderInfoCard = ({ data }: CardDetailsHolderInfoCardPro
                     label='Серия паспорта'
                     value={pasports && pasports.length > 0 ? pasports?.[0].series : undefined}
                     isMasked={isInfoMasked}
+                    maskType='PASSPORT_SERIES'
                 />
                 <DetailsField
                     label='Номер паспорта'
                     value={pasports && pasports.length > 0 ? pasports?.[0].number : undefined}
                     isMasked={isInfoMasked}
+                    maskType='PASSPORT_NUMBER'
                 />
             </Styles.Row>
             <Styles.Row>
                 <DetailsField
                     label='Кем выдан'
-                    value={pasports && pasports.length > 0 ? pasports?.[0].issueName : undefined}
+                    // value={pasports && pasports.length > 0 ? pasports?.[0].issueName : undefined}
+                    value='ОТДЕЛОМ ВНУТРЕННИХ ДЕЛ ДМИТРОВСКОГО УВД МОСКОВСКОЙ ОБЛАСТИ'
                     isMasked={isInfoMasked}
+                    maskType='PASSPORT_ISSUE_NAME'
                 />
             </Styles.Row>
             <Styles.Row>
