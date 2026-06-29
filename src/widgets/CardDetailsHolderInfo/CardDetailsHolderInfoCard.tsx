@@ -88,8 +88,7 @@ export const CardDetailsHolderInfoCard = ({ data }: CardDetailsHolderInfoCardPro
             <Styles.Row>
                 <DetailsField
                     label='Кем выдан'
-                    // value={pasports && pasports.length > 0 ? pasports?.[0].issueName : undefined}
-                    value='ОТДЕЛОМ ВНУТРЕННИХ ДЕЛ ДМИТРОВСКОГО УВД МОСКОВСКОЙ ОБЛАСТИ'
+                    value={pasports && pasports.length > 0 ? pasports?.[0].issueName : undefined}
                     isMasked={isInfoMasked}
                     maskType='PASSPORT_ISSUE_NAME'
                 />
