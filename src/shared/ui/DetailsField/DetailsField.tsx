@@ -1,6 +1,6 @@
 import { ServiceCheckSolid } from '@admiral-ds/icons';
 import { typography } from '@admiral-ds/react-ui';
-import React from 'react';
+import React, { useMemo } from 'react';
 import styled from 'styled-components';
 
 import type { MaskingType } from '~/shared/utils/stringUtils';
@@ -39,13 +39,29 @@ const CheckIconContainer = styled.div`
     }
 `;
 
-interface DetailsFieldProps {
+interface CommonDetailsFieldProps {
     label: string;
-    value?: string | number;
     icon?: IconType;
     isMasked?: boolean;
-    maskType?: MaskingType;
 }
+
+type GenericDetailsFieldProps = {
+    maskType?: Exclude<MaskingType, 'LAST_NAME'>;
+    value?: string | number;
+    first_name?: never;
+    mid_name?: never;
+    last_name?: never;
+} & CommonDetailsFieldProps;
+
+type FullNameDetailsFieldProps = {
+    maskType: Extract<MaskingType, 'LAST_NAME'>;
+    first_name?: string;
+    mid_name?: string;
+    last_name?: string;
+    value?: never;
+} & CommonDetailsFieldProps;
+
+type DetailsFieldProps = GenericDetailsFieldProps | FullNameDetailsFieldProps;
 
 const iconsObj: Record<IconType, React.ReactNode> = {
     check: (
@@ -55,10 +71,29 @@ const iconsObj: Record<IconType, React.ReactNode> = {
     ),
 };
 
-export const DetailsField = ({ value, label, icon, isMasked = false, maskType }: DetailsFieldProps): JSX.Element => {
+export const DetailsField = ({
+    value,
+    label,
+    icon,
+    isMasked = false,
+    maskType,
+    first_name,
+    last_name,
+    mid_name,
+}: DetailsFieldProps): JSX.Element => {
     const emptyValue = '-';
-    const showValue = value === undefined || value === '' ? emptyValue : value;
-    const maskedValue = generateMaskedValue(value, maskType);
+    const showValue = useMemo(() => {
+        if (maskType === 'LAST_NAME') {
+            return `${last_name} ${first_name} ${mid_name}`;
+        }
+        return value === undefined || value === '' ? emptyValue : value;
+    }, [first_name, last_name, maskType, mid_name, value]);
+    const maskedValue = useMemo(() => {
+        if (maskType === 'LAST_NAME') {
+            return `${generateMaskedValue(last_name, maskType)} ${first_name} ${mid_name}`;
+        }
+        return generateMaskedValue(value, maskType);
+    }, [first_name, last_name, maskType, mid_name, value]);
 
     return (
         <Container>
