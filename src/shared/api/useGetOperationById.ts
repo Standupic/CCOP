@@ -20,6 +20,7 @@ export const useGetOperationById = (operationId?: string): UseQueryResult<Operat
         },
         retry: false,
         refetchOnWindowFocus: false,
+        refetchOnMount: false,
         enabled: !!operationId,
     });
 };
