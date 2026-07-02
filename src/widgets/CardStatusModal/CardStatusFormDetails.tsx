@@ -87,7 +87,7 @@ export const CardStatusFormDetails = ({ closeModal }: CardStatusFormProps): JSX.
                                 placeholder='Укажите причину'
                                 required
                                 {...field}
-                                maxLength={100}
+                                maxLength={255}
                                 status={fieldState.error ? 'error' : undefined}
                                 extraText={fieldState.error ? fieldState.error.message : undefined}
                             />

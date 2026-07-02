@@ -69,7 +69,7 @@ export const CardDetailsHolderInfoCard = ({ data }: CardDetailsHolderInfoCardPro
                     isMasked={isInfoMasked}
                     maskType='DATE'
                 />
-                <DetailsField label='Документ' value='Паспорт РФ' isMasked={isInfoMasked} />
+                <DetailsField label='Документ' value='Паспорт РФ' />
             </Styles.Row>
             <Styles.Row>
                 <DetailsField
