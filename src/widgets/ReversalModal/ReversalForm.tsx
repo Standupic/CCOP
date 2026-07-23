@@ -71,8 +71,9 @@ export const ReversalForm: FC<ReversalFormProps> = ({ operation, isFetching, clo
                 currency: operation.transactionAmount?.currency,
             },
         };
-        mutate(body);
-        closeModal();
+        mutate(body, {
+            onSuccess: () => closeModal(),
+        });
     };
 
     if (!operation.transactionAmount?.value) {

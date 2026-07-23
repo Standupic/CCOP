@@ -1,20 +1,22 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import type { SubmitHandler } from 'react-hook-form';
 import { Controller, useForm } from 'react-hook-form';
-import { useSearchParams } from 'react-router-dom';
 import { cardStatusRusList, cardStatusRusListOnlyClosed } from 'src/shared/constants/enumLists';
 import { CARD_STATUS_MAPPING } from 'src/shared/constants/uiMappings';
+import type { CardStatusFormSource } from 'src/shared/hooks/useCardStatusForm';
+import { useCardStatusForm } from 'src/shared/hooks/useCardStatusForm';
 import { useConfirm } from 'src/shared/hooks/useConfirm';
 import type { CardStatusEnum, SetCardStatusQueryDto } from 'src/shared/model';
 
-import { useCardsSearch } from '~/shared/api/useCardsSearch';
 import useChangeCardStatus from '~/shared/api/useChangeCardStatus';
-import { WrButton, WrModalButtonPanel, WrModalContent, WrSelect } from '~/shared/ui/AdmiralWrappers';
+import { WrButton, WrModalButtonPanel, WrModalContent, WrSelect, WrSpinner } from '~/shared/ui/AdmiralWrappers';
 import { WrTextField } from '~/shared/ui/AdmiralWrappers/WrTextField';
 import { getKeyByValue } from '~/shared/utils/dataUtils';
 
 interface CardStatusFormProps {
     closeModal: () => void;
+    cardId: string;
+    source: CardStatusFormSource;
 }
 
 const statusList: Record<CardStatusEnum, string[]> = {
@@ -30,34 +32,34 @@ const statusList: Record<CardStatusEnum, string[]> = {
     CLOSED: [],
 };
 
-const message = (dpan?: string) => `Действительно ли вы хотите сменить сатутс у карты ${dpan ?? ''}?`;
+const message = (dpan?: string) => `Действительно ли вы хотите сменить статус у карты ${dpan ?? ''}?`;
 
-export const CardStatusForm = ({ closeModal }: CardStatusFormProps): JSX.Element => {
+export const CardStatusForm = ({ closeModal, cardId, source }: CardStatusFormProps): JSX.Element => {
     const { handleSubmit, control } = useForm<SetCardStatusQueryDto>({
         mode: 'onChange',
     });
 
-    const [searchParams] = useSearchParams();
-    const cardId = searchParams.get('cardStatusModal');
-    const { data: cardData } = useCardsSearch();
+    const currentCard = useCardStatusForm(source, cardId);
     const { mutate, isPending } = useChangeCardStatus({ callbackFn: closeModal });
-
-    const currentCard = useMemo(() => {
-        const indx = cardData?.itemsList.findIndex((card) => card.cardId == cardId);
-        if (indx === -1 || indx === undefined) return undefined;
-        return cardData?.itemsList[indx];
-    }, [cardId, cardData?.itemsList]);
+    const currentStatus: CardStatusEnum = currentCard?.status ?? 'CLOSED';
 
     const [ConfirmDialog, confirm] = useConfirm(message(currentCard?.dpan));
 
     const onSubmit: SubmitHandler<SetCardStatusQueryDto> = async (data) => {
         const ok = await confirm();
         if (!ok) return;
-        if (!cardId) throw new Error(`Отсутствует кард айди: ${cardId}`);
         const status = getKeyByValue(CARD_STATUS_MAPPING, data.status);
         if (!status) throw new Error(`Не удалось прочитать статус: ${status}`);
-        mutate({ cardId: cardId, body: { status: status, comment: data.comment, oldStatus: currentCard?.status } });
+        mutate({ cardId, body: { status, comment: data.comment, oldStatus: currentCard?.status } });
     };
+
+    if (!currentCard) {
+        return (
+            <WrModalContent style={{ display: 'flex', justifyContent: 'center', padding: '24px' }}>
+                <WrSpinner dimension='m' />
+            </WrModalContent>
+        );
+    }
 
     return (
         <>
@@ -71,8 +73,8 @@ export const CardStatusForm = ({ closeModal }: CardStatusFormProps): JSX.Element
                             <WrSelect
                                 dimension='s'
                                 label='Статус карты'
-                                placeholder={`Текущий статус: ${currentCard?.status}`}
-                                selectOptions={statusList[currentCard?.status ?? 'CLOSED']}
+                                placeholder={`Текущий статус: ${currentCard.status}`}
+                                selectOptions={statusList[currentStatus]}
                                 required
                                 displayClearIcon
                                 {...field}

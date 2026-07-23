@@ -6,7 +6,6 @@ import { WrModal, WrModalTitle } from '~/shared/ui/AdmiralWrappers';
 import { routeUtils } from '~/shared/utils/routesUtils';
 
 import { CardStatusForm } from './CardStatusForm';
-import { CardStatusFormDetails } from './CardStatusFormDetails';
 
 export const CardStatusModal: FC = () => {
     const { cardId: cardIdUrlParam } = useParams();
@@ -25,11 +24,10 @@ export const CardStatusModal: FC = () => {
         return null;
     }
 
-    return cardId ? (
+    return (
         <WrModal onClose={onClose} aria-labelledby='modal-title' closeOnOutsideClick closeOnEscapeKeyDown>
             <WrModalTitle id='modal-title'>Смена статуса</WrModalTitle>
-
-            {cardIdUrlParam ? <CardStatusFormDetails closeModal={onClose} /> : <CardStatusForm closeModal={onClose} />}
+            <CardStatusForm closeModal={onClose} source={cardIdUrlParam ? 'details' : 'search'} cardId={cardId} />
         </WrModal>
-    ) : null;
+    );
 };
