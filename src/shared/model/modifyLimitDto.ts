@@ -5,9 +5,7 @@
  * Спецификация API для взаимодействия с СУБО Администрирования карточных операций ЮЛ
  * OpenAPI spec version: 1.2.0
  */
-import type { CommonLimitPropertiesDto } from './commonLimitPropertiesDto';
 import type { ModifyLimitDtoAllOf } from './modifyLimitDtoAllOf';
+import type { CommonLimitPropertiesDto } from './commonLimitPropertiesDto';
 
-export type ModifyLimitDto = ModifyLimitDtoAllOf &
-    CommonLimitPropertiesDto &
-    Required<Pick<ModifyLimitDtoAllOf & CommonLimitPropertiesDto, 'limitId' | 'periodType' | 'status'>>;
+export type ModifyLimitDto = ModifyLimitDtoAllOf & CommonLimitPropertiesDto & Required<Pick<ModifyLimitDtoAllOf & CommonLimitPropertiesDto, 'limitId' | 'periodType' | 'status'>>;

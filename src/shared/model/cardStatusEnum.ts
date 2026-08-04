@@ -9,17 +9,19 @@
 /**
  * Статус карты
  */
-export type CardStatusEnum = (typeof CardStatusEnum)[keyof typeof CardStatusEnum];
+export type CardStatusEnum = typeof CardStatusEnum[keyof typeof CardStatusEnum];
 
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const CardStatusEnum = {
-    NEW: 'NEW',
-    LOCKED: 'LOCKED',
-    ACTIVE: 'ACTIVE',
-    DEACTIVATED: 'DEACTIVATED',
-    BLOCKED: 'BLOCKED',
-    LOST: 'LOST',
-    STOLEN: 'STOLEN',
-    DAMAGED: 'DAMAGED',
-    COMPROMISED: 'COMPROMISED',
-    CLOSED: 'CLOSED',
+  NEW: 'NEW',
+  LOCKED: 'LOCKED',
+  ACTIVE: 'ACTIVE',
+  DEACTIVATED: 'DEACTIVATED',
+  BLOCKED: 'BLOCKED',
+  LOST: 'LOST',
+  STOLEN: 'STOLEN',
+  DAMAGED: 'DAMAGED',
+  COMPROMISED: 'COMPROMISED',
+  CLOSED: 'CLOSED',
 } as const;

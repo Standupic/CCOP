@@ -1,12 +1,16 @@
 {
     "forms": {
         "user": {
-            "roles": ["ADMIN", "USER"]
-        }
+            "roles": [
+                "ADMIN",
+                "USER"
+            ]
+        },
+        "publicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApY6D7MdK7edrDZT2JX+biHE3LOVQ6N6fbYO4t6y8IH0CoUNaw3xQrs7wmLzm81osR2vK4sfeRRpmj8ZhBU2XM5LQAtoH9ciRoOvi6m3wdigGEUo34E8ZhxPal1v/6inAqPpPvgxVCThcVLgcr9VWEVTh/r+Dgug+frPS2NqwBCBYd7dPS5x7C8q/fu2kmZvxDQuNufh02rdzmZO2Qw+QQg3tXD1/uk5Z2aq1fGw0kdSc11slRHGt8i5AoT2ZjI0QwlLE6+AYB0WBbL+bQJAaN5hsyvEjyGYQS9gwiFagrammiN2BIBXg+6RtfY+fnS8MGdwWjGhE4hHI13kEmrLSIQIDAQAB"
     },
     "cardsSearch": [
         {
-            "maskedPan": "123456****1234",
+            "maskedPan": "123456****5678",
             "dpan": "123456DPAN345678",
             "status": "ACTIVE",
             "gbl": "SMB",
@@ -17,8 +21,104 @@
             "client": {
                 "clientId": "1238193",
                 "name": "Company Ltd.",
-                "fullName": "Limited Liability Company Company Ltd.",
+                "fullName": "Company Ltd.",
                 "tin": "1234567890"
+            }
+        },
+        {
+            "maskedPan": "987654****3456",
+            "dpan": "987654DPAN123456",
+            "status": "ACTIVE",
+            "gbl": "SMB",
+            "accountNumber": "9876543210987654",
+            "productCode": "SMB_UBC_MR_22002461_001",
+            "productInstanceId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            "cardId": "card-002",
+            "client": {
+                "clientId": "1238193",
+                "name": "Company Ltd.",
+                "fullName": "Company Ltd.",
+                "tin": "1234567890"
+            }
+        },
+        {
+            "maskedPan": "111111****1111",
+            "dpan": "111111DPAN111111",
+            "status": "ACTIVE",
+            "gbl": "SMB",
+            "accountNumber": "1111111111111111",
+            "productCode": "SMB_UBC_MR_22002461_001",
+            "productInstanceId": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+            "cardId": "card-003",
+            "client": {
+                "clientId": "1238193",
+                "name": "Company Ltd.",
+                "fullName": "Company Ltd.",
+                "tin": "1234567890"
+            }
+        },
+        {
+            "maskedPan": "222222****2222",
+            "dpan": "222222DPAN222222",
+            "status": "ACTIVE",
+            "gbl": "SMB",
+            "accountNumber": "2222222222222222",
+            "productCode": "SMB_UBC_MR_22002461_001",
+            "productInstanceId": "c3d4e5f6-a7b8-9012-cdef-123456789012",
+            "cardId": "card-004",
+            "client": {
+                "clientId": "9876543",
+                "name": "Other Corp.",
+                "fullName": "Other Corp.",
+                "tin": "9876543210"
+            }
+        },
+        {
+            "maskedPan": "333333****3333",
+            "dpan": "333333DPAN333333",
+            "status": "ACTIVE",
+            "gbl": "SMB",
+            "accountNumber": "1234567890123456",
+            "productCode": "SMB_UBC_MR_22002461_001",
+            "productInstanceId": "d4e5f6a7-b8c9-0123-def0-234567890123",
+            "cardId": "card-005",
+            "client": {
+                "clientId": "5555555",
+                "name": "Shared Acc LLC",
+                "fullName": "Shared Acc LLC",
+                "tin": "5555555555"
+            }
+        },
+        {
+            "maskedPan": "444444****4444",
+            "dpan": "444444DPAN444444",
+            "status": "ACTIVE",
+            "gbl": "SMB",
+            "accountNumber": "3333333333333333",
+            "productCode": "SMB_UBC_MR_22002461_001",
+            "productInstanceId": "e5f6a7b8-c9d0-1234-ef01-444567890123",
+            "cardId": "card-006",
+            "client": {
+                "clientId": "9999999",
+                "name": "Unique Co.",
+                "fullName": "Unique Co.",
+                "tin": "6666666666"
+            }
+        },
+        {
+            "maskedPan": "888888****8888",
+            "dpan": "888888DPAN888888",
+            "status": "ACTIVE",
+            "gbl": "SMB",
+            "accountNumber": "8888888888888888",
+            "productCode": "SMB_UBC_MR_22002461_001",
+            "productInstanceId": "f6a7b8c9-d0e1-2345-f012-555678901234",
+            "cardId": "card-007",
+            "client": {
+                "clientId": "8888888",
+                "name": "Eights Test LLC",
+                "fullName": "Eights Test LLC",
+                "tin": "8888888888"
             }
         }
     ],
@@ -93,6 +193,432 @@
                 ]
             },
             "representativeId": "rep_id_1"
+        },
+        {
+            "maskedPan": "987654****3456",
+            "dpan": "987654DPAN123456",
+            "status": "ACTIVE",
+            "gbl": "SMB",
+            "accountNumber": "9876543210987654",
+            "productCode": "SMB_UBC_MR_22002461_001",
+            "client": {
+                "clientId": "1238193",
+                "name": "Company Ltd.",
+                "fullName": "Limited Liability Company Company Ltd.",
+                "tin": "1234567890"
+            },
+            "productInstanceId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            "cardId": "card-002",
+            "paymentSystem": "MIR",
+            "expiryDate": "02/40",
+            "openingDate": "2023-02-01",
+            "closingDate": null,
+            "plastics": [
+                {
+                    "plasticType": "CARD",
+                    "officeDelivery": {
+                        "name": "ДО № 1 в г. Твери",
+                        "fullName": "Дополнительный офис № 1 в г. Твери Филиала №6911 Банка ВТБ 24 (закрытое акционерное общество)"
+                    },
+                    "statusLogistic": "1",
+                    "embossingLane1": "CARD HOLDER",
+                    "embossingLane2": "COMPANY NAME",
+                    "embossingLane3": "DEPARTMENT"
+                }
+            ],
+            "phone3DS": "+79854351234",
+            "officeService": {
+                "name": "ДО № 1 в г. Твери",
+                "fullName": "Дополнительный офис № 1 в г. Твери Филиала №6911 Банка ВТБ 24 (закрытое акционерное общество)"
+            },
+            "holder": {
+                "holderId": "4986439",
+                "firstName": "Пётр",
+                "middleName": "Петрович",
+                "lastName": "Петров",
+                "birthDateTime": "1985-05-15",
+                "documents": [
+                    {
+                        "number": "654321",
+                        "series": "4321",
+                        "issueName": "МВД России",
+                        "issueDate": "2015-01-01",
+                        "expirationDate": "2035-01-01",
+                        "issueCode": "4321",
+                        "typeCode": "PASSPORT",
+                        "trustFlag": true
+                    }
+                ]
+            },
+            "groupCode": "GROUP_CODE_2",
+            "activationType": "IMMEDIATELY",
+            "productInstance": {
+                "productInstanceId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+                "accounts": [
+                    {
+                        "accountNumber": "9876543210987654",
+                        "accountStatus": "ACTIVE",
+                        "isoCurrencyCode": "RUB",
+                        "contractNumber": "0191-C-567239"
+                    }
+                ]
+            },
+            "representativeId": "rep_id_2"
+        },
+        {
+            "maskedPan": "111111****1111",
+            "dpan": "111111DPAN111111",
+            "status": "ACTIVE",
+            "gbl": "SMB",
+            "accountNumber": "1111111111111111",
+            "productCode": "SMB_UBC_MR_22002461_001",
+            "client": {
+                "clientId": "1238193",
+                "name": "Company Ltd.",
+                "fullName": "Limited Liability Company Company Ltd.",
+                "tin": "1234567890"
+            },
+            "productInstanceId": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+            "cardId": "card-003",
+            "paymentSystem": "MIR",
+            "expiryDate": "03/41",
+            "openingDate": "2023-03-01",
+            "closingDate": null,
+            "plastics": [
+                {
+                    "plasticType": "CARD",
+                    "officeDelivery": {
+                        "name": "ДО № 1 в г. Твери",
+                        "fullName": "Дополнительный офис № 1 в г. Твери Филиала №6911 Банка ВТБ 24 (закрытое акционерное общество)"
+                    },
+                    "statusLogistic": "1",
+                    "embossingLane1": "CARD HOLDER",
+                    "embossingLane2": "COMPANY NAME",
+                    "embossingLane3": "DEPARTMENT"
+                }
+            ],
+            "phone3DS": "+79854351235",
+            "officeService": {
+                "name": "ДО № 1 в г. Твери",
+                "fullName": "Дополнительный офис № 1 в г. Твери Филиала №6911 Банка ВТБ 24 (закрытое акционерное общество)"
+            },
+            "holder": {
+                "holderId": "4986440",
+                "firstName": "Сергей",
+                "middleName": "Сергеевич",
+                "lastName": "Сергеев",
+                "birthDateTime": "1988-08-20",
+                "documents": [
+                    {
+                        "number": "111111",
+                        "series": "1111",
+                        "issueName": "МВД России",
+                        "issueDate": "2018-01-01",
+                        "expirationDate": "2038-01-01",
+                        "issueCode": "1111",
+                        "typeCode": "PASSPORT",
+                        "trustFlag": true
+                    }
+                ]
+            },
+            "groupCode": "GROUP_CODE_3",
+            "activationType": "IMMEDIATELY",
+            "productInstance": {
+                "productInstanceId": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+                "accounts": [
+                    {
+                        "accountNumber": "1111111111111111",
+                        "accountStatus": "ACTIVE",
+                        "isoCurrencyCode": "RUB",
+                        "contractNumber": "0191-C-567240"
+                    }
+                ]
+            },
+            "representativeId": "rep_id_3"
+        },
+        {
+            "maskedPan": "222222****2222",
+            "dpan": "222222DPAN222222",
+            "status": "ACTIVE",
+            "gbl": "SMB",
+            "accountNumber": "2222222222222222",
+            "productCode": "SMB_UBC_MR_22002461_001",
+            "client": {
+                "clientId": "9876543",
+                "name": "Other Corp.",
+                "fullName": "Limited Liability Company Other Corp.",
+                "tin": "9876543210"
+            },
+            "productInstanceId": "c3d4e5f6-a7b8-9012-cdef-123456789012",
+            "cardId": "card-004",
+            "paymentSystem": "MIR",
+            "expiryDate": "04/42",
+            "openingDate": "2023-04-01",
+            "closingDate": null,
+            "plastics": [
+                {
+                    "plasticType": "CARD",
+                    "officeDelivery": {
+                        "name": "ДО № 1 в г. Твери",
+                        "fullName": "Дополнительный офис № 1 в г. Твери Филиала №6911 Банка ВТБ 24 (закрытое акционерное общество)"
+                    },
+                    "statusLogistic": "1",
+                    "embossingLane1": "CARD HOLDER",
+                    "embossingLane2": "OTHER CORP",
+                    "embossingLane3": "DEPARTMENT"
+                }
+            ],
+            "phone3DS": "+79854351236",
+            "officeService": {
+                "name": "ДО № 1 в г. Твери",
+                "fullName": "Дополнительный офис № 1 в г. Твери Филиала №6911 Банка ВТБ 24 (закрытое акционерное общество)"
+            },
+            "holder": {
+                "holderId": "4986441",
+                "firstName": "Алексей",
+                "middleName": "Алексеевич",
+                "lastName": "Алексеев",
+                "birthDateTime": "1992-12-10",
+                "documents": [
+                    {
+                        "number": "222222",
+                        "series": "2222",
+                        "issueName": "МВД России",
+                        "issueDate": "2012-01-01",
+                        "expirationDate": "2032-01-01",
+                        "issueCode": "2222",
+                        "typeCode": "PASSPORT",
+                        "trustFlag": true
+                    }
+                ]
+            },
+            "groupCode": "GROUP_CODE_4",
+            "activationType": "IMMEDIATELY",
+            "productInstance": {
+                "productInstanceId": "c3d4e5f6-a7b8-9012-cdef-123456789012",
+                "accounts": [
+                    {
+                        "accountNumber": "2222222222222222",
+                        "accountStatus": "ACTIVE",
+                        "isoCurrencyCode": "RUB",
+                        "contractNumber": "0191-C-567241"
+                    }
+                ]
+            },
+            "representativeId": "rep_id_4"
+        },
+        {
+            "maskedPan": "333333****3333",
+            "dpan": "333333DPAN333333",
+            "status": "ACTIVE",
+            "gbl": "SMB",
+            "accountNumber": "1234567890123456",
+            "productCode": "SMB_UBC_MR_22002461_001",
+            "client": {
+                "clientId": "5555555",
+                "name": "Shared Acc LLC",
+                "fullName": "Limited Liability Company Shared Acc LLC",
+                "tin": "5555555555"
+            },
+            "productInstanceId": "d4e5f6a7-b8c9-0123-def0-234567890123",
+            "cardId": "card-005",
+            "paymentSystem": "MIR",
+            "expiryDate": "05/43",
+            "openingDate": "2023-05-01",
+            "closingDate": null,
+            "plastics": [
+                {
+                    "plasticType": "CARD",
+                    "officeDelivery": {
+                        "name": "ДО № 1 в г. Твери",
+                        "fullName": "Дополнительный офис № 1 в г. Твери Филиала №6911 Банка ВТБ 24 (закрытое акционерное общество)"
+                    },
+                    "statusLogistic": "1",
+                    "embossingLane1": "CARD HOLDER",
+                    "embossingLane2": "SHARED ACC",
+                    "embossingLane3": "DEPARTMENT"
+                }
+            ],
+            "phone3DS": "+79854351237",
+            "officeService": {
+                "name": "ДО № 1 в г. Твери",
+                "fullName": "Дополнительный офис № 1 в г. Твери Филиала №6911 Банка ВТБ 24 (закрытое акционерное общество)"
+            },
+            "holder": {
+                "holderId": "4986442",
+                "firstName": "Дмитрий",
+                "middleName": "Дмитриевич",
+                "lastName": "Дмитриев",
+                "birthDateTime": "1991-03-25",
+                "documents": [
+                    {
+                        "number": "333333",
+                        "series": "3333",
+                        "issueName": "МВД России",
+                        "issueDate": "2011-01-01",
+                        "expirationDate": "2031-01-01",
+                        "issueCode": "3333",
+                        "typeCode": "PASSPORT",
+                        "trustFlag": true
+                    }
+                ]
+            },
+            "groupCode": "GROUP_CODE_5",
+            "activationType": "IMMEDIATELY",
+            "productInstance": {
+                "productInstanceId": "d4e5f6a7-b8c9-0123-def0-234567890123",
+                "accounts": [
+                    {
+                        "accountNumber": "1234567890123456",
+                        "accountStatus": "ACTIVE",
+                        "isoCurrencyCode": "RUB",
+                        "contractNumber": "0191-C-567242"
+                    }
+                ]
+            },
+            "representativeId": "rep_id_5"
+        },
+        {
+            "maskedPan": "444444****4444",
+            "dpan": "444444DPAN444444",
+            "status": "ACTIVE",
+            "gbl": "SMB",
+            "accountNumber": "3333333333333333",
+            "productCode": "SMB_UBC_MR_22002461_001",
+            "client": {
+                "clientId": "9999999",
+                "name": "Unique Co.",
+                "fullName": "Limited Liability Company Unique Co.",
+                "tin": "6666666666"
+            },
+            "productInstanceId": "e5f6a7b8-c9d0-1234-ef01-444567890123",
+            "cardId": "card-006",
+            "paymentSystem": "MIR",
+            "expiryDate": "06/44",
+            "openingDate": "2023-06-01",
+            "closingDate": null,
+            "plastics": [
+                {
+                    "plasticType": "CARD",
+                    "officeDelivery": {
+                        "name": "ДО № 1 в г. Твери",
+                        "fullName": "Дополнительный офис № 1 в г. Твери Филиала №6911 Банка ВТБ 24 (закрытое акционерное общество)"
+                    },
+                    "statusLogistic": "1",
+                    "embossingLane1": "CARD HOLDER",
+                    "embossingLane2": "UNIQUE CO",
+                    "embossingLane3": "DEPARTMENT"
+                }
+            ],
+            "phone3DS": "+79854351238",
+            "officeService": {
+                "name": "ДО № 1 в г. Твери",
+                "fullName": "Дополнительный офис № 1 в г. Твери Филиала №6911 Банка ВТБ 24 (закрытое акционерное общество)"
+            },
+            "holder": {
+                "holderId": "4986443",
+                "firstName": "Николай",
+                "middleName": "Николаевич",
+                "lastName": "Николаев",
+                "birthDateTime": "1987-07-07",
+                "documents": [
+                    {
+                        "number": "444444",
+                        "series": "4444",
+                        "issueName": "МВД России",
+                        "issueDate": "2007-01-01",
+                        "expirationDate": "2027-01-01",
+                        "issueCode": "4444",
+                        "typeCode": "PASSPORT",
+                        "trustFlag": true
+                    }
+                ]
+            },
+            "groupCode": "GROUP_CODE_6",
+            "activationType": "IMMEDIATELY",
+            "productInstance": {
+                "productInstanceId": "e5f6a7b8-c9d0-1234-ef01-444567890123",
+                "accounts": [
+                    {
+                        "accountNumber": "3333333333333333",
+                        "accountStatus": "ACTIVE",
+                        "isoCurrencyCode": "RUB",
+                        "contractNumber": "0191-C-567243"
+                    }
+                ]
+            },
+            "representativeId": "rep_id_6"
+        },
+        {
+            "maskedPan": "888888****8888",
+            "dpan": "888888DPAN888888",
+            "status": "ACTIVE",
+            "gbl": "SMB",
+            "accountNumber": "8888888888888888",
+            "productCode": "SMB_UBC_MR_22002461_001",
+            "client": {
+                "clientId": "8888888",
+                "name": "Eights Test LLC",
+                "fullName": "Limited Liability Company Eights Test LLC",
+                "tin": "8888888888"
+            },
+            "productInstanceId": "f6a7b8c9-d0e1-2345-f012-555678901234",
+            "cardId": "card-007",
+            "paymentSystem": "MIR",
+            "expiryDate": "08/48",
+            "openingDate": "2023-08-01",
+            "closingDate": null,
+            "plastics": [
+                {
+                    "plasticType": "CARD",
+                    "officeDelivery": {
+                        "name": "ДО № 1 в г. Твери",
+                        "fullName": "Дополнительный офис № 1 в г. Твери Филиала №6911 Банка ВТБ 24 (закрытое акционерное общество)"
+                    },
+                    "statusLogistic": "1",
+                    "embossingLane1": "CARD HOLDER",
+                    "embossingLane2": "EIGHTS TEST",
+                    "embossingLane3": "DEPARTMENT"
+                }
+            ],
+            "phone3DS": "+79888888888",
+            "officeService": {
+                "name": "ДО № 1 в г. Твери",
+                "fullName": "Дополнительный офис № 1 в г. Твери Филиала №6911 Банка ВТБ 24 (закрытое акционерное общество)"
+            },
+            "holder": {
+                "holderId": "4986444",
+                "firstName": "Василий",
+                "middleName": "Васильевич",
+                "lastName": "Васильев",
+                "birthDateTime": "1980-08-08",
+                "documents": [
+                    {
+                        "number": "888888",
+                        "series": "8888",
+                        "issueName": "МВД России",
+                        "issueDate": "2000-08-08",
+                        "expirationDate": "2020-08-08",
+                        "issueCode": "8888",
+                        "typeCode": "PASSPORT",
+                        "trustFlag": true
+                    }
+                ]
+            },
+            "groupCode": "GROUP_CODE_7",
+            "activationType": "IMMEDIATELY",
+            "productInstance": {
+                "productInstanceId": "f6a7b8c9-d0e1-2345-f012-555678901234",
+                "accounts": [
+                    {
+                        "accountNumber": "8888888888888888",
+                        "accountStatus": "ACTIVE",
+                        "isoCurrencyCode": "RUB",
+                        "contractNumber": "0191-C-567244"
+                    }
+                ]
+            },
+            "representativeId": "rep_id_7"
         }
     ],
     "limits": [
@@ -100,14 +626,31 @@
             "limitId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
             "operationSelectionCode": "CODE_1",
             "operationSelection": {
-                "operationKind": ["KIND_1", "KIND_2"],
-                "terminalType": ["TYPE_1"],
-                "cardEntryMode": ["MODE_1"],
-                "authenticationMode": ["AUTH_MODE_1"],
-                "acquier": ["ACQUIER_1"],
-                "mcc": ["MCC_1"],
-                "area": ["AREA_1"],
-                "currency": ["RUB"]
+                "operationKind": [
+                    "KIND_1",
+                    "KIND_2"
+                ],
+                "terminalType": [
+                    "TYPE_1"
+                ],
+                "cardEntryMode": [
+                    "MODE_1"
+                ],
+                "authenticationMode": [
+                    "AUTH_MODE_1"
+                ],
+                "acquier": [
+                    "ACQUIER_1"
+                ],
+                "mcc": [
+                    "MCC_1"
+                ],
+                "area": [
+                    "AREA_1"
+                ],
+                "currency": [
+                    "RUB"
+                ]
             },
             "periodType": "FOREVER",
             "periodLen": 0,
@@ -130,10 +673,22 @@
             "periodLen": "2",
             "operationSelectionCode": "CASH_POS_VTB",
             "operationSelection": {
-                "operationKind": ["CASH_POS_VTB", "RETAIL_POS"],
-                "terminalType": ["Ecom", "Man"],
-                "cardEntryMode": ["ECommerce", "ECommerceIcc"],
-                "authenticationMode": ["3DS_w/o_CVV", "w/o_3DS"]
+                "operationKind": [
+                    "CASH_POS_VTB",
+                    "RETAIL_POS"
+                ],
+                "terminalType": [
+                    "Ecom",
+                    "Man"
+                ],
+                "cardEntryMode": [
+                    "ECommerce",
+                    "ECommerceIcc"
+                ],
+                "authenticationMode": [
+                    "3DS_w/o_CVV",
+                    "w/o_3DS"
+                ]
             },
             "limitTypeCode": "CASH_POS_VTB",
             "reverseType": "SUM_RESTORE_COUNT_RESTORE",
@@ -148,10 +703,22 @@
             "periodLen": "2",
             "operationSelectionCode": "CASH_POS_VTB",
             "operationSelection": {
-                "operationKind": ["CASH_POS_VTB", "RETAIL_POS"],
-                "terminalType": ["Ecom", "Man"],
-                "cardEntryMode": ["ECommerce", "ECommerceIcc"],
-                "authenticationMode": ["3DS_w/o_CVV", "w/o_3DS"]
+                "operationKind": [
+                    "CASH_POS_VTB",
+                    "RETAIL_POS"
+                ],
+                "terminalType": [
+                    "Ecom",
+                    "Man"
+                ],
+                "cardEntryMode": [
+                    "ECommerce",
+                    "ECommerceIcc"
+                ],
+                "authenticationMode": [
+                    "3DS_w/o_CVV",
+                    "w/o_3DS"
+                ]
             },
             "limitTypeCode": "CASH_POS_VTB",
             "reverseType": "SUM_RESTORE_COUNT_RESTORE",
@@ -164,9 +731,18 @@
             "sum": "123",
             "operationSelectionCode": "CASH",
             "operationSelection": {
-                "terminalType": ["Ecom", "Pos"],
-                "cardEntryMode": ["ECommerceIcc", "Fallback"],
-                "authenticationMode": ["3DS_w/o_CVV", "w/o_3DS"]
+                "terminalType": [
+                    "Ecom",
+                    "Pos"
+                ],
+                "cardEntryMode": [
+                    "ECommerceIcc",
+                    "Fallback"
+                ],
+                "authenticationMode": [
+                    "3DS_w/o_CVV",
+                    "w/o_3DS"
+                ]
             },
             "limitTypeCode": "CASH_POS_VTB",
             "comment": "tre",
@@ -179,10 +755,19 @@
             "count": "12123",
             "periodType": "SINGLE",
             "operationSelection": {
-                "operationKind": ["RETAIL_ECOM"],
-                "terminalType": ["Pos"],
-                "cardEntryMode": ["ECommerceIcc", "Fallback"],
-                "authenticationMode": ["w/o_3DS"]
+                "operationKind": [
+                    "RETAIL_ECOM"
+                ],
+                "terminalType": [
+                    "Pos"
+                ],
+                "cardEntryMode": [
+                    "ECommerceIcc",
+                    "Fallback"
+                ],
+                "authenticationMode": [
+                    "w/o_3DS"
+                ]
             },
             "limitTypeCode": "RETAIL_POS",
             "limitId": "f2n4ztwo2"
@@ -203,13 +788,30 @@
             "periodLen": "123",
             "operationSelectionCode": "CASH_POS_VTB",
             "operationSelection": {
-                "operationKind": ["CASH", "CASH_POS_VTB"],
-                "terminalType": ["Adm", "Atm"],
-                "cardEntryMode": ["BarCode", "ConsumerPresentedQrc"],
-                "authenticationMode": ["3DS_w/o_CVV"],
-                "mcc": ["9390"],
-                "area": ["643"],
-                "currency": ["932"]
+                "operationKind": [
+                    "CASH",
+                    "CASH_POS_VTB"
+                ],
+                "terminalType": [
+                    "Adm",
+                    "Atm"
+                ],
+                "cardEntryMode": [
+                    "BarCode",
+                    "ConsumerPresentedQrc"
+                ],
+                "authenticationMode": [
+                    "3DS_w/o_CVV"
+                ],
+                "mcc": [
+                    "9390"
+                ],
+                "area": [
+                    "643"
+                ],
+                "currency": [
+                    "932"
+                ]
             },
             "comment": "ewqewq",
             "limitId": "2y1289s6e"
@@ -224,13 +826,27 @@
             "periodLen": "123",
             "operationSelectionCode": "CASH_ATM_POS",
             "operationSelection": {
-                "operationKind": ["CASH"],
-                "terminalType": ["Adm"],
-                "cardEntryMode": ["BarCode"],
-                "authenticationMode": ["3DS_w/o_CVV"],
-                "mcc": ["9390"],
-                "area": ["643"],
-                "currency": ["932"]
+                "operationKind": [
+                    "CASH"
+                ],
+                "terminalType": [
+                    "Adm"
+                ],
+                "cardEntryMode": [
+                    "BarCode"
+                ],
+                "authenticationMode": [
+                    "3DS_w/o_CVV"
+                ],
+                "mcc": [
+                    "9390"
+                ],
+                "area": [
+                    "643"
+                ],
+                "currency": [
+                    "932"
+                ]
             },
             "comment": "31321",
             "limitId": "gu1gy5zsg"
@@ -245,13 +861,27 @@
             "periodLen": "123",
             "operationSelectionCode": "CASH",
             "operationSelection": {
-                "operationKind": ["CASH_ATM_POS"],
-                "terminalType": ["Adm"],
-                "cardEntryMode": ["BarCode"],
-                "authenticationMode": ["3DS_w/o_CVV"],
-                "mcc": ["9390"],
-                "area": ["643"],
-                "currency": ["932"]
+                "operationKind": [
+                    "CASH_ATM_POS"
+                ],
+                "terminalType": [
+                    "Adm"
+                ],
+                "cardEntryMode": [
+                    "BarCode"
+                ],
+                "authenticationMode": [
+                    "3DS_w/o_CVV"
+                ],
+                "mcc": [
+                    "9390"
+                ],
+                "area": [
+                    "643"
+                ],
+                "currency": [
+                    "932"
+                ]
             },
             "comment": "31231312",
             "limitId": "6jjudexzn"
@@ -267,10 +897,14 @@
         "cardId": "b74c2d3d-989b-43be-9fcf-6feae1d53222",
         "operationSelectionCode": "CODE_1",
         "operationSelection": {
-            "operationKind": ["SUSPICIOUS_MCC"],
+            "operationKind": [
+                "SUSPICIOUS_MCC"
+            ],
             "terminalType": [],
             "cardEntryMode": [],
-            "authenticationMode": ["w/o_3DS"],
+            "authenticationMode": [
+                "w/o_3DS"
+            ],
             "acquirer": [],
             "mcc": [],
             "area": [],
@@ -494,7 +1128,6 @@
                 "cbDate": "01.07.1995",
                 "ceDate": "30.06.2001"
             },
-
             {
                 "isActive": true,
                 "version": 16,
@@ -547,7 +1180,6 @@
                 "cbDate": "01.07.1995",
                 "ceDate": "31.12.2002"
             },
-
             {
                 "isActive": true,
                 "version": 6,

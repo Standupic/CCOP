@@ -10,30 +10,30 @@
  * Терминальное устройство (POS, ATM) на котором произошла транзакция
  */
 export interface IncomingMessageTerminalDto {
-    /**
-     * Наименование владельца терминала
-     * @maxLength 255
-     */
-    merchantName?: string;
-    /**
-     * Страна эквайера
-     * @maxLength 255
-     */
-    acquirerCountry?: string;
-    /**
-     * Ссылочный идентификатор (имя) терминала
-     * @maxLength 255
-     */
-    name?: string;
-    /**
-     * Тип терминала
-     * @maxLength 255
-     */
-    type?: string;
-    /**
-     * Код деятельности торговой точки присвоенный терминалу
-     * @minimum -2147483000
-     * @maximum 2147483000
-     */
-    mcc?: number;
+  /**
+   * Наименование владельца терминала
+   * @maxLength 255
+   */
+  merchantName?: string;
+  /**
+   * Страна эквайера
+   * @maxLength 255
+   */
+  acquirerCountry?: string;
+  /**
+   * Ссылочный идентификатор (имя) терминала
+   * @maxLength 255
+   */
+  name?: string;
+  /**
+   * Тип терминала
+   * @maxLength 255
+   */
+  type?: string;
+  /**
+   * Код деятельности торговой точки присвоенный терминалу
+   * @minimum -2147483000
+   * @maximum 2147483000
+   */
+  mcc?: number;
 }

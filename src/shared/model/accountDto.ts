@@ -10,24 +10,24 @@
  * Данные о счете
  */
 export interface AccountDto {
-    /**
-     * Номер счета
-     * @maxLength 20
-     */
-    accountNumber: string;
-    /**
-     * Статус счета
-     * @maxLength 255
-     */
-    accountStatus?: string;
-    /**
-     * Цифровой код валюты
-     * @maxLength 255
-     */
-    isoCurrencyCode: string;
-    /**
-     * Номер договора, в рамках которого открыт счет
-     * @maxLength 255
-     */
-    contractNumber?: string;
+  /**
+   * Номер счета
+   * @maxLength 20
+   */
+  accountNumber: string;
+  /**
+   * Статус счета
+   * @maxLength 255
+   */
+  accountStatus?: string;
+  /**
+   * Цифровой код валюты
+   * @maxLength 255
+   */
+  isoCurrencyCode: string;
+  /**
+   * Номер договора, в рамках которого открыт счет
+   * @maxLength 255
+   */
+  contractNumber?: string;
 }

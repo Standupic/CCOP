@@ -9,11 +9,13 @@
 /**
  * Действия со счетчиками лимитов при возвратной операции
  */
-export type LimitReverseTypeEnum = (typeof LimitReverseTypeEnum)[keyof typeof LimitReverseTypeEnum];
+export type LimitReverseTypeEnum = typeof LimitReverseTypeEnum[keyof typeof LimitReverseTypeEnum];
 
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const LimitReverseTypeEnum = {
-    NO_RESTORE: 'NO_RESTORE',
-    SUM_RESTORE: 'SUM_RESTORE',
-    SUM_RESTORE_COUNT_RESTORE: 'SUM_RESTORE_COUNT_RESTORE',
-    SUM_RESTORE_COUNT_INCREASE: 'SUM_RESTORE_COUNT_INCREASE',
+  NO_RESTORE: 'NO_RESTORE',
+  SUM_RESTORE: 'SUM_RESTORE',
+  SUM_RESTORE_COUNT_RESTORE: 'SUM_RESTORE_COUNT_RESTORE',
+  SUM_RESTORE_COUNT_INCREASE: 'SUM_RESTORE_COUNT_INCREASE',
 } as const;

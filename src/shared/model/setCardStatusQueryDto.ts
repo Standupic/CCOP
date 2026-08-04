@@ -8,11 +8,11 @@
 import type { CardStatusEnum } from './cardStatusEnum';
 
 export interface SetCardStatusQueryDto {
-    oldStatus?: CardStatusEnum;
-    status: CardStatusEnum;
-    /**
-     * Основание изменения параметров (заполняется сотрудником вручную)
-     * @maxLength 255
-     */
-    comment?: string;
+  oldStatus?: CardStatusEnum;
+  status: CardStatusEnum;
+  /**
+   * Основание изменения параметров (заполняется сотрудником вручную)
+   * @maxLength 255
+   */
+  comment?: string;
 }

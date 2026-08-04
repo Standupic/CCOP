@@ -10,9 +10,9 @@
  * Успешный ответ
  */
 export interface ReversalExecuteResultDto {
-    /**
-     * Идентификатор операции, к которой добавили Комментарий
-     * @maxLength 255
-     */
-    operationId?: string;
+  /**
+   * Идентификатор операции, к которой добавили Комментарий
+   * @maxLength 255
+   */
+  operationId?: string;
 }

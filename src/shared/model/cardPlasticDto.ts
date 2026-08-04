@@ -5,33 +5,33 @@
  * Спецификация API для взаимодействия с СУБО Администрирования карточных операций ЮЛ
  * OpenAPI spec version: 1.2.0
  */
-import type { OfficeDto } from './officeDto';
 import type { PlasticTypeEnum } from './plasticTypeEnum';
+import type { OfficeDto } from './officeDto';
 
 /**
  * Данные о физическом пластике
  */
 export interface CardPlasticDto {
-    plasticType: PlasticTypeEnum;
-    officeDelivery?: OfficeDto;
-    /**
-     * Логистический статус карты
-     * @maxLength 255
-     */
-    statusLogistic?: string;
-    /**
-     * Эмбоссированая строка (1)
-     * @maxLength 255
-     */
-    embossingLane1?: string;
-    /**
-     * Эмбоссированая строка (2)
-     * @maxLength 255
-     */
-    embossingLane2?: string;
-    /**
-     * Эмбоссированая строка (3)
-     * @maxLength 255
-     */
-    embossingLane3?: string;
+  plasticType: PlasticTypeEnum;
+  officeDelivery?: OfficeDto;
+  /**
+   * Логистический статус карты
+   * @maxLength 255
+   */
+  statusLogistic?: string;
+  /**
+   * Эмбоссированая строка (1)
+   * @maxLength 255
+   */
+  embossingLane1?: string;
+  /**
+   * Эмбоссированая строка (2)
+   * @maxLength 255
+   */
+  embossingLane2?: string;
+  /**
+   * Эмбоссированая строка (3)
+   * @maxLength 255
+   */
+  embossingLane3?: string;
 }

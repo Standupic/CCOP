@@ -660,10 +660,9 @@ components:
       type: object
       additionalProperties: false
       properties:
-        pan:
+        encryptedPan:
           type: string
-          pattern: ^\d{16}$
-          description: Полный номер карты
+          description: PAN, зашифрованный 2048-битным публичным ключом с использованием RSA в Base64
         dpan:
           type: string
           maxLength: 16
@@ -672,6 +671,16 @@ components:
           type: string
           pattern: ^\d{16}$
           description: Маскированный полный номер карты
+        tin:
+          type: string
+          maxLength: 12
+          pattern: ^\d{12}$
+          description: ИНН клиента
+        accountNumber:
+          type: string
+          pattern: ^\d{20}$
+          maxLength: 20
+          description: Номер счета
 
     CardSearchResultDto:
       type: object
@@ -1599,10 +1608,9 @@ components:
           type: string
           maxLength: 255
           description: Идентификатор карты
-        pan:
+        encryptedPan:
           type: string
-          pattern: ^\d{16}$
-          description: Полный номер карты
+          description: PAN, зашифрованный 2048-битным публичным ключом с использованием RSA в Base64
         dpan:
           type: string
           description: Токенизированный номер карты
@@ -2437,6 +2445,9 @@ components:
       properties:
         user:
           $ref: '#/components/schemas/FormsUserDto'
+        publicKey:
+          type: string
+          description: 2048-битный публичный ключ RSA для шифрования PAN
     FormsUserDto:
       type: object
       additionalProperties: false

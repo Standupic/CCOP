@@ -3,7 +3,6 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNotifications } from '@vtb-ermo/notifications';
 
 import type { SetCardStatusQueryDto } from '../model';
-import { useCardSearchStore } from '../store/useCardSearchStore';
 import { apiClient } from './client';
 import { QUERY_KEYS } from './config';
 
@@ -21,7 +20,6 @@ const useChangeCardStatus = ({
 }: UseChangeCardStatusProps): UseMutationResult<null, unknown, MutationFnProps, unknown> => {
     const queryClient = useQueryClient();
     const { publish } = useNotifications();
-    const cardNum = useCardSearchStore((state) => state.cardNum);
     const query = useMutation({
         mutationFn: ({ cardId, body }: MutationFnProps) => {
             return apiClient.changeCardStatus(cardId, body);
@@ -33,7 +31,7 @@ const useChangeCardStatus = ({
                 type: 'SUCCESS',
             });
             await Promise.all([
-                queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.CARDS_SEARCH, cardNum], refetchType: 'all' }),
+                queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.CARDS_SEARCH], refetchType: 'all' }),
                 queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.CARD_DETAILS], refetchType: 'all' }),
             ]);
             callbackFn();

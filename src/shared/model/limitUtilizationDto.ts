@@ -10,18 +10,18 @@
  * Данные по расходованию лимита
  */
 export interface LimitUtilizationDto {
-    /**
-     * Израсходованная сумма лимита
-     * @minimum -999999999999999
-     * @maximum 999999999999999
-     */
-    utilizationSum?: number;
-    /**
-     * Израсходованное количество операций
-     * @minimum 0
-     * @maximum 2147483000
-     */
-    utilizationCount?: number;
-    /** Дата последнего изменения счетчика лимитов */
-    dateModify: string;
+  /**
+   * Израсходованная сумма лимита
+   * @minimum -999999999999999
+   * @maximum 999999999999999
+   */
+  utilizationSum?: number;
+  /**
+   * Израсходованное количество операций
+   * @minimum 0
+   * @maximum 2147483000
+   */
+  utilizationCount?: number;
+  /** Дата последнего изменения счетчика лимитов */
+  dateModify: string;
 }

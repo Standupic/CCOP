@@ -7,28 +7,28 @@
  */
 
 export interface PaginationDto {
-    /**
-     * Текущий номер страницы
-     * @minimum 1
-     * @maximum 1000
-     */
-    pageNumber: number;
-    /**
-     * Количество элементов, выводимых на странице
-     * @minimum 1
-     * @maximum 1000
-     */
-    pageSize: number;
-    /**
-     * Общее количество элементов (передается только в ответе от сервиса)
-     * @minimum 0
-     * @maximum 2147483000
-     */
-    totalItems?: number;
-    /**
-     * Общее количество страниц (передается только в ответе от сервиса)
-     * @minimum 0
-     * @maximum 1000
-     */
-    totalPages?: number;
+  /**
+   * Текущий номер страницы
+   * @minimum 1
+   * @maximum 1000
+   */
+  pageNumber: number;
+  /**
+   * Количество элементов, выводимых на странице
+   * @minimum 1
+   * @maximum 1000
+   */
+  pageSize: number;
+  /**
+   * Общее количество элементов (передается только в ответе от сервиса)
+   * @minimum 0
+   * @maximum 2147483000
+   */
+  totalItems?: number;
+  /**
+   * Общее количество страниц (передается только в ответе от сервиса)
+   * @minimum 0
+   * @maximum 1000
+   */
+  totalPages?: number;
 }

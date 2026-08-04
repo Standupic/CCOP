@@ -257,5 +257,5 @@ storybook-static
 **/*.*~
 **/*.tmp
 
-# Orval generated client
-\ccop-m131-lan-hms-bff
+# Orval generated client stubs (DTOs live in src/shared/model)
+src/shared/ccop-m131-lan-hms-bff

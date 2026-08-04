@@ -12,11 +12,8 @@ export interface OperationFilterDto {
      * @maxLength 255
      */
     cardId?: string;
-    /**
-     * Полный номер карты
-     * @pattern ^\d{16}$
-     */
-    pan?: string;
+    /** PAN, зашифрованный 2048-битным публичным ключом с использованием RSA в Base64 */
+    encryptedPan?: string;
     /** Токенизированный номер карты */
     dpan?: string;
     /**

@@ -9,11 +9,13 @@
 /**
  * Способ активации карты
  */
-export type ActivationTypeEnum = (typeof ActivationTypeEnum)[keyof typeof ActivationTypeEnum];
+export type ActivationTypeEnum = typeof ActivationTypeEnum[keyof typeof ActivationTypeEnum];
 
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const ActivationTypeEnum = {
-    IMMEDIATELY: 'IMMEDIATELY',
-    BY_ACTION: 'BY_ACTION',
-    BY_REQUEST: 'BY_REQUEST',
-    BY_ACTION_OR_REQUEST: 'BY_ACTION_OR_REQUEST',
+  IMMEDIATELY: 'IMMEDIATELY',
+  BY_ACTION: 'BY_ACTION',
+  BY_REQUEST: 'BY_REQUEST',
+  BY_ACTION_OR_REQUEST: 'BY_ACTION_OR_REQUEST',
 } as const;

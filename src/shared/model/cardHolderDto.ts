@@ -11,34 +11,34 @@ import type { CardHolderDocumentDto } from './cardHolderDocumentDto';
  * Данные о держателе карты (физическом лице, владельце пластика)
  */
 export interface CardHolderDto {
-    /**
-     * Идентификатор держателя карты (mdmId)
-     * @maxLength 255
-     */
-    holderId: string;
-    /**
-     * Имя держателя
-     * @maxLength 255
-     */
-    firstName: string;
-    /**
-     * Отчество держателя
-     * @maxLength 255
-     */
-    middleName?: string;
-    /**
-     * Фамилия держателя
-     * @maxLength 255
-     */
-    lastName: string;
-    /**
-     * Дата рождения
-     * @maxLength 255
-     */
-    birthDateTime?: string;
-    /**
-     * Набор документов держателя
-     * @maxItems 1000
-     */
-    documents?: CardHolderDocumentDto[];
+  /**
+   * Идентификатор держателя карты (mdmId)
+   * @maxLength 255
+   */
+  holderId: string;
+  /**
+   * Имя держателя
+   * @maxLength 255
+   */
+  firstName: string;
+  /**
+   * Отчество держателя
+   * @maxLength 255
+   */
+  middleName?: string;
+  /**
+   * Фамилия держателя
+   * @maxLength 255
+   */
+  lastName: string;
+  /**
+   * Дата рождения
+   * @maxLength 255
+   */
+  birthDateTime?: string;
+  /**
+   * Набор документов держателя
+   * @maxItems 1000
+   */
+  documents?: CardHolderDocumentDto[];
 }

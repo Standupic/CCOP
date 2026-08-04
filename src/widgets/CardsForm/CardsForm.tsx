@@ -1,19 +1,21 @@
-import { SystemSearchOutline } from '@admiral-ds/icons';
 import type { InputFieldProps } from '@admiral-ds/react-ui';
-import { Button } from '@admiral-ds/react-ui';
-import React, { useEffect } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import React, { useEffect, useMemo } from 'react';
 import type { SubmitHandler, UseControllerProps } from 'react-hook-form';
 import { useController, useForm } from 'react-hook-form';
-import { useCardSearchStore } from 'src/shared/store/useCardSearchStore';
+import { defaultCardsFilter, useCardSearchStore } from 'src/shared/store/useCardSearchStore';
 import { luhnCheck } from 'src/shared/utils/validationUtils';
 
+import { QUERY_KEYS } from '~/shared/api/config';
 import { useCardsSearch } from '~/shared/api/useCardsSearch';
-import { WrInputField } from '~/shared/ui/AdmiralWrappers';
+import { WrButton, WrInputField } from '~/shared/ui/AdmiralWrappers';
 
 import * as Styles from './CardsForm.styles';
 
 interface CardSearchInputs {
-    cardNum: string;
+    dpan: string;
+    tin: string;
+    accountNumber: string;
 }
 
 const CardInputField = (props: InputFieldProps & UseControllerProps<CardSearchInputs>) => {
@@ -31,31 +33,51 @@ const CardInputField = (props: InputFieldProps & UseControllerProps<CardSearchIn
 };
 
 export function CardsForm(): JSX.Element {
-    const { handleSubmit, control, setValue, getValues } = useForm<CardSearchInputs>({
-        defaultValues: { cardNum: '' },
+    const queryClient = useQueryClient();
+
+    const [setFilter, setSearchEnabled, resetPagination, resetFilter] = useCardSearchStore((state) => [
+        state.setFilter,
+        state.setSearchEnabled,
+        state.resetPagination,
+        state.resetFilter,
+    ]);
+
+    const { handleSubmit, control, setValue, getValues, reset, watch, formState } = useForm<CardSearchInputs>({
+        defaultValues: defaultCardsFilter,
         mode: 'onChange',
     });
 
-    const setCardNum = useCardSearchStore((state) => state.setCardNum);
     const { data, isFetching } = useCardsSearch();
 
-    const onSubmit: SubmitHandler<CardSearchInputs> = (data) => {
-        setCardNum(data.cardNum);
+    const pan = watch('dpan') ?? '';
+    const tin = watch('tin') ?? '';
+    const accountNumber = watch('accountNumber') ?? '';
+
+    const hasAnyField = useMemo(() => {
+        return pan.length > 0 || tin.length > 0 || accountNumber.length > 0;
+    }, [pan, tin, accountNumber]);
+
+    const isSubmitDisabled = !hasAnyField || !formState.isValid || isFetching;
+
+    const onSubmit: SubmitHandler<CardSearchInputs> = (formData) => {
+        setFilter({
+            dpan: formData.dpan || '',
+            tin: formData.tin || '',
+            accountNumber: formData.accountNumber || '',
+        });
+        resetPagination();
+        setSearchEnabled(true);
     };
 
-    /**
-     * Эффект необходим для скрытия не шифрованного номера карты
-     * путем установки значения поля 'cardNum' на основе данных из пропса 'data'.
-     * Если значение 'cardNum' не является числом и пропс 'data' содержит элементы,
-     * то устанавливает значение 'cardNum' равным dpan первого элемента массива items.
-     *
-     * @param {Object} data - Объект с данными, содержащий массив items.
-     * @param {Function} getValues - Функция для получения значений полей формы.
-     * @param {Function} setValue - Функция для установки значения поля формы.
-     */
+    const onReset = () => {
+        resetFilter();
+        reset(defaultCardsFilter);
+        queryClient.removeQueries({ queryKey: [QUERY_KEYS.CARDS_SEARCH] });
+    };
+
     useEffect(() => {
-        if (/^\d+$/.test(getValues('cardNum')) && data && data.itemsList.length > 0 && data.itemsList[0].dpan) {
-            setValue('cardNum', data.itemsList[0].dpan);
+        if (/^\d+$/.test(getValues('dpan') || '') && data && data.itemsList.length > 0 && data.itemsList[0].dpan) {
+            setValue('dpan', data.itemsList[0].dpan);
         }
     }, [data, getValues, setValue]);
 
@@ -67,33 +89,78 @@ export function CardsForm(): JSX.Element {
                         disabled={isFetching}
                         style={{ width: 320 }}
                         dimension='s'
-                        label='Номер карты / Dpan'
                         required
-                        name='cardNum'
+                        label='Номер карты / Dpan'
+                        name='dpan'
                         control={control}
+                        placeholder='Введите значение'
                         maxLength={16}
                         rules={{
-                            required: { value: true, message: 'Поле обязательное' },
-                            minLength: { value: 16, message: 'Номер карты - 16 символов' },
                             validate: {
-                                luhnAlgo: (val) => {
+                                pan: (val) => {
+                                    if (!val || val.length === 0) return true;
+                                    if (val.length !== 16) return 'Номер карты - 16 символов';
                                     if (/^\d+$/.test(val)) {
                                         return luhnCheck(val) || 'Некорректный номер карты';
                                     }
-                                    return true;
+                                    return /^[a-zA-Z0-9]{16}$/.test(val) || 'Использованы некорректные символы';
                                 },
                             },
                         }}
                     />
-                    <Button
-                        style={{ marginTop: '24px' }}
-                        dimension='s'
-                        type='submit'
-                        iconStart={<SystemSearchOutline />}
-                        displayAsSquare
+                    <CardInputField
                         disabled={isFetching}
+                        style={{ width: 320 }}
+                        dimension='s'
+                        label='ИНН'
+                        placeholder='Введите значение'
+                        name='tin'
+                        required
+                        control={control}
+                        maxLength={10}
+                        rules={{
+                            validate: {
+                                tin: (val) => {
+                                    if (!val || val.length === 0) return true;
+                                    return /^\d{10}$/.test(val) || 'ИНН - 10 цифр';
+                                },
+                            },
+                        }}
+                    />
+                    <CardInputField
+                        disabled={isFetching}
+                        style={{ width: 320 }}
+                        dimension='s'
+                        label='Номер счета'
+                        required
+                        placeholder='Введите значение'
+                        name='accountNumber'
+                        control={control}
+                        maxLength={16}
+                        rules={{
+                            validate: {
+                                accountNumber: (val) => {
+                                    if (!val || val.length === 0) return true;
+                                    return /^\d{16}$/.test(val) || 'Номер счета - 16 цифр';
+                                },
+                            },
+                        }}
                     />
                 </Styles.FormContent>
+                <Styles.ButtonsRow>
+                    <WrButton dimension='m' type='submit' disabled={isSubmitDisabled}>
+                        Найти
+                    </WrButton>
+                    <WrButton
+                        onClick={onReset}
+                        appearance='secondary'
+                        dimension='m'
+                        type='button'
+                        disabled={isFetching}
+                    >
+                        Сбросить
+                    </WrButton>
+                </Styles.ButtonsRow>
             </form>
         </Styles.Container>
     );

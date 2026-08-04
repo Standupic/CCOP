@@ -10,44 +10,44 @@
  * Селектор типа операции
  */
 export interface LimitOperationSelectionDto {
-    /**
-     * Тип операции
-     * @maxItems 1000
-     */
-    operationKind?: string[];
-    /**
-     * Тип терминала, используемого при авторизации
-     * @maxItems 1000
-     */
-    terminalType?: string[];
-    /**
-     * Способ предъявления карты
-     * @maxItems 1000
-     */
-    cardEntryMode?: string[];
-    /**
-     * Способ аутентификации
-     * @maxItems 1000
-     */
-    authenticationMode?: string[];
-    /**
-     * Эквайер
-     * @maxItems 1000
-     */
-    acquirer?: string[];
-    /**
-     * Разрешенный код MCC
-     * @maxItems 1000
-     */
-    mcc?: string[];
-    /**
-     * Регион, в котором выполняется авторизация операции
-     * @maxItems 1000
-     */
-    area?: string[];
-    /**
-     * Валюта транзакции
-     * @maxItems 1000
-     */
-    currency?: string[];
+  /**
+   * Тип операции
+   * @maxItems 1000
+   */
+  operationKind?: string[];
+  /**
+   * Тип терминала, используемого при авторизации
+   * @maxItems 1000
+   */
+  terminalType?: string[];
+  /**
+   * Способ предъявления карты
+   * @maxItems 1000
+   */
+  cardEntryMode?: string[];
+  /**
+   * Способ аутентификации
+   * @maxItems 1000
+   */
+  authenticationMode?: string[];
+  /**
+   * Эквайер
+   * @maxItems 1000
+   */
+  acquirer?: string[];
+  /**
+   * Разрешенный код MCC
+   * @maxItems 1000
+   */
+  mcc?: string[];
+  /**
+   * Регион, в котором выполняется авторизация операции
+   * @maxItems 1000
+   */
+  area?: string[];
+  /**
+   * Валюта транзакции
+   * @maxItems 1000
+   */
+  currency?: string[];
 }

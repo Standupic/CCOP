@@ -7,14 +7,14 @@
  */
 
 export interface TaskDto {
-    /**
-     * Идентификатор задания
-     * @maxLength 255
-     */
-    id?: string;
-    /**
-     * Публикуемый статус задания
-     * @maxLength 255
-     */
-    status: string;
+  /**
+   * Идентификатор задания
+   * @maxLength 255
+   */
+  id?: string;
+  /**
+   * Публикуемый статус задания
+   * @maxLength 255
+   */
+  status: string;
 }

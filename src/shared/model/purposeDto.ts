@@ -10,9 +10,9 @@
  * Назначение платежа
  */
 export interface PurposeDto {
-    /**
-     * Элемент объекта
-     * @maxLength 255
-     */
-    description: string;
+  /**
+   * Элемент объекта
+   * @maxLength 255
+   */
+  description: string;
 }

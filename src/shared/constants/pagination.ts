@@ -1,3 +1,3 @@
 import type { PaginationDto } from '../model';
 
-export const defaultPagination: PaginationDto = { pageNumber: 1, pageSize: 10 };
+export const defaultPagination: PaginationDto = { pageNumber: 1, pageSize: 2 };

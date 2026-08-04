@@ -5,70 +5,70 @@
  * Спецификация API для взаимодействия с СУБО Администрирования карточных операций ЮЛ
  * OpenAPI spec version: 1.2.0
  */
-import type { LimitLevelEnum } from './limitLevelEnum';
-import type { LimitPeriodTypeEnum } from './limitPeriodTypeEnum';
 import type { LimitStatusEnum } from './limitStatusEnum';
+import type { LimitPeriodTypeEnum } from './limitPeriodTypeEnum';
+import type { LimitLevelEnum } from './limitLevelEnum';
 import type { SourceInfoEnum } from './sourceInfoEnum';
 
 export interface LimitFilterDto {
-    /**
-     * Идентификатор клиента
-     * @maxLength 255
-     */
-    clientId?: string;
-    /**
-     * Идентификатор счета
-     * @maxLength 255
-     */
-    productInstanceId?: string;
-    /**
-     * Идентификатор группы карт
-     * @maxLength 255
-     */
-    groupCode?: string;
-    /**
-     * Идентификатор держателя
-     * @maxLength 255
-     */
-    holderId?: string;
-    /**
-     * Идентификатор представителя
-     * @maxLength 255
-     */
-    representativeId?: string;
-    /**
-     * Идентификатор карты
-     * @maxLength 255
-     */
-    cardId: string;
-    /**
-     * Диапазон статусов для фильтра
-     * @minItems 0
-     * @maxItems 20
-     */
-    statuses?: LimitStatusEnum[];
-    /**
-     * Диапазон периодов расчета для фильтра
-     * @minItems 0
-     * @maxItems 20
-     */
-    periodTypes?: LimitPeriodTypeEnum[];
-    /**
-     * Диапазон уровней применения лимита для фильтра
-     * @minItems 0
-     * @maxItems 20
-     */
-    levels?: LimitLevelEnum[];
-    /**
-     * Диапазон источников данных для фильтра
-     * @minItems 0
-     * @maxItems 20
-     */
-    sourcesInfo?: SourceInfoEnum[];
-    /**
-     * Диапазон кодов предопределенного селектора типа операции для фильтра
-     * @minItems 0
-     * @maxItems 20
-     */
-    operationSelectionCodes?: string[];
+  /**
+   * Идентификатор клиента
+   * @maxLength 255
+   */
+  clientId?: string;
+  /**
+   * Идентификатор счета
+   * @maxLength 255
+   */
+  productInstanceId?: string;
+  /**
+   * Идентификатор группы карт
+   * @maxLength 255
+   */
+  groupCode?: string;
+  /**
+   * Идентификатор держателя
+   * @maxLength 255
+   */
+  holderId?: string;
+  /**
+   * Идентификатор представителя
+   * @maxLength 255
+   */
+  representativeId?: string;
+  /**
+   * Идентификатор карты
+   * @maxLength 255
+   */
+  cardId: string;
+  /**
+   * Диапазон статусов для фильтра
+   * @minItems 0
+   * @maxItems 20
+   */
+  statuses?: LimitStatusEnum[];
+  /**
+   * Диапазон периодов расчета для фильтра
+   * @minItems 0
+   * @maxItems 20
+   */
+  periodTypes?: LimitPeriodTypeEnum[];
+  /**
+   * Диапазон уровней применения лимита для фильтра
+   * @minItems 0
+   * @maxItems 20
+   */
+  levels?: LimitLevelEnum[];
+  /**
+   * Диапазон источников данных для фильтра
+   * @minItems 0
+   * @maxItems 20
+   */
+  sourcesInfo?: SourceInfoEnum[];
+  /**
+   * Диапазон кодов предопределенного селектора типа операции для фильтра
+   * @minItems 0
+   * @maxItems 20
+   */
+  operationSelectionCodes?: string[];
 }

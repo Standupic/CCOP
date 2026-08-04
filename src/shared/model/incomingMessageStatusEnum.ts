@@ -9,12 +9,14 @@
 /**
  * Статус входящего финансового сообщения карточной операции клиента ЮЛ
  */
-export type IncomingMessageStatusEnum = (typeof IncomingMessageStatusEnum)[keyof typeof IncomingMessageStatusEnum];
+export type IncomingMessageStatusEnum = typeof IncomingMessageStatusEnum[keyof typeof IncomingMessageStatusEnum];
 
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const IncomingMessageStatusEnum = {
-    APPROVED: 'APPROVED',
-    PROCESSING: 'PROCESSING',
-    RECEIVED: 'RECEIVED',
-    REJECTED: 'REJECTED',
-    SYSTEM_ERROR: 'SYSTEM_ERROR',
+  APPROVED: 'APPROVED',
+  PROCESSING: 'PROCESSING',
+  RECEIVED: 'RECEIVED',
+  REJECTED: 'REJECTED',
+  SYSTEM_ERROR: 'SYSTEM_ERROR',
 } as const;

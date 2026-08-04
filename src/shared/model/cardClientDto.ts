@@ -10,24 +10,24 @@
  * Данные о клиенте (юридическом лице, владельце счета)
  */
 export interface CardClientDto {
-    /**
-     * Идентификатор клиента (mdmId)
-     * @maxLength 255
-     */
-    clientId?: string;
-    /**
-     * Наименование клиента
-     * @maxLength 255
-     */
-    name: string;
-    /**
-     * Полное наименование клиента
-     * @maxLength 255
-     */
-    fullName: string;
-    /**
-     * ИНН клиента
-     * @maxLength 255
-     */
-    tin: string;
+  /**
+   * Идентификатор клиента (mdmId)
+   * @maxLength 255
+   */
+  clientId?: string;
+  /**
+   * Наименование клиента
+   * @maxLength 255
+   */
+  name: string;
+  /**
+   * Полное наименование клиента
+   * @maxLength 255
+   */
+  fullName: string;
+  /**
+   * ИНН клиента
+   * @maxLength 255
+   */
+  tin: string;
 }

@@ -42,7 +42,7 @@ export const OperationsForm = (): JSX.Element => {
 
     const onReset = () => {
         operationsFilterStoreReset();
-        reset({ accountNumber: '', arn: '', authorizationCode: '', period: '', pan: '', rrn: '' });
+        reset({ accountNumber: '', arn: '', authorizationCode: '', period: '', dpan: '', rrn: '' });
         queryClient.removeQueries([QUERY_KEYS.OPERATIONS]);
     };
 
@@ -75,9 +75,9 @@ export const OperationsForm = (): JSX.Element => {
     }, [watchWrapper('accountNumber'), bottomFieldsNotFilled]);
 
     const isAccNumRequired = useMemo(() => {
-        return watchWrapper('pan').length === 0 && bottomFieldsNotFilled;
+        return watchWrapper('dpan').length === 0 && bottomFieldsNotFilled;
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [watchWrapper('pan'), bottomFieldsNotFilled]);
+    }, [watchWrapper('dpan'), bottomFieldsNotFilled]);
 
     /**
      * Эффект необходим для скрытия не шифрованного номера карты
@@ -90,12 +90,12 @@ export const OperationsForm = (): JSX.Element => {
      * @param {Function} setValue - Функция для установки значения поля формы.
      */
     useEffect(() => {
-        const pan = getValues('pan') ?? '';
+        const pan = getValues('dpan') ?? '';
         if (pan.length > 0 && /^\d+$/.test(pan) && data && data.itemsList.length > 0) {
             if (data.itemsList[0].dpan) {
-                setFilterField('pan', data.itemsList[0].dpan);
+                setFilterField('dpan', data.itemsList[0].dpan);
             }
-            setValue('pan', data.itemsList[0].dpan);
+            setValue('dpan', data.itemsList[0].dpan);
         }
     }, [data, getValues, setFilterField, setValue, searchEnabled]);
 
@@ -104,9 +104,9 @@ export const OperationsForm = (): JSX.Element => {
             <Styles.Container>
                 <Styles.Row>
                     <Controller
-                        name='pan'
+                        name='dpan'
                         control={control}
-                        defaultValue={operationsFilterStore.pan}
+                        defaultValue={operationsFilterStore.dpan}
                         disabled={isFetching || watchWrapper('accountNumber').length > 0}
                         rules={{
                             minLength: { value: 16, message: 'Номер карты - 16 символов' },
@@ -150,7 +150,7 @@ export const OperationsForm = (): JSX.Element => {
                     <Controller
                         name='accountNumber'
                         control={control}
-                        disabled={isFetching || watchWrapper('pan').length > 0}
+                        disabled={isFetching || watchWrapper('dpan').length > 0}
                         defaultValue={operationsFilterStore.accountNumber}
                         rules={{
                             minLength: { value: 20, message: 'Номер счета - 20 символов' },

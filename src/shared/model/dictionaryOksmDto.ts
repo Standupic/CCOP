@@ -10,30 +10,30 @@
  * Элемент справочника стран мира (OKSM)
  */
 export interface DictionaryOksmDto {
-    /** Статус актуальности данной записи */
-    isActive: boolean;
-    /** Версия данной записи */
-    version: number;
-    /** Дата и время изменения записи (в UTC, формат ISO 8601) */
-    upDate: string;
-    /**
-     * Код страны
-     * @maxLength 255
-     */
-    value: string;
-    /**
-     * Наименование страны
-     * @maxLength 255
-     */
-    name?: string;
-    /**
-     * Двухбуквенный код страны (alpha-2)
-     * @maxLength 255
-     */
-    alphaTwo?: string;
-    /**
-     * Трехбуквенный код страны (alpha-3)
-     * @maxLength 255
-     */
-    alphaThree?: string;
+  /** Статус актуальности данной записи */
+  isActive: boolean;
+  /** Версия данной записи */
+  version: number;
+  /** Дата и время изменения записи (в UTC, формат ISO 8601) */
+  upDate: string;
+  /**
+   * Код страны
+   * @maxLength 255
+   */
+  value: string;
+  /**
+   * Наименование страны
+   * @maxLength 255
+   */
+  name?: string;
+  /**
+   * Двухбуквенный код страны (alpha-2)
+   * @maxLength 255
+   */
+  alphaTwo?: string;
+  /**
+   * Трехбуквенный код страны (alpha-3)
+   * @maxLength 255
+   */
+  alphaThree?: string;
 }

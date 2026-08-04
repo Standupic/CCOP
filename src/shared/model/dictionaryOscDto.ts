@@ -10,10 +10,10 @@
  * Элемент справочника кодов операций
  */
 export interface DictionaryOscDto {
-    /** Идентификатор */
-    id?: number;
-    /** Наименование операции */
-    operationName?: string;
-    /** Код условий отбора операции */
-    operationSelectionCode?: string;
+  /** Идентификатор */
+  id?: number;
+  /** Наименование операции */
+  operationName?: string;
+  /** Код условий отбора операции */
+  operationSelectionCode?: string;
 }

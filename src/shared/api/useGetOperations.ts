@@ -1,15 +1,16 @@
 import type { UseQueryResult } from '@tanstack/react-query';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { parse } from 'date-fns';
 
-import type { OperationFilterDto, OperationSearchResultDto } from '../model';
+import type { FormsConfigurationDto, OperationFilterDto, OperationSearchResultDto } from '../model';
 import type { OperationsFilterUI } from '../store/useOperationsSearchStore';
 import { useOperationsSearchStore } from '../store/useOperationsSearchStore';
+import { encryptRSA } from '../utils/cryptoUtils';
 import { dateWithoutOffset } from '../utils/dateUtils';
 import { apiClient } from './client';
 import { QUERY_KEYS } from './config';
 
-const prepareOperationsFilter = (filter: OperationsFilterUI): OperationFilterDto => {
+const prepareOperationsFilter = (filter: OperationsFilterUI, pKey?: string): OperationFilterDto => {
     const resultFilter: OperationFilterDto = {};
 
     if (filter.period && filter.period.length > 0) {
@@ -27,12 +28,12 @@ const prepareOperationsFilter = (filter: OperationsFilterUI): OperationFilterDto
     if (filter.authorizationCode && filter.authorizationCode.length > 0) {
         resultFilter.authorizationCode = filter.authorizationCode;
     }
-    if (filter.pan && filter.pan.length > 0) {
+    if (filter.dpan && filter.dpan.length > 0) {
         const numericRegex = /^\d+$/;
-        if (numericRegex.test(filter.pan)) {
-            resultFilter.pan = filter.pan;
+        if (numericRegex.test(filter.dpan)) {
+            resultFilter.dpan = encryptRSA(filter.dpan, pKey || '');
         } else {
-            resultFilter.dpan = filter.pan;
+            resultFilter.dpan = filter.dpan;
         }
     }
     if (filter.rrn && filter.rrn.length > 0) {
@@ -44,12 +45,14 @@ const prepareOperationsFilter = (filter: OperationsFilterUI): OperationFilterDto
 
 export const useGetOperations = (): UseQueryResult<OperationSearchResultDto> => {
     const operationsStore = useOperationsSearchStore((state) => state);
+    const queryClient = useQueryClient();
+    const pKey = queryClient.getQueryData<FormsConfigurationDto>([QUERY_KEYS.ROLES])?.publicKey;
 
     return useQuery({
         queryKey: [QUERY_KEYS.OPERATIONS],
         queryFn: async () => {
             return await apiClient.fetchOperationsByFilter({
-                filter: prepareOperationsFilter(operationsStore.filter),
+                filter: prepareOperationsFilter(operationsStore.filter, pKey),
                 pagination: {
                     pageNumber: operationsStore.pagination.pageNumber,
                     pageSize: operationsStore.pagination.pageSize,

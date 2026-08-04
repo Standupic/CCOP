@@ -6,7 +6,7 @@
  * OpenAPI spec version: 1.2.0
  */
 
-export interface ModifyLimitDtoAllOf {
-    /** Различия от предыдущего лимита, нужно для аудита */
-    oldLimitDiff?: string;
-}
+export type ModifyLimitDtoAllOf = {
+  /** Различия от предыдущего лимита, нужно для аудита */
+  oldLimitDiff?: string;
+};

@@ -7,9 +7,9 @@
  */
 
 export interface BankingDetailDto {
-    /**
-     * Номер счета в ЦФТ
-     * @maxLength 20
-     */
-    accountNumber: string;
+  /**
+   * Номер счета в ЦФТ
+   * @maxLength 20
+   */
+  accountNumber: string;
 }

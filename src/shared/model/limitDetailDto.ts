@@ -7,102 +7,102 @@
  */
 import type { LimitOperationSelectionDto } from './limitOperationSelectionDto';
 import type { LimitPeriodTypeEnum } from './limitPeriodTypeEnum';
-import type { LimitReverseTypeEnum } from './limitReverseTypeEnum';
 import type { LimitStatusEnum } from './limitStatusEnum';
 import type { LimitUtilizationDto } from './limitUtilizationDto';
+import type { LimitReverseTypeEnum } from './limitReverseTypeEnum';
 
 export interface LimitDetailDto {
-    /**
-     * Идентификатор лимита
-     * @maxLength 255
-     */
-    limitId?: string;
-    /**
-     * Идентификатор клиента
-     * @maxLength 255
-     */
-    clientId?: string;
-    /**
-     * Идентификатор счета
-     * @maxLength 255
-     */
-    productInstanceId?: string;
-    /**
-     * Идентификатор группы карт
-     * @maxLength 255
-     */
-    groupCode?: string;
-    /**
-     * Идентификатор держателя
-     * @maxLength 255
-     */
-    holderId?: string;
-    /**
-     * Идентификатор представителя
-     * @maxLength 255
-     */
-    representativeId?: string;
-    /**
-     * Идентификатор карты
-     * @maxLength 255
-     */
-    cardId?: string;
-    /**
-     * Код предопределенного селектора типа операции
-     * @maxLength 255
-     */
-    operationSelectionCode?: string;
-    operationSelection?: LimitOperationSelectionDto;
-    periodType: LimitPeriodTypeEnum;
-    /**
-     * Продолжительность периода
-     * @minimum 0
-     * @maximum 2147483000
-     */
-    periodLen?: number;
-    status: LimitStatusEnum;
-    /**
-     * Ограничение суммы операций за период
-     * @minimum -999999999999999
-     * @maximum 999999999999999
-     */
-    sum?: number;
-    /**
-     * Ограничение количества операций за период
-     * @minimum 0
-     * @maximum 2147483000
-     */
-    count?: number;
-    /**
-     * Источник данных о лимите
-     * @maxLength 255
-     */
-    sourceInfo?: string;
-    /** Код продукта */
-    productCode?: string;
-    limitUtilization?: LimitUtilizationDto;
-    /**
-     * Валюта лимита
-     * @maxLength 5
-     */
-    currency?: string;
-    /** Дата изменений */
-    dateModify: string;
-    reverseType?: LimitReverseTypeEnum;
-    /**
-     * Код типа лимита, служит для приоритезации лимитов, принадлежащих к разным уровням иерархии
-     * @maxLength 255
-     */
-    limitTypeCode?: string;
-    /**
-     * Приоритетность лимита в рамках заданного limitTypeCode
-     * @minimum -2147483000
-     * @maximum 2147483000
-     */
-    limitPriorityInType?: number;
-    /**
-     * Основание изменения параметров (заполняется сотрудником УСКО вручную в случае, если были изменения параметров лимита)
-     * @maxLength 255
-     */
-    comment?: string;
+  /**
+   * Идентификатор лимита
+   * @maxLength 255
+   */
+  limitId?: string;
+  /**
+   * Идентификатор клиента
+   * @maxLength 255
+   */
+  clientId?: string;
+  /**
+   * Идентификатор счета
+   * @maxLength 255
+   */
+  productInstanceId?: string;
+  /**
+   * Идентификатор группы карт
+   * @maxLength 255
+   */
+  groupCode?: string;
+  /**
+   * Идентификатор держателя
+   * @maxLength 255
+   */
+  holderId?: string;
+  /**
+   * Идентификатор представителя
+   * @maxLength 255
+   */
+  representativeId?: string;
+  /**
+   * Идентификатор карты
+   * @maxLength 255
+   */
+  cardId?: string;
+  /**
+   * Код предопределенного селектора типа операции
+   * @maxLength 255
+   */
+  operationSelectionCode?: string;
+  operationSelection?: LimitOperationSelectionDto;
+  periodType: LimitPeriodTypeEnum;
+  /**
+   * Продолжительность периода
+   * @minimum 0
+   * @maximum 2147483000
+   */
+  periodLen?: number;
+  status: LimitStatusEnum;
+  /**
+   * Ограничение суммы операций за период
+   * @minimum -999999999999999
+   * @maximum 999999999999999
+   */
+  sum?: number;
+  /**
+   * Ограничение количества операций за период
+   * @minimum 0
+   * @maximum 2147483000
+   */
+  count?: number;
+  /**
+   * Источник данных о лимите
+   * @maxLength 255
+   */
+  sourceInfo?: string;
+  /** Код продукта */
+  productCode?: string;
+  limitUtilization?: LimitUtilizationDto;
+  /**
+   * Валюта лимита
+   * @maxLength 5
+   */
+  currency?: string;
+  /** Дата изменений */
+  dateModify: string;
+  reverseType?: LimitReverseTypeEnum;
+  /**
+   * Код типа лимита, служит для приоритезации лимитов, принадлежащих к разным уровням иерархии
+   * @maxLength 255
+   */
+  limitTypeCode?: string;
+  /**
+   * Приоритетность лимита в рамках заданного limitTypeCode
+   * @minimum -2147483000
+   * @maximum 2147483000
+   */
+  limitPriorityInType?: number;
+  /**
+   * Основание изменения параметров (заполняется сотрудником УСКО вручную в случае, если были изменения параметров лимита)
+   * @maxLength 255
+   */
+  comment?: string;
 }

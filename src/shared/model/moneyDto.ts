@@ -10,14 +10,14 @@
  * Сумма в валюте
  */
 export interface MoneyDto {
-    /**
-     * Сумма
-     * @maxLength 255
-     */
-    value: string;
-    /**
-     * Валюта
-     * @maxLength 5
-     */
-    currency: string;
+  /**
+   * Сумма
+   * @maxLength 255
+   */
+  value: string;
+  /**
+   * Валюта
+   * @maxLength 5
+   */
+  currency: string;
 }

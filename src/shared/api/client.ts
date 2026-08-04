@@ -24,6 +24,7 @@ import type {
     TaskDto,
 } from '../model';
 import type { AddLimitFormDto } from '../store/useAddLimitStore';
+import { encryptRSA } from '../utils/cryptoUtils';
 import { getApiUrl } from './config';
 import { API_URL, getStand } from './urls';
 
@@ -72,16 +73,33 @@ apiAxiosClient.interceptors.response.use(
     }
 );
 
-const searchCards = async (cardNum: string): Promise<CardSearchResultDto> => {
+const searchCards = async (cardNum: string, pKey?: string): Promise<CardSearchResultDto> => {
     const numericRegex = /^\d+$/;
 
     let req: CardSearchQueryDto;
     if (numericRegex.test(cardNum)) {
-        req = { filter: { pan: cardNum }, pagination: { pageNumber: 1, pageSize: 25, totalPages: 1 } };
+        req = {
+            filter: {
+                encryptedPan: encryptRSA(cardNum, pKey || ''),
+            },
+            pagination: {
+                pageNumber: 1,
+                pageSize: 2,
+                totalPages: 1,
+            },
+        };
     } else {
-        req = { filter: { dpan: cardNum }, pagination: { pageNumber: 1, pageSize: 25, totalPages: 1 } };
+        req = {
+            filter: {
+                dpan: cardNum,
+            },
+            pagination: {
+                pageNumber: 1,
+                pageSize: 2,
+                totalPages: 1,
+            },
+        };
     }
-
     try {
         const resp = await apiAxiosClient.post<CardSearchQueryDto, AxiosResponse<CardSearchResultDto>>(
             getApiUrl('CARDS_SEARCH'),

@@ -5,92 +5,92 @@
  * Спецификация API для взаимодействия с СУБО Администрирования карточных операций ЮЛ
  * OpenAPI spec version: 1.2.0
  */
-import type { BankingDetailDto } from './bankingDetailDto';
-import type { FinancialInstructionStatusEnum } from './financialInstructionStatusEnum';
-import type { IncomingMessageCustomerChecksDto } from './incomingMessageCustomerChecksDto';
-import type { IncomingMessageResultDto } from './incomingMessageResultDto';
-import type { IncomingMessageStatusEnum } from './incomingMessageStatusEnum';
-import type { IncomingMessageTerminalDto } from './incomingMessageTerminalDto';
-import type { MoneyDto } from './moneyDto';
-import type { PurposeDto } from './purposeDto';
-import type { TokenKindEnum } from './tokenKindEnum';
-import type { TransactionKind } from './transactionKind';
 import type { TransactionLifePhaseEnum } from './transactionLifePhaseEnum';
 import type { TransactionUndoStateEnum } from './transactionUndoStateEnum';
+import type { IncomingMessageStatusEnum } from './incomingMessageStatusEnum';
+import type { FinancialInstructionStatusEnum } from './financialInstructionStatusEnum';
+import type { IncomingMessageTerminalDto } from './incomingMessageTerminalDto';
+import type { IncomingMessageCustomerChecksDto } from './incomingMessageCustomerChecksDto';
+import type { TokenKindEnum } from './tokenKindEnum';
+import type { MoneyDto } from './moneyDto';
+import type { TransactionKind } from './transactionKind';
+import type { IncomingMessageResultDto } from './incomingMessageResultDto';
+import type { PurposeDto } from './purposeDto';
+import type { BankingDetailDto } from './bankingDetailDto';
 
 export interface OperationDetailDto {
-    /**
-     * Внутренний идентификатор операции
-     * @maxLength 255
-     */
-    operationId: string;
-    /**
-     * Токенизированный номер карты
-     * @maxLength 16
-     */
-    dpan?: string;
-    /**
-     * Маскированный полный номер карты
-     * @pattern ^\d{16}$
-     */
-    maskedPan?: string;
-    transactionLifePhase?: TransactionLifePhaseEnum;
-    transactionUndoState?: TransactionUndoStateEnum;
-    /** Дата и время операции */
-    transactionLocalDateTime?: string;
-    operationStatus?: IncomingMessageStatusEnum;
-    financialInstructionStatus?: FinancialInstructionStatusEnum;
-    /**
-     * Номер документа для платежных систем (RRN)
-     * @maxLength 255
-     */
-    rrn?: string;
-    terminal?: IncomingMessageTerminalDto;
-    customerChecks?: IncomingMessageCustomerChecksDto;
-    /**
-     * Режим использования карты
-     * @maxLength 255
-     */
-    cardEntryMode?: string;
-    tokenKind: TokenKindEnum;
-    /**
-     * Референсное значение Эквайрера (ARN) 23 знака, может начинаться с 0
-     * @maxLength 255
-     */
-    arn?: string;
-    /**
-     * Платежная система транзакции
-     * @maxLength 255
-     */
-    paymentSystem?: string;
-    transactionAmount?: MoneyDto;
-    transactionClearingAmount?: MoneyDto;
-    /**
-     * Тип транзакции
-     * @maxLength 255
-     */
-    transactionKind: TransactionKind;
-    /** Признак того, что транзакция является извещением (Advice) */
-    isAdviceTransaction?: boolean;
-    /** Транзакция является реверсом (реверсирует другую транзакцию) */
-    isReversalTransaction?: boolean;
-    /**
-     * Причина реверса
-     * @maxLength 255
-     */
-    reversalReason?: string;
-    result?: IncomingMessageResultDto;
-    /**
-     * Основание отмены (reversal) - заполняется вручную на UI
-     * @maxLength 255
-     */
-    reversalReasonDescription?: string;
-    /**
-     * Идентификатор карты
-     * @maxLength 255
-     */
-    cardId?: string;
-    purpose?: PurposeDto;
-    source?: BankingDetailDto;
-    target?: BankingDetailDto;
+  /**
+   * Внутренний идентификатор операции
+   * @maxLength 255
+   */
+  operationId: string;
+  /**
+   * Токенизированный номер карты
+   * @maxLength 16
+   */
+  dpan?: string;
+  /**
+   * Маскированный полный номер карты
+   * @pattern ^\d{16}$
+   */
+  maskedPan?: string;
+  transactionLifePhase?: TransactionLifePhaseEnum;
+  transactionUndoState?: TransactionUndoStateEnum;
+  /** Дата и время операции */
+  transactionLocalDateTime?: string;
+  operationStatus?: IncomingMessageStatusEnum;
+  financialInstructionStatus?: FinancialInstructionStatusEnum;
+  /**
+   * Номер документа для платежных систем (RRN)
+   * @maxLength 255
+   */
+  rrn?: string;
+  terminal?: IncomingMessageTerminalDto;
+  customerChecks?: IncomingMessageCustomerChecksDto;
+  /**
+   * Режим использования карты
+   * @maxLength 255
+   */
+  cardEntryMode?: string;
+  tokenKind: TokenKindEnum;
+  /**
+   * Референсное значение Эквайрера (ARN) 23 знака, может начинаться с 0
+   * @maxLength 255
+   */
+  arn?: string;
+  /**
+   * Платежная система транзакции
+   * @maxLength 255
+   */
+  paymentSystem?: string;
+  transactionAmount?: MoneyDto;
+  transactionClearingAmount?: MoneyDto;
+  /**
+   * Тип транзакции
+   * @maxLength 255
+   */
+  transactionKind: TransactionKind;
+  /** Признак того, что транзакция является извещением (Advice) */
+  isAdviceTransaction?: boolean;
+  /** Транзакция является реверсом (реверсирует другую транзакцию) */
+  isReversalTransaction?: boolean;
+  /**
+   * Причина реверса
+   * @maxLength 255
+   */
+  reversalReason?: string;
+  result?: IncomingMessageResultDto;
+  /**
+   * Основание отмены (reversal) - заполняется вручную на UI
+   * @maxLength 255
+   */
+  reversalReasonDescription?: string;
+  /**
+   * Идентификатор карты
+   * @maxLength 255
+   */
+  cardId?: string;
+  purpose?: PurposeDto;
+  source?: BankingDetailDto;
+  target?: BankingDetailDto;
 }

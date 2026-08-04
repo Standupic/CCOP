@@ -9,10 +9,12 @@
 /**
  * Статус отката транзакции
  */
-export type TransactionUndoStateEnum = (typeof TransactionUndoStateEnum)[keyof typeof TransactionUndoStateEnum];
+export type TransactionUndoStateEnum = typeof TransactionUndoStateEnum[keyof typeof TransactionUndoStateEnum];
 
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const TransactionUndoStateEnum = {
-    NORMAL: 'NORMAL',
-    UNDO: 'UNDO',
-    UNDONE: 'UNDONE',
+  NORMAL: 'NORMAL',
+  UNDO: 'UNDO',
+  UNDONE: 'UNDONE',
 } as const;

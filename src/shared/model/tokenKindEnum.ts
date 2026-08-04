@@ -9,14 +9,16 @@
 /**
  * Вид токена
  */
-export type TokenKindEnum = (typeof TokenKindEnum)[keyof typeof TokenKindEnum];
+export type TokenKindEnum = typeof TokenKindEnum[keyof typeof TokenKindEnum];
 
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const TokenKindEnum = {
-    CARD: 'CARD',
-    CERT: 'CERT',
-    EXT_AUTH_APP: 'EXT_AUTH_APP',
-    LOGIN: 'LOGIN',
-    MOBILE_APP: 'MOBILE_APP',
-    PHONE: 'PHONE',
-    WEB_APP: 'WEB_APP',
+  CARD: 'CARD',
+  CERT: 'CERT',
+  EXT_AUTH_APP: 'EXT_AUTH_APP',
+  LOGIN: 'LOGIN',
+  MOBILE_APP: 'MOBILE_APP',
+  PHONE: 'PHONE',
+  WEB_APP: 'WEB_APP',
 } as const;

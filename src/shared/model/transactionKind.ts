@@ -9,20 +9,22 @@
 /**
  * Тип транзакции
  */
-export type TransactionKind = (typeof TransactionKind)[keyof typeof TransactionKind];
+export type TransactionKind = typeof TransactionKind[keyof typeof TransactionKind];
 
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const TransactionKind = {
-    GOODS: 'GOODS',
-    CASH: 'CASH',
-    GET_CONTRACT_INFO: 'GET_CONTRACT_INFO',
-    DEPOSIT: 'DEPOSIT',
-    RETURN: 'RETURN',
-    QUASI_CASH: 'QUASI_CASH',
-    GET_TOKEN_INFO: 'GET_TOKEN_INFO',
-    GOODS_WITH_CASHBACK: 'GOODS_WITH_CASHBACK',
-    PAYMENT_DEBIT: 'PAYMENT_DEBIT',
-    PAYMENT_CREDIT: 'PAYMENT_CREDIT',
-    PIN_CHANGE: 'PIN_CHANGE',
-    CHECK_TOKEN: 'CHECK_TOKEN',
-    UNKNOWN_VALUE: 'UNKNOWN_VALUE',
+  GOODS: 'GOODS',
+  CASH: 'CASH',
+  GET_CONTRACT_INFO: 'GET_CONTRACT_INFO',
+  DEPOSIT: 'DEPOSIT',
+  RETURN: 'RETURN',
+  QUASI_CASH: 'QUASI_CASH',
+  GET_TOKEN_INFO: 'GET_TOKEN_INFO',
+  GOODS_WITH_CASHBACK: 'GOODS_WITH_CASHBACK',
+  PAYMENT_DEBIT: 'PAYMENT_DEBIT',
+  PAYMENT_CREDIT: 'PAYMENT_CREDIT',
+  PIN_CHANGE: 'PIN_CHANGE',
+  CHECK_TOKEN: 'CHECK_TOKEN',
+  UNKNOWN_VALUE: 'UNKNOWN_VALUE',
 } as const;

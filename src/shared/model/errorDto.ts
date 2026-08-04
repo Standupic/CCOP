@@ -10,19 +10,19 @@
  * Описание ошибки при выполнении запроса
  */
 export interface ErrorDto {
-    /**
-     * Код ошибки
-     * @maxLength 255
-     */
-    code: string;
-    /**
-     * Описание ошибки
-     * @maxLength 255
-     */
-    message?: string;
-    /**
-     * Сериализованные исходные данные об ошибке
-     * @maxLength 255
-     */
-    payload?: string;
+  /**
+   * Код ошибки
+   * @maxLength 255
+   */
+  code: string;
+  /**
+   * Описание ошибки
+   * @maxLength 255
+   */
+  message?: string;
+  /**
+   * Сериализованные исходные данные об ошибке
+   * @maxLength 255
+   */
+  payload?: string;
 }

@@ -6,15 +6,15 @@
  * OpenAPI spec version: 1.2.0
  */
 import type { OperationFilterDto } from './operationFilterDto';
-import type { PaginationDto } from './paginationDto';
 import type { SortingDto } from './sortingDto';
+import type { PaginationDto } from './paginationDto';
 
 export interface OperationSearchQueryDto {
-    filter: OperationFilterDto;
-    /**
-     * Правила сортировки
-     * @maxItems 1000
-     */
-    sort?: SortingDto[];
-    pagination: PaginationDto;
+  filter: OperationFilterDto;
+  /**
+   * Правила сортировки
+   * @maxItems 1000
+   */
+  sort?: SortingDto[];
+  pagination: PaginationDto;
 }

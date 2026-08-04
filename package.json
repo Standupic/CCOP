@@ -7,7 +7,7 @@
     "main": "index.ts",
     "scripts": {
         "start": "cross-env NODE_ENV=development MOCK=true TSC_WATCHFILE=UseFsEventsWithFallbackDynamicPolling rsbuild dev",
-        "start:server": "node ./mock-server/server.js",
+        "start:server": "node --watch-path=./mock-server/db.json --watch-path=./mock-server/server.js ./mock-server/server.js",
         "start:analyser": "cross-env BUNDLE_ANALYZE=true rsbuild dev",
         "start:prod": "cross-env NODE_ENV=production TSC_WATCHFILE=UseFsEventsWithFallbackDynamicPolling MOCKS_MODE=true rsbuild dev",
         "run:orval": "npx orval --config ./orval.config.cjs",

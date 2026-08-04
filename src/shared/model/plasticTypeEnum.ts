@@ -9,10 +9,12 @@
 /**
  * Форма выпуска карты
  */
-export type PlasticTypeEnum = (typeof PlasticTypeEnum)[keyof typeof PlasticTypeEnum];
+export type PlasticTypeEnum = typeof PlasticTypeEnum[keyof typeof PlasticTypeEnum];
 
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const PlasticTypeEnum = {
-    CARD: 'CARD',
-    STICKER: 'STICKER',
-    VIRTUAL: 'VIRTUAL',
+  CARD: 'CARD',
+  STICKER: 'STICKER',
+  VIRTUAL: 'VIRTUAL',
 } as const;

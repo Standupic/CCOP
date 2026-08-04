@@ -7,60 +7,60 @@
  */
 import type { LimitOperationSelectionDto } from './limitOperationSelectionDto';
 import type { LimitPeriodTypeEnum } from './limitPeriodTypeEnum';
-import type { LimitReverseTypeEnum } from './limitReverseTypeEnum';
 import type { LimitStatusEnum } from './limitStatusEnum';
 import type { LimitUtilizationDto } from './limitUtilizationDto';
+import type { LimitReverseTypeEnum } from './limitReverseTypeEnum';
 
 export interface CommonLimitPropertiesDto {
-    /** Идентификатор лимита */
-    limitId?: string;
-    /** Код продукта */
-    productCode?: string;
-    /** Необходимость сброса счетчиков при изменении параметров лимита (Не заполняется по SINGLE, SLIDING_*, по другим типам лимитов обязательно) */
-    resetUtilization?: boolean;
-    /** Признак необходимости сброса текущего периода лимита при обновлении при изменении параметров лимита (Не заполняется по SINGLE, SLIDING_*, по другим типам лимитов обязательно) */
-    resetCounterResetTime?: boolean;
-    /** Идентификатор карты */
-    cardId?: string;
-    /** Идентификатор группы карт */
-    groupCode?: string;
-    /** Идентификатор клиента */
-    clientId?: string;
-    /** Идентификатор счета */
-    productInstanceId?: string;
-    /** Идентификатор держателя */
-    holderId?: string;
-    /** Идентификатор представителя */
-    representativeId?: string;
-    /** Код предопределенного селектора типа операции */
-    operationSelectionCode?: string;
-    operationSelection?: LimitOperationSelectionDto;
-    periodType?: LimitPeriodTypeEnum;
-    /** Продолжительность периода */
-    periodLen?: number;
-    status?: LimitStatusEnum;
-    /** Ограничение суммы операций за период */
-    sum?: number;
-    /**
-     * Валюта лимита
-     * @maxLength 5
-     */
-    currency?: string;
-    /** Ограничение количества операций за период */
-    count?: number;
-    /** Источник данных о лимите */
-    sourceInfo?: string;
-    limitUtilization?: LimitUtilizationDto;
-    reverseType?: LimitReverseTypeEnum;
-    /**
-     * Код типа лимита, служит для приоритезации лимитов, принадлежащих к разным уровням иерархии
-     * @maxLength 50
-     */
-    limitTypeCode?: string;
-    /** Приоритетность лимита в рамках заданного limitTypeCode */
-    limitPriorityInType?: number;
-    /** Дата изменений */
-    dateModify?: string;
-    /** Основание изменения параметров (заполняется сотрудником УСКО вручную в случае, если были изменения параметров лимита) */
-    comment?: string;
+  /** Идентификатор лимита */
+  limitId?: string;
+  /** Код продукта */
+  productCode?: string;
+  /** Необходимость сброса счетчиков при изменении параметров лимита (Не заполняется по SINGLE, SLIDING_*, по другим типам лимитов обязательно) */
+  resetUtilization?: boolean;
+  /** Признак необходимости сброса текущего периода лимита при обновлении при изменении параметров лимита (Не заполняется по SINGLE, SLIDING_*, по другим типам лимитов обязательно) */
+  resetCounterResetTime?: boolean;
+  /** Идентификатор карты */
+  cardId?: string;
+  /** Идентификатор группы карт */
+  groupCode?: string;
+  /** Идентификатор клиента */
+  clientId?: string;
+  /** Идентификатор счета */
+  productInstanceId?: string;
+  /** Идентификатор держателя */
+  holderId?: string;
+  /** Идентификатор представителя */
+  representativeId?: string;
+  /** Код предопределенного селектора типа операции */
+  operationSelectionCode?: string;
+  operationSelection?: LimitOperationSelectionDto;
+  periodType?: LimitPeriodTypeEnum;
+  /** Продолжительность периода */
+  periodLen?: number;
+  status?: LimitStatusEnum;
+  /** Ограничение суммы операций за период */
+  sum?: number;
+  /**
+   * Валюта лимита
+   * @maxLength 5
+   */
+  currency?: string;
+  /** Ограничение количества операций за период */
+  count?: number;
+  /** Источник данных о лимите */
+  sourceInfo?: string;
+  limitUtilization?: LimitUtilizationDto;
+  reverseType?: LimitReverseTypeEnum;
+  /**
+   * Код типа лимита, служит для приоритезации лимитов, принадлежащих к разным уровням иерархии
+   * @maxLength 50
+   */
+  limitTypeCode?: string;
+  /** Приоритетность лимита в рамках заданного limitTypeCode */
+  limitPriorityInType?: number;
+  /** Дата изменений */
+  dateModify?: string;
+  /** Основание изменения параметров (заполняется сотрудником УСКО вручную в случае, если были изменения параметров лимита) */
+  comment?: string;
 }

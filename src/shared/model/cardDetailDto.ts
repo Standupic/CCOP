@@ -5,80 +5,80 @@
  * Спецификация API для взаимодействия с СУБО Администрирования карточных операций ЮЛ
  * OpenAPI spec version: 1.2.0
  */
-import type { ActivationTypeEnum } from './activationTypeEnum';
-import type { CardClientDto } from './cardClientDto';
-import type { CardHolderDto } from './cardHolderDto';
-import type { CardPlasticDto } from './cardPlasticDto';
-import type { CardProductInstanceDto } from './cardProductInstanceDto';
-import type { CardStatusEnum } from './cardStatusEnum';
-import type { OfficeDto } from './officeDto';
 import type { PaymentSystemEnum } from './paymentSystemEnum';
+import type { CardStatusEnum } from './cardStatusEnum';
+import type { CardPlasticDto } from './cardPlasticDto';
+import type { OfficeDto } from './officeDto';
+import type { CardHolderDto } from './cardHolderDto';
+import type { CardClientDto } from './cardClientDto';
+import type { ActivationTypeEnum } from './activationTypeEnum';
+import type { CardProductInstanceDto } from './cardProductInstanceDto';
 
 export interface CardDetailDto {
-    /**
-     * Маскированный полный номер карты
-     * @pattern ^\d{16}$
-     */
-    maskedPan?: string;
-    /**
-     * Токенизированный номер карты
-     * @maxLength 16
-     */
-    dpan?: string;
-    /**
-     * Идентификатор карты
-     * @maxLength 255
-     */
-    cardId?: string;
-    paymentSystem: PaymentSystemEnum;
-    /**
-     * Дата окончания срока действия карты
-     * @maxLength 5
-     */
-    expiryDate: string;
-    status: CardStatusEnum;
-    /**
-     * Основание изменения параметров (заполняется сотрудником вручную)
-     * @maxLength 255
-     */
-    comment?: string;
-    /** Дата открытия карты */
-    openingDate?: string;
-    /** Дата закрытия карты */
-    closingDate?: string;
-    /**
-     * Набор данных о физическом пластике
-     * @maxItems 1000
-     */
-    plastics?: CardPlasticDto[];
-    /**
-     * Телефон для подключения 3DS
-     * @maxLength 20
-     */
-    phone3DS: string;
-    officeService: OfficeDto;
-    holder?: CardHolderDto;
-    client?: CardClientDto;
-    /**
-     * Идентификатор группового карточного контракта в соответствии с данными продуктового СУБО
-     * @maxLength 255
-     */
-    groupCode?: string;
-    /**
-     * Глобальная бизнес-линия - SMB, CIB
-     * @maxLength 255
-     */
-    gbl: string;
-    /**
-     * Код продукта
-     * @maxLength 255
-     */
-    productCode: string;
-    activationType: ActivationTypeEnum;
-    productInstance?: CardProductInstanceDto;
-    /**
-     * Идентификатор представителя
-     * @maxLength 255
-     */
-    representativeId?: string;
+  /**
+   * Маскированный полный номер карты
+   * @pattern ^\d{16}$
+   */
+  maskedPan?: string;
+  /**
+   * Токенизированный номер карты
+   * @maxLength 16
+   */
+  dpan?: string;
+  /**
+   * Идентификатор карты
+   * @maxLength 255
+   */
+  cardId?: string;
+  paymentSystem: PaymentSystemEnum;
+  /**
+   * Дата окончания срока действия карты
+   * @maxLength 5
+   */
+  expiryDate: string;
+  status: CardStatusEnum;
+  /**
+   * Основание изменения параметров (заполняется сотрудником вручную)
+   * @maxLength 255
+   */
+  comment?: string;
+  /** Дата открытия карты */
+  openingDate?: string;
+  /** Дата закрытия карты */
+  closingDate?: string;
+  /**
+   * Набор данных о физическом пластике
+   * @maxItems 1000
+   */
+  plastics?: CardPlasticDto[];
+  /**
+   * Телефон для подключения 3DS
+   * @maxLength 20
+   */
+  phone3DS: string;
+  officeService: OfficeDto;
+  holder?: CardHolderDto;
+  client?: CardClientDto;
+  /**
+   * Идентификатор группового карточного контракта в соответствии с данными продуктового СУБО
+   * @maxLength 255
+   */
+  groupCode?: string;
+  /**
+   * Глобальная бизнес-линия - SMB, CIB
+   * @maxLength 255
+   */
+  gbl: string;
+  /**
+   * Код продукта
+   * @maxLength 255
+   */
+  productCode: string;
+  activationType: ActivationTypeEnum;
+  productInstance?: CardProductInstanceDto;
+  /**
+   * Идентификатор представителя
+   * @maxLength 255
+   */
+  representativeId?: string;
 }

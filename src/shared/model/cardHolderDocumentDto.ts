@@ -10,41 +10,41 @@
  * Данные о документе держателя карты
  */
 export interface CardHolderDocumentDto {
-    /**
-     * Срок действия документа
-     * @maxLength 255
-     */
-    expirationDate?: string;
-    /**
-     * Код подразделения, выдавшего документ
-     * @maxLength 255
-     */
-    issueCode?: string;
-    /**
-     * Дата выдачи
-     * @maxLength 255
-     */
-    issueDate: string;
-    /**
-     * Кем выдан
-     * @maxLength 255
-     */
-    issueName: string;
-    /**
-     * Номер
-     * @maxLength 255
-     */
-    number: string;
-    /**
-     * Серия
-     * @maxLength 255
-     */
-    series: string;
-    /**
-     * Тип документа
-     * @maxLength 255
-     */
-    typeCode?: string;
-    /** Признак актуальности */
-    trustFlag?: boolean;
+  /**
+   * Срок действия документа
+   * @maxLength 255
+   */
+  expirationDate?: string;
+  /**
+   * Код подразделения, выдавшего документ
+   * @maxLength 255
+   */
+  issueCode?: string;
+  /**
+   * Дата выдачи
+   * @maxLength 255
+   */
+  issueDate: string;
+  /**
+   * Кем выдан
+   * @maxLength 255
+   */
+  issueName: string;
+  /**
+   * Номер
+   * @maxLength 255
+   */
+  number: string;
+  /**
+   * Серия
+   * @maxLength 255
+   */
+  series: string;
+  /**
+   * Тип документа
+   * @maxLength 255
+   */
+  typeCode?: string;
+  /** Признак актуальности */
+  trustFlag?: boolean;
 }

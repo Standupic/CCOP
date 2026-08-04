@@ -11,5 +11,7 @@ import type { FormsUserDto } from './formsUserDto';
  * Конфигурация отображения форм для канального приложения
  */
 export interface FormsConfigurationDto {
-    user: FormsUserDto;
+  user: FormsUserDto;
+  /** 2048-битный публичный ключ RSA для шифрования PAN */
+  publicKey?: string;
 }

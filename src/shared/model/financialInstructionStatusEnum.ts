@@ -9,16 +9,17 @@
 /**
  * Статус финансовой инструкции
  */
-export type FinancialInstructionStatusEnum =
-    (typeof FinancialInstructionStatusEnum)[keyof typeof FinancialInstructionStatusEnum];
+export type FinancialInstructionStatusEnum = typeof FinancialInstructionStatusEnum[keyof typeof FinancialInstructionStatusEnum];
 
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const FinancialInstructionStatusEnum = {
-    COMPLETED: 'COMPLETED',
-    ERROR: 'ERROR',
-    NEW: 'NEW',
-    PROCESSING: 'PROCESSING',
-    REJECTED: 'REJECTED',
-    CANCELED: 'CANCELED',
-    EXECUTED: 'EXECUTED',
-    PENDING: 'PENDING',
+  COMPLETED: 'COMPLETED',
+  ERROR: 'ERROR',
+  NEW: 'NEW',
+  PROCESSING: 'PROCESSING',
+  REJECTED: 'REJECTED',
+  CANCELED: 'CANCELED',
+  EXECUTED: 'EXECUTED',
+  PENDING: 'PENDING',
 } as const;

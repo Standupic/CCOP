@@ -8,11 +8,11 @@
 import type { TransactionAmountDto } from './transactionAmountDto';
 
 export interface ReversalExecuteDto {
-    transactionAmount?: TransactionAmountDto;
-    transactionAmountReversal?: TransactionAmountDto;
-    /**
-     * Обоснование реверсала
-     * @maxLength 255
-     */
-    reversalReasonDescription?: string;
+  transactionAmount?: TransactionAmountDto;
+  transactionAmountReversal?: TransactionAmountDto;
+  /**
+   * Обоснование реверсала
+   * @maxLength 255
+   */
+  reversalReasonDescription?: string;
 }

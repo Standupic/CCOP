@@ -10,10 +10,10 @@
  * Проверки владельца карты
  */
 export interface IncomingMessageCustomerChecksDto {
-    /** Присутствует ли владелец карты при совершении транзакции */
-    isCustomerPresent?: boolean;
-    /** Подпись владельца карты проверена */
-    isSignChecked?: boolean;
-    /** Карта проверена по технологии 3-D Secure */
-    isTdsChecked?: boolean;
+  /** Присутствует ли владелец карты при совершении транзакции */
+  isCustomerPresent?: boolean;
+  /** Подпись владельца карты проверена */
+  isSignChecked?: boolean;
+  /** Карта проверена по технологии 3-D Secure */
+  isTdsChecked?: boolean;
 }

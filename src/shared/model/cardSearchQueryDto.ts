@@ -6,15 +6,15 @@
  * OpenAPI spec version: 1.2.0
  */
 import type { CardFilterDto } from './cardFilterDto';
-import type { PaginationDto } from './paginationDto';
 import type { SortingDto } from './sortingDto';
+import type { PaginationDto } from './paginationDto';
 
 export interface CardSearchQueryDto {
-    filter: CardFilterDto;
-    /**
-     * Правила сортировки
-     * @maxItems 1000
-     */
-    sort?: SortingDto[];
-    pagination: PaginationDto;
+  filter: CardFilterDto;
+  /**
+   * Правила сортировки
+   * @maxItems 1000
+   */
+  sort?: SortingDto[];
+  pagination: PaginationDto;
 }

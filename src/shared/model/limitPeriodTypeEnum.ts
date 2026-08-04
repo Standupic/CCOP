@@ -9,16 +9,18 @@
 /**
  * Тип периода расчета лимита
  */
-export type LimitPeriodTypeEnum = (typeof LimitPeriodTypeEnum)[keyof typeof LimitPeriodTypeEnum];
+export type LimitPeriodTypeEnum = typeof LimitPeriodTypeEnum[keyof typeof LimitPeriodTypeEnum];
 
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const LimitPeriodTypeEnum = {
-    DAY: 'DAY',
-    WEEK: 'WEEK',
-    MONTH: 'MONTH',
-    YEAR: 'YEAR',
-    SINGLE: 'SINGLE',
-    SLIDING_DAYS: 'SLIDING_DAYS',
-    SLIDING_HOURS: 'SLIDING_HOURS',
-    SLIDING_MINUTES: 'SLIDING_MINUTES',
-    FOREVER: 'FOREVER',
+  DAY: 'DAY',
+  WEEK: 'WEEK',
+  MONTH: 'MONTH',
+  YEAR: 'YEAR',
+  SINGLE: 'SINGLE',
+  SLIDING_DAYS: 'SLIDING_DAYS',
+  SLIDING_HOURS: 'SLIDING_HOURS',
+  SLIDING_MINUTES: 'SLIDING_MINUTES',
+  FOREVER: 'FOREVER',
 } as const;

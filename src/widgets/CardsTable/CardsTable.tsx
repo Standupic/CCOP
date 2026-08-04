@@ -3,6 +3,7 @@ import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CARD_PRODUCT_MAPPING } from 'src/shared/constants/uiMappings';
 import type { CardItemDto } from 'src/shared/model';
+import { useCardSearchStore } from 'src/shared/store/useCardSearchStore';
 import { routeUtils } from 'src/shared/utils/routesUtils';
 
 import { useCardsSearch } from '~/shared/api/useCardsSearch';
@@ -12,6 +13,7 @@ import {
     WrHint,
     WrLink,
     WrNotificationItem,
+    WrPaginationOne,
     WrPill,
     WrSpinner,
     WrTable,
@@ -96,10 +98,25 @@ const columnList: (setParam: (cardId: string) => void) => WrColumnType[] = (setP
 export const CardsTable = (): JSX.Element => {
     const { data, isFetching } = useCardsSearch();
     const [searchParams, setSearchParams] = useSearchParams();
+    const [pagination, setPage, setPageSize, setSearchEnabled] = useCardSearchStore((state) => [
+        state.pagination,
+        state.setPage,
+        state.setPageSize,
+        state.setSearchEnabled,
+    ]);
 
     const setParam = (id: string) => {
         searchParams.set('cardStatusModal', id);
         setSearchParams(searchParams);
+    };
+
+    const handlePaginationChange = (event: { page: number; pageSize: number }) => {
+        if (pagination.pageNumber !== event.page) {
+            setPage(event.page);
+        } else if (pagination.pageSize !== event.pageSize) {
+            setPageSize(event.pageSize);
+        }
+        setSearchEnabled(true);
     };
 
     if (isFetching) {
@@ -111,22 +128,31 @@ export const CardsTable = (): JSX.Element => {
     }
     if (!data) {
         return (
-            <WrNotificationItem style={{ width: '45%' }}>
-                Введите данные и нажмите кнопку "Поиск" для отображения результатов
+            <WrNotificationItem style={{ width: '50%' }} displayStatusIcon>
+                Введите данные и нажмите кнопку "Найти" для отображения результатов
             </WrNotificationItem>
         );
     }
 
+    const totalItems = pagination.totalItems ?? data.itemsList.length;
+
     return (
         <>
-            {data.itemsList.length > 0 ? (
+            {totalItems > 0 ? (
                 <Styles.ItemsNumberText font='Body/Body 1 Short' forwardedAs='p'>
-                    Найдено: {data.itemsList.length} результат
+                    Найдено: {totalItems} результат
                 </Styles.ItemsNumberText>
             ) : (
                 ''
             )}
             <WrTable columnList={columnList(setParam)} data={data.itemsList} idKey='cardId' />
+            <WrPaginationOne
+                onChange={handlePaginationChange}
+                page={pagination.pageNumber}
+                pageSize={pagination.pageSize}
+                pageSizes={[10, 20, 30]}
+                totalItems={totalItems}
+            />
             <CardStatusModal />
         </>
     );

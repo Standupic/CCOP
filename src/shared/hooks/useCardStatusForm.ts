@@ -24,7 +24,7 @@ export const useCardStatusForm = (source: CardStatusFormSource, cardId?: string)
         if (!data) return undefined;
         if (isCardSearch(data)) {
             const index = data?.itemsList.findIndex((card) => card.cardId === cardId);
-            if (index !== -1 || index !== undefined) return undefined;
+            if (index === -1) return undefined;
             return { status: data.itemsList[index].status, dpan: data.itemsList[index].dpan };
         }
         return { dpan: data.dpan, status: data.status };

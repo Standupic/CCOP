@@ -11,15 +11,15 @@ import type { AccountDto } from './accountDto';
  * Данные об экземпляре продукта
  */
 export interface CardProductInstanceDto {
-    /**
-     * Идентификатор продукта
-     * @maxLength 255
-     */
-    productInstanceId?: string;
-    /**
-     * Информация о счетах, связанных с экземпляром продукта
-     * @minItems 0
-     * @maxItems 1000
-     */
-    accounts?: AccountDto[];
+  /**
+   * Идентификатор продукта
+   * @maxLength 255
+   */
+  productInstanceId?: string;
+  /**
+   * Информация о счетах, связанных с экземпляром продукта
+   * @minItems 0
+   * @maxItems 1000
+   */
+  accounts?: AccountDto[];
 }

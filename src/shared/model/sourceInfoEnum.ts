@@ -9,9 +9,11 @@
 /**
  * Тип источника данных
  */
-export type SourceInfoEnum = (typeof SourceInfoEnum)[keyof typeof SourceInfoEnum];
+export type SourceInfoEnum = typeof SourceInfoEnum[keyof typeof SourceInfoEnum];
 
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const SourceInfoEnum = {
-    BANK: 'BANK',
-    INDIVIDUAL: 'INDIVIDUAL',
+  BANK: 'BANK',
+  INDIVIDUAL: 'INDIVIDUAL',
 } as const;

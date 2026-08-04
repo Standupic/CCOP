@@ -9,9 +9,11 @@
 /**
  * Направление сортировки
  */
-export type SortDirectionEnum = (typeof SortDirectionEnum)[keyof typeof SortDirectionEnum];
+export type SortDirectionEnum = typeof SortDirectionEnum[keyof typeof SortDirectionEnum];
 
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const SortDirectionEnum = {
-    ASC: 'ASC',
-    DESC: 'DESC',
+  ASC: 'ASC',
+  DESC: 'DESC',
 } as const;

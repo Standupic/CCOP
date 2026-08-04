@@ -26,7 +26,7 @@ const defautlOperationFilter: OperationsFilterUI = {
     accountNumber: '',
     arn: '',
     authorizationCode: '',
-    pan: '',
+    dpan: '',
     rrn: '',
     period: '',
 };

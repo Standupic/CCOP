@@ -19,10 +19,46 @@ server.get('/forms/init', (req, res) => {
 });
 
 server.post('/cards/search', (req, res) => {
-    const cards = router.db.get('cardsSearch').value();
-    // Simple filtering by cardId for demonstration purposes
-    // const filteredCards = cards.filter((card) => card.cardId === req.body.filter.cardId);
-    res.json({ itemsList: cards });
+    const { filter = {}, pagination = {} } = req.body;
+    const hasFilter = filter.dpan || filter.tin || filter.accountNumber;
+
+    if (!hasFilter) {
+        return res.status(400).json({ code: 'BAD_REQUEST', message: 'Укажите хотя бы один критерий поиска' });
+    }
+
+    let cards = router.db.get('cardsSearch').value();
+    if (filter.dpan) {
+        if (/^\d+$/.test(filter.dpan)) {
+            const prefix = filter.dpan.slice(0, 6);
+            cards = cards.filter((card) => card.maskedPan?.includes(prefix));
+        } else {
+            cards = cards.filter((card) => card.dpan === filter.pan);
+        }
+    }
+    if (filter.encryptedPan) {
+        cards = cards.filter((card) => card.encryptedPan === filter.encryptedPan);
+    }
+    if (filter.tin) {
+        cards = cards.filter((card) => card.client?.tin === filter.tin);
+    }
+    if (filter.accountNumber) {
+        cards = cards.filter((card) => card.accountNumber === filter.accountNumber);
+    }
+
+    if (cards.length === 0) {
+        return res.status(404).json({ code: 'NOT_FOUND', message: 'Карты не найдены' });
+    }
+
+    const pageNumber = pagination.pageNumber || 1;
+    const pageSize = pagination.pageSize || 10;
+    const totalItems = cards.length;
+    const totalPages = Math.ceil(totalItems / pageSize);
+    const startIndex = (pageNumber - 1) * pageSize;
+
+    res.json({
+        itemsList: cards.slice(startIndex, startIndex + pageSize),
+        pagination: { pageNumber, pageSize, totalItems, totalPages },
+    });
 });
 
 server.get('/cards/:cardId', (req, res) => {

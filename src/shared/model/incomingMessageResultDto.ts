@@ -10,19 +10,19 @@
  * Результат транзакции
  */
 export interface IncomingMessageResultDto {
-    /**
-     * Результат транзакции
-     * @maxLength 255
-     */
-    resultMessage: string;
-    /**
-     * Код авторизации
-     * @maxLength 255
-     */
-    authorizationCode?: string;
-    /**
-     * Причина отказа
-     * @maxLength 255
-     */
-    declineReason?: string;
+  /**
+   * Результат транзакции
+   * @maxLength 255
+   */
+  resultMessage: string;
+  /**
+   * Код авторизации
+   * @maxLength 255
+   */
+  authorizationCode?: string;
+  /**
+   * Причина отказа
+   * @maxLength 255
+   */
+  declineReason?: string;
 }

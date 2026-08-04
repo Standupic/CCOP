@@ -7,11 +7,8 @@
  */
 
 export interface CardFilterDto {
-    /**
-     * Полный номер карты
-     * @pattern ^\d{16}$
-     */
-    pan?: string;
+    /** PAN, зашифрованный 2048-битным публичным ключом с использованием RSA в Base64 */
+    encryptedPan?: string;
     /**
      * Токенизированный номер карты
      * @maxLength 16
@@ -22,4 +19,16 @@ export interface CardFilterDto {
      * @pattern ^\d{16}$
      */
     maskedPan?: string;
+    /**
+     * ИНН клиента
+     * @maxLength 12
+     * @pattern ^\d{12}$
+     */
+    tin?: string;
+    /**
+     * Номер счета
+     * @maxLength 20
+     * @pattern ^\d{20}$
+     */
+    accountNumber?: string;
 }

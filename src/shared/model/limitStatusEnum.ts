@@ -9,10 +9,12 @@
 /**
  * Статус карты
  */
-export type LimitStatusEnum = (typeof LimitStatusEnum)[keyof typeof LimitStatusEnum];
+export type LimitStatusEnum = typeof LimitStatusEnum[keyof typeof LimitStatusEnum];
 
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const LimitStatusEnum = {
-    ACTIVE: 'ACTIVE',
-    NOT_ACTIVE: 'NOT_ACTIVE',
-    DELETED: 'DELETED',
+  ACTIVE: 'ACTIVE',
+  NOT_ACTIVE: 'NOT_ACTIVE',
+  DELETED: 'DELETED',
 } as const;

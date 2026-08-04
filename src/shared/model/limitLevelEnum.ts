@@ -9,13 +9,15 @@
 /**
  * Тип уровня применения лимита
  */
-export type LimitLevelEnum = (typeof LimitLevelEnum)[keyof typeof LimitLevelEnum];
+export type LimitLevelEnum = typeof LimitLevelEnum[keyof typeof LimitLevelEnum];
 
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const LimitLevelEnum = {
-    CARD: 'CARD',
-    GROUP: 'GROUP',
-    PRODUCT_INSTANCE: 'PRODUCT_INSTANCE',
-    HOLDER: 'HOLDER',
-    CLIENT: 'CLIENT',
-    REPRESENTATIVE: 'REPRESENTATIVE',
+  CARD: 'CARD',
+  GROUP: 'GROUP',
+  PRODUCT_INSTANCE: 'PRODUCT_INSTANCE',
+  HOLDER: 'HOLDER',
+  CLIENT: 'CLIENT',
+  REPRESENTATIVE: 'REPRESENTATIVE',
 } as const;

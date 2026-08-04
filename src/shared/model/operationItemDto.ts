@@ -5,58 +5,58 @@
  * Спецификация API для взаимодействия с СУБО Администрирования карточных операций ЮЛ
  * OpenAPI spec version: 1.2.0
  */
-import type { IncomingMessageStatusEnum } from './incomingMessageStatusEnum';
-import type { MoneyDto } from './moneyDto';
-import type { TransactionKind } from './transactionKind';
 import type { TransactionLifePhaseEnum } from './transactionLifePhaseEnum';
+import type { IncomingMessageStatusEnum } from './incomingMessageStatusEnum';
+import type { TransactionKind } from './transactionKind';
+import type { MoneyDto } from './moneyDto';
 
 export interface OperationItemDto {
-    /**
-     * Внутренний идентификатор операции
-     * @maxLength 255
-     */
-    operationId: string;
-    /**
-     * Токенизированный номер карты
-     * @maxLength 16
-     */
-    dpan?: string;
-    /**
-     * Маскированный полный номер карты
-     * @pattern ^\d{16}$
-     */
-    maskedPan?: string;
-    transactionLifePhase?: TransactionLifePhaseEnum;
-    /** Дата и время операции */
-    transactionLocalDateTime?: string;
-    /**
-     * Номер документа для платежных систем (RRN)
-     * @maxLength 255
-     */
-    rrn?: string;
-    /**
-     * Код авторизации
-     * @maxLength 255
-     */
-    authorizationCode?: string;
-    /**
-     * Референсное значение Эквайрера (ARN) 23 знака, может начинаться с 0
-     * @maxLength 255
-     */
-    arn?: string;
-    /**
-     * Платежная система транзакции
-     * @maxLength 255
-     */
-    paymentSystem?: string;
-    operationStatus?: IncomingMessageStatusEnum;
-    /**
-     * Тип транзакции
-     * @maxLength 255
-     */
-    transactionKind?: TransactionKind;
-    /** Транзакция является реверсом (реверсирует другую транзакцию) */
-    isReversalTransaction?: boolean;
-    transactionAmount?: MoneyDto;
-    transactionClearingAmount?: MoneyDto;
+  /**
+   * Внутренний идентификатор операции
+   * @maxLength 255
+   */
+  operationId: string;
+  /**
+   * Токенизированный номер карты
+   * @maxLength 16
+   */
+  dpan?: string;
+  /**
+   * Маскированный полный номер карты
+   * @pattern ^\d{16}$
+   */
+  maskedPan?: string;
+  transactionLifePhase?: TransactionLifePhaseEnum;
+  /** Дата и время операции */
+  transactionLocalDateTime?: string;
+  /**
+   * Номер документа для платежных систем (RRN)
+   * @maxLength 255
+   */
+  rrn?: string;
+  /**
+   * Код авторизации
+   * @maxLength 255
+   */
+  authorizationCode?: string;
+  /**
+   * Референсное значение Эквайрера (ARN) 23 знака, может начинаться с 0
+   * @maxLength 255
+   */
+  arn?: string;
+  /**
+   * Платежная система транзакции
+   * @maxLength 255
+   */
+  paymentSystem?: string;
+  operationStatus?: IncomingMessageStatusEnum;
+  /**
+   * Тип транзакции
+   * @maxLength 255
+   */
+  transactionKind?: TransactionKind;
+  /** Транзакция является реверсом (реверсирует другую транзакцию) */
+  isReversalTransaction?: boolean;
+  transactionAmount?: MoneyDto;
+  transactionClearingAmount?: MoneyDto;
 }

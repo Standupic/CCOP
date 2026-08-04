@@ -7,14 +7,14 @@
  */
 
 export interface TransactionAmountDto {
-    /**
-     * Сумма оригинальной транзакции/Сумма реверсала
-     * @maxLength 255
-     */
-    value?: string;
-    /**
-     * Валюта оригинальной транзакции/Валюта реверсала
-     * @maxLength 5
-     */
-    currency?: string;
+  /**
+   * Сумма оригинальной транзакции/Сумма реверсала
+   * @maxLength 255
+   */
+  value?: string;
+  /**
+   * Валюта оригинальной транзакции/Валюта реверсала
+   * @maxLength 5
+   */
+  currency?: string;
 }

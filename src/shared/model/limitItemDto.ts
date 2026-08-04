@@ -11,46 +11,46 @@ import type { LimitStatusEnum } from './limitStatusEnum';
 import type { LimitUtilizationDto } from './limitUtilizationDto';
 
 export interface LimitItemDto {
-    /**
-     * Идентификатор лимита
-     * @maxLength 255
-     */
-    limitId: string;
-    /**
-     * Код предопределенного селектора типа операции
-     * @maxLength 255
-     */
-    operationSelectionCode?: string;
-    operationSelection?: LimitOperationSelectionDto;
-    periodType: LimitPeriodTypeEnum;
-    /**
-     * Продолжительность периода
-     * @minimum 0
-     * @maximum 2147483000
-     */
-    periodLen?: number;
-    status: LimitStatusEnum;
-    /**
-     * Ограничение суммы операций за период
-     * @minimum -999999999999999
-     * @maximum 999999999999999
-     */
-    sum?: number;
-    /**
-     * Ограничение количества операций за период
-     * @minimum 0
-     * @maximum 2147483000
-     */
-    count?: number;
-    /**
-     * Источник данных о лимите
-     * @maxLength 255
-     */
-    sourceInfo?: string;
-    limitUtilization?: LimitUtilizationDto;
-    /**
-     * Валюта лимита
-     * @maxLength 5
-     */
-    currency?: string;
+  /**
+   * Идентификатор лимита
+   * @maxLength 255
+   */
+  limitId: string;
+  /**
+   * Код предопределенного селектора типа операции
+   * @maxLength 255
+   */
+  operationSelectionCode?: string;
+  operationSelection?: LimitOperationSelectionDto;
+  periodType: LimitPeriodTypeEnum;
+  /**
+   * Продолжительность периода
+   * @minimum 0
+   * @maximum 2147483000
+   */
+  periodLen?: number;
+  status: LimitStatusEnum;
+  /**
+   * Ограничение суммы операций за период
+   * @minimum -999999999999999
+   * @maximum 999999999999999
+   */
+  sum?: number;
+  /**
+   * Ограничение количества операций за период
+   * @minimum 0
+   * @maximum 2147483000
+   */
+  count?: number;
+  /**
+   * Источник данных о лимите
+   * @maxLength 255
+   */
+  sourceInfo?: string;
+  limitUtilization?: LimitUtilizationDto;
+  /**
+   * Валюта лимита
+   * @maxLength 5
+   */
+  currency?: string;
 }

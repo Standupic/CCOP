@@ -8,10 +8,10 @@
 import type { SortDirectionEnum } from './sortDirectionEnum';
 
 export interface SortingDto {
-    /**
-     * Название атрибута, по которому производится сортировка
-     * @maxLength 255
-     */
-    sortBy: string;
-    sortDirection: SortDirectionEnum;
+  /**
+   * Название атрибута, по которому производится сортировка
+   * @maxLength 255
+   */
+  sortBy: string;
+  sortDirection: SortDirectionEnum;
 }

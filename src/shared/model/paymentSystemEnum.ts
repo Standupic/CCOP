@@ -9,10 +9,12 @@
 /**
  * Платежная система
  */
-export type PaymentSystemEnum = (typeof PaymentSystemEnum)[keyof typeof PaymentSystemEnum];
+export type PaymentSystemEnum = typeof PaymentSystemEnum[keyof typeof PaymentSystemEnum];
 
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const PaymentSystemEnum = {
-    MIR: 'MIR',
-    VISA: 'VISA',
-    MASTER_CARD: 'MASTER_CARD',
+  MIR: 'MIR',
+  VISA: 'VISA',
+  MASTER_CARD: 'MASTER_CARD',
 } as const;

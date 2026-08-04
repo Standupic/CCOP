@@ -5,45 +5,45 @@
  * Спецификация API для взаимодействия с СУБО Администрирования карточных операций ЮЛ
  * OpenAPI spec version: 1.2.0
  */
-import type { CardClientDto } from './cardClientDto';
 import type { CardStatusEnum } from './cardStatusEnum';
+import type { CardClientDto } from './cardClientDto';
 
 export interface CardItemDto {
-    /**
-     * Маскированный полный номер карты
-     * @pattern ^\d{16}$
-     */
-    maskedPan?: string;
-    /**
-     * Токенизированный номер карты
-     * @maxLength 16
-     */
-    dpan?: string;
-    status: CardStatusEnum;
-    /**
-     * Глобальная бизнес-линия - SMB, CIB
-     * @maxLength 255
-     */
-    gbl: string;
-    /**
-     * Номер счета
-     * @maxLength 20
-     */
-    accountNumber?: string;
-    /**
-     * Код продукта
-     * @maxLength 255
-     */
-    productCode: string;
-    client: CardClientDto;
-    /**
-     * Идентификатор продукта
-     * @maxLength 255
-     */
-    productInstanceId?: string;
-    /**
-     * Идентификатор карты
-     * @maxLength 255
-     */
-    cardId: string;
+  /**
+   * Маскированный полный номер карты
+   * @pattern ^\d{16}$
+   */
+  maskedPan?: string;
+  /**
+   * Токенизированный номер карты
+   * @maxLength 16
+   */
+  dpan?: string;
+  status: CardStatusEnum;
+  /**
+   * Глобальная бизнес-линия - SMB, CIB
+   * @maxLength 255
+   */
+  gbl: string;
+  /**
+   * Номер счета
+   * @maxLength 20
+   */
+  accountNumber?: string;
+  /**
+   * Код продукта
+   * @maxLength 255
+   */
+  productCode: string;
+  client: CardClientDto;
+  /**
+   * Идентификатор продукта
+   * @maxLength 255
+   */
+  productInstanceId?: string;
+  /**
+   * Идентификатор карты
+   * @maxLength 255
+   */
+  cardId: string;
 }
