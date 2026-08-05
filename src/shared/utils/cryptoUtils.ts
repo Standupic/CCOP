@@ -1,4 +1,4 @@
-import { constants, publicEncrypt } from 'node:crypto';
+import { constants, privateDecrypt, publicEncrypt } from 'node:crypto';
 
 /**
  * Оборачивает сырой Base64 SPKI-ключ в PEM-формат.
@@ -10,14 +10,34 @@ export function rawToPEM(publicKeyRaw: string): string {
 }
 
 /**
- * Шифрует данные публичным RSA-ключом (PKCS#1 v1.5) и возвращает Base64.
+ * Шифрует данные публичным RSA-ключом (OAEP) и возвращает Base64.
  */
 export function encryptRSA(data: string, publicKey: string): string {
-    if (!publicEncrypt || !constants.RSA_PKCS1_PADDING) {
-        throw new Error('Отсутвует приватный ключ для шифрования pan. Попробуйте обновить страницу.');
+    if (!publicEncrypt || !constants.RSA_PKCS1_OAEP_PADDING) {
+        throw new Error('Недоступно RSA-шифрование PAN. Попробуйте обновить страницу.');
     }
     const buffer = Buffer.from(data, 'utf8');
-    const encrypted = publicEncrypt({ key: rawToPEM(publicKey), padding: constants.RSA_PKCS1_PADDING }, buffer);
+    const encrypted = publicEncrypt(
+        { key: rawToPEM(publicKey), padding: constants.RSA_PKCS1_OAEP_PADDING },
+        buffer,
+    );
 
     return encrypted.toString('base64');
+}
+
+/**
+ * Расшифровывает Base64 RSA-OAEP ciphertext приватным ключом (PEM).
+ */
+export function decryptEncryptedPan(encryptedPanBase64: string, privateKeyPem: string): string {
+    if (!privateDecrypt || !constants.RSA_PKCS1_OAEP_PADDING) {
+        throw new Error('Недоступно RSA-дешифрование PAN.');
+    }
+
+    return privateDecrypt(
+        {
+            key: privateKeyPem,
+            padding: constants.RSA_PKCS1_OAEP_PADDING,
+        },
+        Buffer.from(encryptedPanBase64, 'base64'),
+    ).toString('utf8');
 }

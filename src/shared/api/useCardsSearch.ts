@@ -45,7 +45,7 @@ export const useCardsSearch = (): UseQueryResult<CardSearchResultDto, unknown> =
     const query = useQuery({
         queryKey: [QUERY_KEYS.CARDS_SEARCH, filterStringified, pagination.pageNumber, pagination.pageSize],
         queryFn: async () => {
-            const pKey = await queryClient.getQueryData<FormsConfigurationDto>([QUERY_KEYS.ROLES])?.publicKey;
+            const pKey = queryClient.getQueryData<FormsConfigurationDto>([QUERY_KEYS.ROLES])?.publicKey;
 
             return apiClient.searchCards(filter.dpan, pKey);
         },
