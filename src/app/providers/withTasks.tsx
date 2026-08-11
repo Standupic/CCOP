@@ -10,9 +10,9 @@ export const withTasks = (
     WrappedComponent: ComponentType<ErmoFederatedMenuHandlerProps>
 ): ComponentType<ErmoFederatedMenuHandlerProps> =>
     function TasksProviderHOC(props) {
-        const { isLoading: isGetTaskLoading, isError, error } = useGetTask('Provider');
+        const { isInitialLoading, isError, error } = useGetTask('Provider');
 
-        if (isGetTaskLoading) {
+        if (isInitialLoading) {
             return <LoadingScreen />;
         }
 
