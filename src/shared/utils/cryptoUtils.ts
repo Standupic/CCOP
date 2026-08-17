@@ -17,10 +17,7 @@ export function encryptRSA(data: string, publicKey: string): string {
         throw new Error('Недоступно RSA-шифрование PAN. Попробуйте обновить страницу.');
     }
     const buffer = Buffer.from(data, 'utf8');
-    const encrypted = publicEncrypt(
-        { key: rawToPEM(publicKey), padding: constants.RSA_PKCS1_OAEP_PADDING },
-        buffer,
-    );
+    const encrypted = publicEncrypt({ key: rawToPEM(publicKey), padding: constants.RSA_PKCS1_OAEP_PADDING }, buffer);
 
     return encrypted.toString('base64');
 }
@@ -38,6 +35,6 @@ export function decryptEncryptedPan(encryptedPanBase64: string, privateKeyPem: s
             key: privateKeyPem,
             padding: constants.RSA_PKCS1_OAEP_PADDING,
         },
-        Buffer.from(encryptedPanBase64, 'base64'),
+        Buffer.from(encryptedPanBase64, 'base64')
     ).toString('utf8');
 }
