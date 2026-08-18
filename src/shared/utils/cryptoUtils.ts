@@ -9,10 +9,15 @@ export function rawToPEM(publicKeyRaw: string): string {
     return `-----BEGIN PUBLIC KEY-----\n${lines.join('\n')}\n-----END PUBLIC KEY-----`;
 }
 
+export const MISSING_PUBLIC_KEY_ERROR = 'Отсутствует публичный ключ для шифрования PAN.';
+
 /**
  * Шифрует данные публичным RSA-ключом (OAEP) и возвращает Base64.
  */
 export function encryptRSA(data: string, publicKey: string): string {
+    if (!publicKey) {
+        throw new Error(MISSING_PUBLIC_KEY_ERROR);
+    }
     if (!publicEncrypt || !constants.RSA_PKCS1_OAEP_PADDING) {
         throw new Error('Недоступно RSA-шифрование PAN. Попробуйте обновить страницу.');
     }

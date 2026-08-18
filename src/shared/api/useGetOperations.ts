@@ -1,11 +1,12 @@
 import type { UseQueryResult } from '@tanstack/react-query';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useNotifications } from '@vtb-ermo/notifications';
 import { parse } from 'date-fns';
 
 import type { FormsConfigurationDto, OperationFilterDto, OperationSearchResultDto } from '../model';
 import type { OperationsFilterUI } from '../store/useOperationsSearchStore';
 import { useOperationsSearchStore } from '../store/useOperationsSearchStore';
-import { encryptRSA } from '../utils/cryptoUtils';
+import { encryptRSA, MISSING_PUBLIC_KEY_ERROR } from '../utils/cryptoUtils';
 import { dateWithoutOffset } from '../utils/dateUtils';
 import { apiClient } from './client';
 import { QUERY_KEYS } from './config';
@@ -46,6 +47,7 @@ const prepareOperationsFilter = (filter: OperationsFilterUI, pKey?: string): Ope
 export const useGetOperations = (): UseQueryResult<OperationSearchResultDto> => {
     const operationsStore = useOperationsSearchStore((state) => state);
     const queryClient = useQueryClient();
+    const { publish } = useNotifications();
     const pKey = queryClient.getQueryData<FormsConfigurationDto>([QUERY_KEYS.ROLES])?.publicKey;
 
     return useQuery({
@@ -62,6 +64,15 @@ export const useGetOperations = (): UseQueryResult<OperationSearchResultDto> => 
         },
         onSuccess(data) {
             if (data?.pagination) operationsStore.setPagination(data?.pagination);
+        },
+        onError: (error) => {
+            const isMissingPublicKey = error instanceof Error && error.message === MISSING_PUBLIC_KEY_ERROR;
+
+            publish({
+                id: `operationsSearchError ${crypto.randomUUID()}`,
+                message: isMissingPublicKey ? error.message : `Не удалось выполнить поиск операций`,
+                type: 'DANGER',
+            });
         },
         onSettled: () => {
             operationsStore.setSearchEnabled(false);

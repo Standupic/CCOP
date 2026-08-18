@@ -1,11 +1,13 @@
 import type { UseQueryResult } from '@tanstack/react-query';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useNotifications } from '@vtb-ermo/notifications';
 
 import type { CardFilterDto, CardSearchResultDto, FormsConfigurationDto } from '../model';
 import { useCardDetailsLimitsStore } from '../store/useCardDetailsLimitsStore';
 import { useCardDetailsStore } from '../store/useCardDetailsStore';
 import type { CardsFilterUI } from '../store/useCardSearchStore';
 import { useCardSearchStore } from '../store/useCardSearchStore';
+import { MISSING_PUBLIC_KEY_ERROR } from '../utils/cryptoUtils';
 import { apiClient } from './client';
 import { QUERY_KEYS } from './config';
 
@@ -40,6 +42,7 @@ export const useCardsSearch = (): UseQueryResult<CardSearchResultDto, unknown> =
     ]);
     const [setIsInfoMasked] = useCardDetailsStore((state) => [state.setIsInfoMasked]);
     const queryClient = useQueryClient();
+    const { publish } = useNotifications();
     const filterStringified = JSON.stringify(prepareCardsFilter(filter));
 
     const query = useQuery({
@@ -72,6 +75,15 @@ export const useCardsSearch = (): UseQueryResult<CardSearchResultDto, unknown> =
             });
             setLimitsSearchEnabled(true);
             setIsInfoMasked(true);
+        },
+        onError: (error) => {
+            const isMissingPublicKey = error instanceof Error && error.message === MISSING_PUBLIC_KEY_ERROR;
+
+            publish({
+                id: `cardsSearchError ${crypto.randomUUID()}`,
+                message: isMissingPublicKey ? error.message : `Не удалось выполнить поиск карт`,
+                type: 'DANGER',
+            });
         },
         onSettled: () => {
             setSearchEnabled(false);
