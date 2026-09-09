@@ -50,7 +50,7 @@ export const useCardsSearch = (): UseQueryResult<CardSearchResultDto, unknown> =
         queryFn: async () => {
             const pKey = queryClient.getQueryData<FormsConfigurationDto>([QUERY_KEYS.ROLES])?.publicKey;
 
-            return apiClient.searchCards(filter.dpan, pKey);
+            return apiClient.searchCards(prepareCardsFilter(filter), pagination, pKey);
         },
         onSuccess: async (data) => {
             if (data?.pagination) {

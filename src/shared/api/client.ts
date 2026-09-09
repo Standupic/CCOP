@@ -4,6 +4,7 @@ import axios from 'axios';
 
 import type {
     CardDetailDto,
+    CardFilterDto,
     CardSearchQueryDto,
     CardSearchResultDto,
     DictionaryMccDto,
@@ -18,6 +19,7 @@ import type {
     OperationDetailDto,
     OperationSearchQueryDto,
     OperationSearchResultDto,
+    PaginationDto,
     ReversalExecuteDto,
     ReversalExecutResultDto,
     SetCardStatusQueryDto,
@@ -73,33 +75,24 @@ apiAxiosClient.interceptors.response.use(
     }
 );
 
-const searchCards = async (cardNum: string, pKey?: string): Promise<CardSearchResultDto> => {
+const searchCards = async (
+    filter: CardFilterDto,
+    pagination: PaginationDto,
+    pKey?: string
+): Promise<CardSearchResultDto> => {
     const numericRegex = /^\d+$/;
+    const requestFilter: CardFilterDto = { ...filter };
 
-    let req: CardSearchQueryDto;
-    if (numericRegex.test(cardNum)) {
-        req = {
-            filter: {
-                encryptedPan: encryptRSA(cardNum, pKey || ''),
-            },
-            pagination: {
-                pageNumber: 1,
-                pageSize: 2,
-                totalPages: 1,
-            },
-        };
-    } else {
-        req = {
-            filter: {
-                dpan: cardNum,
-            },
-            pagination: {
-                pageNumber: 1,
-                pageSize: 2,
-                totalPages: 1,
-            },
-        };
+    if (filter.dpan && numericRegex.test(filter.dpan)) {
+        requestFilter.encryptedPan = encryptRSA(filter.dpan, pKey || '');
+        delete requestFilter.dpan;
     }
+
+    const req: CardSearchQueryDto = {
+        filter: requestFilter,
+        pagination,
+    };
+
     try {
         const resp = await apiAxiosClient.post<CardSearchQueryDto, AxiosResponse<CardSearchResultDto>>(
             getApiUrl('CARDS_SEARCH'),
