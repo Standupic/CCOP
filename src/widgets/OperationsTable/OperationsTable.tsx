@@ -1,7 +1,11 @@
 import type { FC, ReactNode } from 'react';
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import { useOperationsTableQuery, useOperationsTableStore } from 'src/shared/hooks/useOperationsTable';
+import {
+    useOperationsTableQuery,
+    useOperationsTableStore,
+} from 'src/shared/hooks/useOperationsTable';
+import { useTableSorting } from 'src/shared/hooks/useTableSorting';
 import type { OperationItemDto } from 'src/shared/model';
 import { routeUtils } from 'src/shared/utils/routesUtils';
 
@@ -119,12 +123,18 @@ const columnList = (cardId?: string): WrColumnType[] => [
 export const OperationsTable: FC = () => {
     const { data, isError, isLoading } = useOperationsTableQuery()();
 
-    const [pagination, setPage, setPageSize, setSearchEnabled] = useOperationsTableStore()((state) => [
-        state.pagination,
-        state.setPage,
-        state.setPageSize,
-        state.setSearchEnabled,
-    ]);
+    const [sorting, setSorting, resetSorting, pagination, setPage, setPageSize, setSearchEnabled] =
+        useOperationsTableStore()((state) => [
+            state.sorting,
+            state.setSorting,
+            state.resetSorting,
+            state.pagination,
+            state.setPage,
+            state.setPageSize,
+            state.setSearchEnabled,
+        ]);
+
+    const { onSortChange } = useTableSorting({ sorting, setSorting, resetSorting, setSearchEnabled });
 
     const { cardId } = useParams();
 
@@ -151,7 +161,12 @@ export const OperationsTable: FC = () => {
 
     return (
         <>
-            <WrTable columnList={columnList(cardId)} data={data?.itemsList} idKey='operationId' />
+            <WrTable
+                columnList={columnList(cardId)}
+                data={data?.itemsList}
+                idKey='operationId'
+                onSortChange={onSortChange}
+            />
             <WrPaginationOne
                 onChange={handlePaginationChange}
                 page={pagination.pageNumber}

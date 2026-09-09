@@ -50,8 +50,15 @@ export const useGetOperations = (): UseQueryResult<OperationSearchResultDto> => 
     const { publish } = useNotifications();
     const pKey = queryClient.getQueryData<FormsConfigurationDto>([QUERY_KEYS.ROLES])?.publicKey;
 
+    const sortingStringified = JSON.stringify(operationsStore.sorting);
+
     return useQuery({
-        queryKey: [QUERY_KEYS.OPERATIONS],
+        queryKey: [
+            QUERY_KEYS.OPERATIONS,
+            sortingStringified,
+            operationsStore.pagination.pageNumber,
+            operationsStore.pagination.pageSize,
+        ],
         queryFn: async () => {
             return await apiClient.fetchOperationsByFilter({
                 filter: prepareOperationsFilter(operationsStore.filter, pKey),
@@ -59,7 +66,7 @@ export const useGetOperations = (): UseQueryResult<OperationSearchResultDto> => 
                     pageNumber: operationsStore.pagination.pageNumber,
                     pageSize: operationsStore.pagination.pageSize,
                 },
-                sort: undefined,
+                sort: operationsStore.sorting,
             });
         },
         onSuccess(data) {

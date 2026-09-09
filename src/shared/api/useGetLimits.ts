@@ -51,19 +51,30 @@ export const useGetLimits = ({
     if (!cardId) {
         throw new Error(`CARD_ID: ${cardId}`);
     }
-    const [filter, pagination, setPagination, searchEnabled, setSearchEnabled] = useCardDetailsLimitsStore((state) => [
-        state.filter,
-        state.pagination,
-        state.setPagination,
-        state.searchEnabled,
-        state.setSearchEnabled,
-    ]);
+    const [filter, pagination, setPagination, searchEnabled, setSearchEnabled, sorting] = useCardDetailsLimitsStore(
+        (state) => [
+            state.filter,
+            state.pagination,
+            state.setPagination,
+            state.searchEnabled,
+            state.setSearchEnabled,
+            state.sorting,
+        ]
+    );
 
     const queryClient = useQueryClient();
     const filterStringified = JSON.stringify(filterLimitFilter(filter));
+    const sortingStringified = JSON.stringify(sorting);
 
     const query = useQuery({
-        queryKey: [QUERY_KEYS.LIMITS, cardId, filterStringified, pagination.pageNumber, pagination.pageSize],
+        queryKey: [
+            QUERY_KEYS.LIMITS,
+            cardId,
+            filterStringified,
+            pagination.pageNumber,
+            pagination.pageSize,
+            sortingStringified,
+        ],
         queryFn: async () => {
             const response = apiClient.fetchLimits({
                 filter: {
@@ -76,12 +87,7 @@ export const useGetLimits = ({
                     representativeId,
                 },
                 pagination: { pageNumber: pagination.pageNumber, pageSize: pagination.pageSize },
-                sort: [
-                    {
-                        sortBy: 'dateModify',
-                        sortDirection: 'ASC',
-                    },
-                ],
+                sort: sorting,
             });
             return response;
         },
@@ -97,7 +103,8 @@ export const useGetLimits = ({
                         (query.queryKey[1] !== cardId ||
                             query.queryKey[2] !== filterStringified ||
                             query.queryKey[3] !== pagination.pageNumber ||
-                            query.queryKey[4] !== pagination.pageSize)
+                            query.queryKey[4] !== pagination.pageSize ||
+                            query.queryKey[5] !== sortingStringified)
                     );
                 },
             });

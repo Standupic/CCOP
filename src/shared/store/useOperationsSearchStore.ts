@@ -2,6 +2,7 @@ import { create } from 'zustand';
 
 import { defaultPagination } from '../constants/pagination';
 import type { OperationFilterDto, PaginationDto, SortingDto } from '../model';
+import { SortDirectionEnum } from '../model';
 
 export interface OperationsFilterUI extends Omit<OperationFilterDto, 'from' | 'to' | 'cardId'> {
     period?: string;
@@ -20,6 +21,8 @@ export interface OperationsSearchFilterStore {
     resetPagination: () => void;
     setPage: (page: number) => void;
     setPageSize: (size: number) => void;
+    setSorting: (sortBy: string, sortDirection?: SortDirectionEnum) => void;
+    resetSorting: () => void;
 }
 
 const defautlOperationFilter: OperationsFilterUI = {
@@ -49,4 +52,12 @@ export const useOperationsSearchStore = create<OperationsSearchFilterStore>((set
     resetPagination: () => set({ pagination: defaultPagination }),
     setPage: (page: number) => set((state) => ({ pagination: { ...state.pagination, pageNumber: page } })),
     setPageSize: (size: number) => set((state) => ({ pagination: { ...state.pagination, pageSize: size } })),
+
+    sorting: undefined,
+    setSorting: (sortBy, sortDirection = SortDirectionEnum.ASC) =>
+        set((state) => ({
+            sorting: [{ sortBy, sortDirection }],
+            pagination: { ...state.pagination, pageNumber: 1 },
+        })),
+    resetSorting: () => set({ sorting: undefined }),
 }));

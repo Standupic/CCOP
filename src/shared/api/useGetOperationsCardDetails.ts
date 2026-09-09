@@ -23,8 +23,15 @@ export const useGetOperationsCardDetails = (): UseQueryResult<OperationSearchRes
     const store = useCardDetailsOperationsStore((state) => state);
     const { cardId } = useParams();
 
+    const sortingStringified = JSON.stringify(store.sorting);
+
     return useQuery({
-        queryKey: [QUERY_KEYS.OPERATIONS_CARD_DETAILS],
+        queryKey: [
+            QUERY_KEYS.OPERATIONS_CARD_DETAILS,
+            sortingStringified,
+            store.pagination.pageNumber,
+            store.pagination.pageSize,
+        ],
         queryFn: async () => {
             return await apiClient.fetchOperationsByFilter({
                 filter: { ...prepareOperationsFilter(store.period), cardId },
@@ -32,7 +39,7 @@ export const useGetOperationsCardDetails = (): UseQueryResult<OperationSearchRes
                     pageNumber: store.pagination.pageNumber,
                     pageSize: store.pagination.pageSize,
                 },
-                sort: undefined,
+                sort: store.sorting,
             });
         },
         onSettled: (data) => {

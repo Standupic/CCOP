@@ -1,5 +1,6 @@
 import React, { useCallback, useMemo } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
+import { useTableSorting } from 'src/shared/hooks/useTableSorting';
 import { useCardDetailsLimitsStore } from 'src/shared/store/useCardDetailsLimitsStore';
 
 import { useGetCardDetails } from '~/shared/api/useGetCardDetails';
@@ -25,12 +26,18 @@ export const CardDetailsLimitsTable: React.FC = () => {
         return cardData?.status !== 'ACTIVE';
     }, [cardData]);
 
-    const [setSearchEnabled, pagination, setPage, setPageSize] = useCardDetailsLimitsStore((state) => [
-        state.setSearchEnabled,
-        state.pagination,
-        state.setPage,
-        state.setPageSize,
-    ]);
+    const [sorting, setSorting, resetSorting, setSearchEnabled, pagination, setPage, setPageSize] =
+        useCardDetailsLimitsStore((state) => [
+            state.sorting,
+            state.setSorting,
+            state.resetSorting,
+            state.setSearchEnabled,
+            state.pagination,
+            state.setPage,
+            state.setPageSize,
+        ]);
+
+    const { onSortChange } = useTableSorting({ sorting, setSorting, resetSorting, setSearchEnabled });
 
     const { data, isError, isLoading } = useGetLimits({
         cardId,
@@ -96,6 +103,7 @@ export const CardDetailsLimitsTable: React.FC = () => {
                 columnList={columnList(cardId, cardData?.status, setQueryParams)}
                 data={data?.itemsList}
                 idKey='limitId'
+                onSortChange={onSortChange}
             />
             <WrPaginationOne
                 onChange={handlePaginationChange}

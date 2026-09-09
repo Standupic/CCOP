@@ -2,6 +2,7 @@ import { create } from 'zustand';
 
 import { defaultPagination } from '../constants/pagination';
 import type { PaginationDto, SortingDto } from '../model';
+import { SortDirectionEnum } from '../model';
 
 export interface CardDetailsOperationsStore {
     period: string;
@@ -14,6 +15,8 @@ export interface CardDetailsOperationsStore {
     setPageSize: (size: number) => void;
 
     sorting?: SortingDto[];
+    setSorting: (sortBy: string, sortDirection?: SortDirectionEnum) => void;
+    resetSorting: () => void;
 
     searchEnabled: boolean;
     setSearchEnabled: (value: boolean) => void;
@@ -28,6 +31,14 @@ export const useCardDetailsOperationsStore = create<CardDetailsOperationsStore>(
     resetPagination: () => set({ pagination: defaultPagination }),
     setPage: (page: number) => set((state) => ({ pagination: { ...state.pagination, pageNumber: page } })),
     setPageSize: (size: number) => set((state) => ({ pagination: { ...state.pagination, pageSize: size } })),
+
+    sorting: undefined,
+    setSorting: (sortBy, sortDirection = SortDirectionEnum.ASC) =>
+        set((state) => ({
+            sorting: [{ sortBy, sortDirection }],
+            pagination: { ...state.pagination, pageNumber: 1 },
+        })),
+    resetSorting: () => set({ sorting: undefined }),
 
     searchEnabled: false,
     setSearchEnabled: (val) => {
